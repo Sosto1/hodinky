@@ -1,0 +1,6 @@
+{
+  "name": "hodinky",
+  "private": true,
+  "scripts": { "build": "node tools/build.js" },
+  "devDependencies": { "katex": "0.16.11" }
+}

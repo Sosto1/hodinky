@@ -1,0 +1,25 @@
+# 10.23 c) $f(z)=ze^z$
+Pro $z=x+iy$:
+$$\begin{aligned}u&=e^x(x\cos y\\&\quad-y\sin y)\\v&=e^x(x\sin y\\&\quad+y\cos y)\end{aligned}$$
+Parciální derivace:
+$$\begin{aligned}u_x&=e^x\big((x{+}1)\cos y\\&\quad-y\sin y\big)\\v_y&=e^x\big((x{+}1)\cos y\\&\quad-y\sin y\big)\end{aligned}$$
+$$\begin{aligned}u_y&=-e^x\big((x{+}1)\sin y\\&\quad+y\cos y\big)\\v_x&=e^x\big((x{+}1)\sin y\\&\quad+y\cos y\big)\end{aligned}$$
+C-R: $u_x=v_y$ ✓, $u_y=-v_x$ ✓ pro všechna $(x,y)\in\mathbb{R}^2$.
+Derivace jsou spojité, takže $f$ má derivaci v každém bodě:
+$$f'(z)=u_x+iv_x$$
+$$f'(z)=(z+1)e^z$$
+> $f$ je holomorfní na $\mathbb{C}$, $f'(z)=(z+1)e^z$
+
+# 10.44 d) $\int_k \frac{\sin z}{(z-2i)^3}\,dz$, $k:|z|=3$
+Bod $a=2i$: $|2i|=2<3$, leží uvnitř $k$.
+$f(z)=\sin z$ je holomorfní na $\mathbb{C}$, $n=2$.
+Cauchyho vzorec pro derivace:
+$$\int_k \frac{f(z)\,dz}{(z-a)^{n+1}}$$
+$$=\frac{2\pi i}{n!}f^{(n)}(a)$$
+$$f''(z)=-\sin z$$
+$$\frac{2\pi i}{2!}(-\sin 2i)$$
+$$=-\pi i\sin 2i$$
+$\sin 2i=i\sinh 2$, takže:
+$$-\pi i\cdot i\sinh 2$$
+$$=\pi\sinh 2$$
+> Výsledek: $\pi\sinh 2\approx 11{,}39$

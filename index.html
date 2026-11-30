@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Hodinky</title>
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
   html, body { margin: 0; padding: 0; background: #000; color: #f1f1f1; }
   body {
@@ -37,6 +38,18 @@
   #content pre { padding: 6px; white-space: pre-wrap; }
   #content table { border-collapse: collapse; width: 100%; }
   #content td, #content th { border: 1px solid #333; padding: 2px 4px; }
+  /* příklady */
+  .nav { text-align: center; margin: 0 0 .9em; }
+  .nav a { display: inline-block; background: #222; color: #ffcf40; border-radius: 12px; padding: 3px 9px; margin: 2px; font-size: 13px; text-decoration: none; }
+  .card { border-top: 2px solid #ffcf40; padding-top: .45em; margin: 0 0 1.5em; }
+  .card h2 { color: #ffcf40 !important; font-size: 1em !important; margin: 0 0 .45em !important; line-height: 1.3; }
+  .dm { overflow-x: auto; overflow-y: hidden; margin: .25em 0 .5em; padding: 2px 0; -webkit-overflow-scrolling: touch; }
+  .dm .katex-display { margin: 0; text-align: left; }
+  .dm .katex-display > .katex { text-align: left; }
+  .res { background: #10301e; border: 1px solid #2ecc71; border-radius: 6px; padding: .35em .45em; margin: .5em 0; overflow-x: auto; }
+  .katex { font-size: 1.05em; }
+  .dm .katex { font-size: .95em; }
+  .up { display: block; text-align: center; font-size: 12px; color: #888; margin-top: .4em; text-decoration: none; }
   #foot { margin-top: 1.2em; text-align: center; }
   #status { font-size: 12px; color: #777; }
   #dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #666; margin-right: 5px; vertical-align: middle; }
@@ -57,6 +70,7 @@
 </style>
 </head>
 <body>
+<a id="top"></a>
 <div id="new">NOVÝ OBSAH</div>
 <div id="wrap">
   <h1 id="title"></h1>
@@ -69,6 +83,7 @@
   </div>
 </div>
 <script>
+window.APP_VERSION = 2;
 (function () {
   var POLL_MS = 4000;
   var current = null;
@@ -118,6 +133,11 @@
   function handle(text) {
     var data;
     try { data = JSON.parse(text); } catch (e) { setStatus(false, 'chyba dat'); return; }
+    // novější vzhled stránky → jednou obnovit (pojistka proti smyčce: max 1× za minutu)
+    if (data.app && data.app > window.APP_VERSION) {
+      var last = parseInt(load('hodinky-reload'), 10) || 0;
+      if (new Date().getTime() - last > 60000) { save('hodinky-reload', String(new Date().getTime())); location.reload(); return; }
+    }
     var ver = String(data.v);
     if (ver !== current) {
       render(data, current !== null);
