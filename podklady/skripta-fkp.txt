@@ -1,0 +1,5012 @@
+         FUNKCE KOMPLEXNÍ
+            PROMĚNNÉ
+
+                     Jiří Bouchala
+
+
+
+
+Text byl vytvořen v rámci realizace projektu Matematika pro inženýry
+21. století (reg. č. CZ.1.07/2.2.00/07.0332), na kterém se společně po-
+dílela Vysoká škola báňská – Technická univerzita Ostrava a Západo-
+                         česká univerzita v Plzni
+Jiří Bouchala
+Funkce komplexní proměnné
+
+
+
+
+○c Jiří Bouchala, 18. září 2012
+ISBN
+      Můj dům by měl dveře bez petlice
+                    a okna nezasklená,
+          aby každý mohl vejít dovnitř,
+                                    ...
+                            Jan Skácel
+
+
+
+
+iii
+Předmluva
+
+
+   Tento text vznikal tak, že jsem přepracovával své poznámky k přednáškám, které
+jsem vedl pro studenty Fakulty elektrotechniky a informatiky VŠB-TU Ostrava od
+roku 1994.
+   Jistě v něm zůstaly nedostatky a možná i chyby. Prosím proto čtenáře o shoví-
+vavost a sdělení všech připomínek.1
+
+   Chci poděkovat svému kamarádovi Mgr. Jaroslavu Drobkovi, Ph.D., který celý
+text pečlivě přečetl a svými připomínkami ho pomohl vylepšit.
+
+   Tento i ostatní v rámci projektu Matematika pro inženýry 21. století připravo-
+vané výukové materiály lze najít na stránkách http://mi21.vsb.cz/. Podívejte se
+na ně!
+
+
+
+
+V Orlové, 2012                                                                Jiří Bouchala
+
+
+
+
+  1
+   Všechny připomínky (výhrady, komentáře, doporučení, výhružky a dary) zasílejte (prosím) na
+moji e-mailovou adresu: jiri.bouchala@vsb.cz
+
+
+
+                                             iv
+Obsah
+
+Předmluva                                                                           iv
+
+1 Komplexní čísla, rozšířená Gaussova rovina                                        1
+  1.1 Komplexní čísla . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   1
+  1.2 Geometrická interpretace, argument komplexního čísla . . . . . . . .          2
+  1.3 Nekonečno . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   4
+  1.4 Okolí bodu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+  1.5 Posloupnosti komplexních čísel . . . . . . . . . . . . . . . . . . . . . .    6
+
+2 Komplexní funkce reálné a komplexní proměnné                                       8
+  2.1 Komplexní funkce . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     8
+  2.2 Některé důležité komplexní funkce . . . . . . . . . . . . . . . . . . . .      9
+      2.2.1 Exponenciální funkce . . . . . . . . . . . . . . . . . . . . . . .       9
+      2.2.2 Goniometrické funkce . . . . . . . . . . . . . . . . . . . . . . .      10
+      2.2.3 Hyperbolické funkce . . . . . . . . . . . . . . . . . . . . . . .       11
+      2.2.4 Logaritmická funkce . . . . . . . . . . . . . . . . . . . . . . .       11
+      2.2.5 Obecná mocninná funkce . . . . . . . . . . . . . . . . . . . . .        12
+      2.2.6 𝑛-tá odmocnina . . . . . . . . . . . . . . . . . . . . . . . . . .      13
+  2.3 Reálná a imaginární část funkce . . . . . . . . . . . . . . . . . . . . .     13
+  2.4 Limita funkce komplexní proměnné . . . . . . . . . . . . . . . . . . .        14
+  2.5 Spojitost funkce komplexní proměnné . . . . . . . . . . . . . . . . . .       16
+  2.6 Komplexní funkce reálné proměnné. Křivky . . . . . . . . . . . . . . .        17
+
+3 Derivace komplexní funkce komplexní proměnné                                      20
+  3.1 Derivace funkce . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   20
+  3.2 Harmonické funkce, harmonicky sdružené funkce . . . . . . . . . . . .         23
+  3.3 Poznámka ke „geometrickému významu“ derivace . . . . . . . . . . .            25
+
+4 Konformní zobrazení                                                             27
+  4.1 Základní vlastnosti . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+  4.2 Lineární lomené funkce . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+
+
+                                          v
+5 Integrál komplexní funkce. Cauchyho věty. Cauchyho vzorce.                         30
+  5.1 Integrál komplexní funkce reálné a komplexní proměnné . . . . . . . .          30
+  5.2 Cauchyho věty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      32
+  5.3 Cauchyho integrální vzorce . . . . . . . . . . . . . . . . . . . . . . . .     34
+  5.4 Primitivní funkce, nezávislost integrálu na cestě . . . . . . . . . . . .      36
+
+6 Číselné řady. Posloupnosti a řady funkcí.                                        40
+  6.1 Číselné řady . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+  6.2 Posloupnosti funkcí. Bodová a stejnoměrná konvergence . . . . . . . . 43
+
+7 Mocninné řady. Taylorovy řady.                                                 45
+  7.1 Mocninné řady . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+  7.2 Taylorovy řady . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+
+8 Laurentovy řady. Klasifikace singulárních bodů.                                    55
+  8.1 Laurentovy řady . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      55
+  8.2 Izolované singularity a jejich klasifikace . . . . . . . . . . . . . . . . .   59
+  8.3 Laurentova řada o středu ∞, klasifikace bodu ∞ . . . . . . . . . . . .         60
+
+9 Rezidua. Reziduová věta                                                            63
+  9.1 Reziduum funkce a jeho výpočet . . . . . . . . . . . . . . . . . . . . .       63
+  9.2 Reziduová věta . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     65
+  9.3 Výpočet integrálů funkcí reálné proměnné pomocí reziduové věty . . .           66
+
+10 Příklady k procvičení                                                             69
+
+Literatura                                                                           89
+
+Rejstřík                                                                             90
+
+
+
+
+                                          vi
+                                                                                            1
+
+
+
+
+Kapitola 1
+
+Komplexní čísla, rozšířená
+Gaussova rovina
+
+1.1      Komplexní čísla
+Všichni se už od střední školy setkáváme s komplexními čísly. Připomeňme si zá-
+kladní pojmy a vztahy, s nimiž budeme v dalším pracovat.
+
+∙ Komplexní číslo 𝑧 je číslo tvaru
+                           𝑧 = 𝑥 + 𝑖𝑦, kde 𝑥, 𝑦 ∈ R a 𝑖2 = −1;
+  číslo 𝑥 resp. 𝑦 nazýváme reálnou resp. imaginární částí komplexního čísla 𝑧 a zna-
+  číme Re 𝑧 resp. Im 𝑧. 1
+
+∙ Speciálním případem komplexních čísel jsou čísla reálná a ryze imaginární. Reálná
+  čísla 𝑧 jsou charakterizována podmínkou Im 𝑧 = 0, ryze imaginární čísla podmín-
+  kou Re 𝑧 = 0.
+
+∙ Dvě komplexní čísla 𝑧1 a 𝑧2 se rovnají právě tehdy, mají-li tytéž reálné a tytéž
+  imaginární části, tj.
+                      𝑧1 = 𝑧2 ⇔ [Re 𝑧1 = Re 𝑧2 ∧ Im 𝑧1 = Im 𝑧2 ] .
+∙ Pro každé komplexní číslo 𝑧 = 𝑥 + 𝑖𝑦 definujme jeho absolutní hodnotu jako
+  nezáporné (reálné!) číslo
+                              √︀         √︀
+                        |𝑧| := 𝑥2 + 𝑦 2 = (Re 𝑧)2 + (Im 𝑧)2
+  a číslo komplexně sdružené vztahem
+                                𝑧 := 𝑥 − 𝑖𝑦 = Re 𝑧 − 𝑖 Im 𝑧.
+  1
+    Domluvme se: napíšeme-li 𝑧 = 𝑥 + 𝑖𝑦, myslíme tím (nebude-li řečeno jinak), že 𝑥 = Re 𝑧 ∈ R
+a 𝑦 = Im 𝑧 ∈ R.
+2                                            Komplexní čísla, rozšířená Gaussova rovina
+
+
+∙ Pro každá dvě komplexní čísla 𝑧1 = 𝑥1 + 𝑖𝑦1 a 𝑧2 = 𝑥2 + 𝑖𝑦2 definujeme
+
+                          𝑧1 + 𝑧2 := (𝑥1 + 𝑥2 ) + 𝑖(𝑦1 + 𝑦2 ),
+                          𝑧1 − 𝑧2 := (𝑥1 − 𝑥2 ) + 𝑖(𝑦1 − 𝑦2 ),
+                          𝑧1 𝑧2 := (𝑥1 𝑥2 − 𝑦1 𝑦2 ) + 𝑖(𝑥1 𝑦2 + 𝑥2 𝑦1 ),
+
+    a je-li 𝑧2 ̸= 0 = 0 + 0𝑖, definujeme taky
+
+                                      𝑧1     1
+                                         :=        (𝑧1 𝑧2 ).
+                                      𝑧2    |𝑧2 |2
+
+∙ Pro každé komplexní číslo 𝑧 = 𝑥 + 𝑖𝑦 platí:
+
+                   𝑧𝑧 = (𝑥 + 𝑖𝑦)(𝑥 − 𝑖𝑦) = 𝑥2 − (𝑖𝑦)2 = 𝑥2 + 𝑦 2 = |𝑧|2 .
+
+
+Poznámka 1.1. Jedním ze zásadních rozdílů mezi reálnými a komplexními čísly je
+skutečnost, že komplexní čísla nejsou uspořádaná. Vztah 𝑧1 < 𝑧2 není mezi komplex-
+ními čísly 𝑧1 a 𝑧2 definován, nejsou-li obě čísla 𝑧1 a 𝑧2 reálná.
+
+Příklad 1.2. Určete Re 𝑧 a Im 𝑧, je-li
+                                              2 + 3𝑖
+                                        𝑧=           .
+                                              1 − 2𝑖
+
+Řešení.
+                            2 + 3𝑖 1 + 2𝑖   −4 + 7𝑖    4 7
+                       𝑧=         ·       =         = − + 𝑖,
+                            1 − 2𝑖 1 + 2𝑖      5       5 5
+a proto
+                                           4         7
+                                Re 𝑧 = −     a Im 𝑧 = .
+                                           5         5
+                                                                                     N
+
+
+
+1.2       Geometrická interpretace, argument komplex-
+          ního čísla
+Protože zřejmě existuje vzájemně jednoznačný vztah mezi body R2 a komplexními
+čísly:
+                               (𝑥, 𝑦) ↔ 𝑥 + 𝑖𝑦,
+je přirozené znázorňovat si komplexní čísla jako body roviny. Množinu všech kom-
+plexních čísel budeme nazývat Gaussovou rovinou a značit C.
+1.2 Geometrická interpretace, argument komplexního čísla                              3
+
+
+   S geometrickou interpretací souvisí i tzv. goniometrický tvar komplexního čísla 𝑧.
+Uvažujme 𝑧 ∈ C, 𝑧 ̸= 0. Pak zřejmě existuje 𝜙 ∈ R takové, že 1
+
+                                    𝑧 = |𝑧|(cos 𝜙 + 𝑖 sin 𝜙).                      (1.1)
+   Z periodicity funkcí sinus a kosinus vyplývá, že číslo (úhel) 𝜙 není vztahem (1.1)
+určeno jednoznačně.
+
+
+Definice 1.3. Množinu všech reálných čísel 𝜙, pro něž platí rovnost (1.1), nazý-
+váme argumentem komplexního čísla 𝑧 ∈ C ∖ {0} a značíme Arg 𝑧, tj.
+
+                         Arg 𝑧 := {𝜙 ∈ R : 𝑧 = |𝑧|(cos 𝜙 + 𝑖 sin 𝜙)}.
+
+Poznámka 1.4. Je-li 𝑧 = 0, je i |𝑧| = 0 a rovnost (1.1) platí při jakékoliv volbě
+𝜙 ∈ R. Z tohoto důvodu argument čísla 0 není definován!
+
+
+Věta 1.5. Buď 𝑧 ∈ C ∖ {0} a 𝜙 ∈ Arg 𝑧. Potom
+
+                                  Arg 𝑧 = {𝜙 + 2𝑘𝜋 : 𝑘 ∈ Z}.
+
+Důkaz. Z periodicity funkcí sinus a kosinus a z předpokladu 𝜙 ∈ Arg 𝑧 plyne, že
+                                 {𝜙 + 2𝑘𝜋 : 𝑘 ∈ Z} ⊂ Arg 𝑧.
+
+Přesvědčme se, že platí i opačná inkluse. Buď 𝜓 ∈ Arg 𝑧 libovolný bod. Chceme
+dokázat, že existuje 𝑘 ∈ Z takové, že 𝜓 = 𝜙 + 2𝑘𝜋.
+
+                                         𝜙, 𝜓 ∈ Arg 𝑧 ⇒
+
+            ⇒ [𝑧 = |𝑧|(cos 𝜙 + 𝑖 sin 𝜙) = |𝑧|(cos 𝜓 + 𝑖 sin 𝜓) ∧ |𝑧| ≠ 0] ⇒
+                                                     ⎡                 ⎤
+                                                        cos 𝜙 = cos 𝜓
+              ⇒ cos 𝜙 + 𝑖 sin 𝜙 = cos 𝜓 + 𝑖 sin 𝜓 ⇒ ⎣         ∧        ⎦⇒
+                                                        sin 𝜙 = sin 𝜓
+         ⎡ 2                   ⎤
+          cos 𝜙 = cos 𝜓 cos 𝜙
+        ⇒⎣         ∧           ⎦ ⇒ cos2 𝜙 + sin2 𝜙 = cos 𝜓 cos 𝜙 + sin 𝜓 sin 𝜙 ⇒
+              2
+           sin 𝜙 = sin 𝜓 sin 𝜙
+
+       ⇒ 1 = cos(𝜓 − 𝜙) ⇒ [∃𝑘 ∈ Z : 𝜓 − 𝜙 = 2𝑘𝜋] ⇒ [∃𝑘 ∈ Z : 𝜓 = 𝜙 + 2𝑘𝜋] .
+
+
+  1
+      Bystrý čtenář nepřehlédne souvislost s polárními souřadnicemi v R2 .
+4                                                Komplexní čísla, rozšířená Gaussova rovina
+
+
+ Definice 1.6. Takovou hodnotu argumentu 𝜙 ∈ Arg 𝑧, pro kterou platí
+
+                                            −𝜋 < 𝜙 5 𝜋,
+
+ nazýváme hlavní hodnotou argumentu komplexního čísla 𝑧 ∈ C ∖ {0} a značíme
+ arg 𝑧.
+
+                                              √
+Příklad 1.7. Určete Arg 𝑧 a arg 𝑧, je-li 𝑧 = − 3 − 𝑖.
+
+Řešení. Zřejmě1
+                                            1    𝜋  7𝜋
+                               𝜋 + arcsin     =𝜋+ =    ∈ Arg 𝑧,
+                                            2    6   6
+a proto2
+                                      7𝜋                          5𝜋
+                          Arg 𝑧 = {      + 2𝑘𝜋 : 𝑘 ∈ Z}, arg 𝑧 = − .
+                                       6                           6
+                                                                                         N
+
+
+
+1.3          Nekonečno
+Podobně jako je v reálném oboru užitečné doplnit konečná reálná čísla o +∞ a −∞,
+ukazuje se i v komplexním oboru potřeba rozšířit Gaussovu rovinu C. Nejúčelnější
+je přidat pouze jediný bod; budeme jej značit ∞ a nazývat nekonečno.
+    Ukažme si ještě jednu geometrickou interpretaci komplexních čísel, tzv. stereogra-
+fickou projekci, která nám přiblíží volbu bodu ∞. Uvažujme kulovou plochu umís-
+těnou tak, že se dotýká svým „jižním pólem“ roviny komplexních čísel právě v bodě
+0, a označme si její „severní pól“ 𝑁 . Nyní přiřaďme každému nenulovému komplex-
+nímu číslu 𝑧 bod 𝑧 * ̸= 𝑁 ležící na dané kulové ploše tak, aby 𝑧 * byl průsečíkem
+této plochy s přímkou spojující obraz čísla 𝑧 s bodem 𝑁 . Tímto způsobem získáme
+vzájemně jednoznačnou korespondenci mezi (konečnými) komplexními čísly (nule
+odpovídá „jižní pól“) a body dané kulové plochy (samozřejmě zmenšené o bod 𝑁 ).
+    Všimněme si, že čím větší je |𝑧|, tím menší je vzdálenost bodů 𝑧 * a 𝑁 dané
+sféry. I to nás vede k tomu přidat k C pouze jediný bod (∞) a přiřadit mu při výše
+popsané projekci právě bod 𝑁 .
+        Množinu
+                                          C ∪ {∞} =: C∞
+budeme nazývat rozšířenou (nebo taky uzavřenou) Gaussovou rovinou.
+
+
+
+    1
+        Rada čtenáři: nakreslete si obrázek.
+    2
+        Viz větu 1.5 a definici hlavní hodnoty argumentu.
+1.4 Okolí bodu                                                                  5
+
+
+      Definujme nyní pro každé 𝑧 ∈ C:
+
+∙ 𝑧 ± ∞ = ∞ ± 𝑧 = ∞,
+∙ 𝑧 · ∞ = ∞ · 𝑧 = ∞, je-li navíc 𝑧 ̸= 0,
+  𝑧
+∙ ∞ = 0,
+∙ 𝑧0 = ∞, je-li navíc 𝑧 ̸= 0,
+∙ ∞
+  𝑧
+    = ∞,
+∙ ∞𝑛 = ∞, ∞−𝑛 = 0, 0−𝑛 = ∞, je-li 𝑛 ∈ N,
+∙ |∞| = ∞, ∞ = ∞.1
+
+
+
+1.4        Okolí bodu
+
+ Definice 1.8. Okolím bodu 𝑧0 ∈ C resp. ∞ s poloměrem 𝜀 ∈ R+ rozumíme mno-
+ žinu
+                       𝑈 (𝑧0 , 𝜀) := {𝑧 ∈ C : |𝑧 − 𝑧0 | < 𝜀}
+ resp. množinu
+                                              1
+                     𝑈 (∞, 𝜀) = {𝑧 ∈ C : |𝑧| > } ∪ {∞}.
+                                              𝜀
+ Prstencovým okolím bodu 𝑧 ∈ C∞ s poloměrem 𝜀 ∈ R+ rozumíme množinu
+
+                                    𝑃 (𝑧, 𝜀) := 𝑈 (𝑧, 𝜀) ∖ {𝑧}.
+
+ Nezáleží-li nám na „velikosti“ okolí (tj. na konkrétní hodnotě 𝜀), píšeme krátce
+ 𝑈 (𝑧) resp. 𝑃 (𝑧) a mluvíme o okolí resp. prstencovém okolí bodu 𝑧.
+
+
+
+ Definice 1.9. Množina 𝑀 ⊂ C∞ se nazývá otevřená, obsahuje-li s každým svým
+ bodem i nějaké okolí tohoto bodu. Tzn.
+
+                   𝑀 je otevřená       ⇔ (∀𝑧 ∈ 𝑀 ) (∃𝑈 (𝑧)) : 𝑈 (𝑧) ⊂ 𝑀.
+
+
+Příklady 1.10.
+
+a) ∅, C a C∞ jsou otevřené množiny,
+                                                        ∞
+  1
+      Pozor, není definováno: ∞ ± ∞, 0 · ∞, ∞ · 0, 00 , ∞ , Arg ∞, arg ∞.
+6                                              Komplexní čísla, rozšířená Gaussova rovina
+
+
+b) {𝑧 ∈ C : |𝑧 − 3| < |𝑧 + 2 − 𝑖|} a {𝑧 ∈ C : Im 𝑧 < 1} jsou otevřené množiny,
+        √
+c) {2 + 3𝑖}, {𝑧 ∈ C : Re 𝑧 + 2 Im 𝑧 = 7} a {𝑧 ∈ C : Im 𝑧 5 1} nejsou otevřené
+   množiny.
+
+
+1.5       Posloupnosti komplexních čísel
+
+ Definice 1.11. Buď 𝑧 ∈ C∞ a buď (𝑧𝑛 ) posloupnost v C∞ . a Řekneme, že
+ posloupnost (𝑧𝑛 ) má limitu 𝑧 a píšeme lim 𝑧𝑛 = 𝑧 nebo 𝑧𝑛 → 𝑧, platí-li
+
+                ∀𝜀 ∈ R+ (∃𝑛0 ∈ N) (∀𝑛 ∈ N, 𝑛 = 𝑛0 ) : 𝑧𝑛 ∈ 𝑈 (𝑧, 𝜀).
+              (︀        )︀
+
+
+ Posloupnost (𝑧𝑛 ) nazveme konvergentní, existuje-li číslo 𝑧 ∈ C takové, že
+
+                                         lim 𝑧𝑛 = 𝑧.
+    a
+     Posloupností v C∞ rozumíme – podobně jako u reálných posloupností – zobrazení z N do
+ C∞ , jehož definiční obor obsahuje všechna dost velká 𝑛 ∈ N.
+
+
+Poznámka 1.12.
+
+∙ Definice limity posloupnosti vlastně říká, že vně libovolného (tzn. jakkoliv malého)
+  okolí bodu 𝑧 leží nejvýše konečně mnoho členů posloupnosti (𝑧𝑛 ).
+∙ Uvažujme posloupnost (𝑧𝑛 ) a bod 𝑧 v C∞ a – při stereografické projekci odpoví-
+  dající – posloupnost (𝑧𝑛* ) a bod 𝑧 * na kulové ploše v R3 . Pak platí
+                          𝑧𝑛 → 𝑧 (v C∞ ) ⇔ 𝑧𝑛* → 𝑧 * (v R3 ).
+
+
+Věta 1.13. Nechť 𝑧𝑛 = 𝑥𝑛 + 𝑖𝑦𝑛 pro všechna dost velká 𝑛 ∈ N a nechť 𝑧 = 𝑥 + 𝑖𝑦.
+Potom platí
+                  lim 𝑧𝑛 = 𝑧 ⇔ [lim 𝑥𝑛 = 𝑥 ∧ lim 𝑦𝑛 = 𝑦] .
+
+Příklad 1.14. Určete
+                                              (2𝑛 − 𝑖)𝑖
+                                        lim             .
+                                                  𝑛
+
+Řešení.
+                                 (︂         )︂
+               (2𝑛 − 𝑖)𝑖              1           1
+           lim           = lim          + 2𝑖 = lim + 𝑖 lim 2 = 0 + 2𝑖 = 2𝑖.
+                   𝑛                  𝑛           𝑛
+                                                                                       N
+1.5 Posloupnosti komplexních čísel                                                7
+
+
+Poznámka 1.15. Definice limity je formálně stejná jako definice limity reálných
+posloupností. Platí proto i analogie mnoha vět. Uveďme pro ilustraci některé z nich.
+
+
+Věta 1.16. Každá posloupnost komplexních čísel má nejvýš jednu limitu.
+
+
+
+Věta 1.17. Posloupnost komplexních čísel má limitu 𝑧 ∈ C∞ právě tehdy, když
+každá posloupnost z ní vybraná má tutéž limitu 𝑧.
+
+
+
+Věta 1.18. Je-li posloupnost (𝑧𝑛 ) konvergentní a taková, že pro každé 𝑛 ∈ N je
+𝑧𝑛 ∈ C, je posloupnost (𝑧𝑛 ) omezená (tzn. že existuje 𝑘 ∈ R+ takové, že pro každé
+𝑛 ∈ N je |𝑧𝑛 | 5 𝑘).
+8
+
+
+
+
+Kapitola 2
+
+Komplexní funkce reálné
+a komplexní proměnné
+
+2.1           Komplexní funkce
+
+ Definice 2.1. Komplexní funkcí (komplexní proměnné) rozumíme každé zobra-
+ zení z C∞ do množiny všech neprázdných podmnožin C∞ . Jinými slovy: kom-
+ plexní funkcí 𝑓 rozumíme předpis, který každému číslu 𝑧 ∈ 𝐷𝑓 ⊂ C∞ (a nikoho
+ nepřekvapí, že množinu 𝐷𝑓 nazýváme definičním oborem funkce 𝑓 ) přiřadí jedno
+ nebo více komplexních čísel z C∞ . Toto nebo tato komplexní čísla značíme 𝑓 (𝑧)
+ a nazýváme 𝑓 – obrazem čísla 𝑧.
+ Pokud je pro každé 𝑧 ∈ 𝐷𝑓 množina 𝑓 (𝑧) jednoprvková, nazýváme funkci 𝑓
+ jednoznačnou. Pokud tomu tak není, nazýváme funkci 𝑓 mnohoznačnou, případně
+ – podle počtu prvků 𝑓 (𝑧) – dvojznačnou, trojznačnou, . . . , nekonečněznačnou.
+ Je-li 𝐷𝑓 ⊂ R, nazýváme funkci 𝑓 komplexní funkcí reálné proměnné.
+
+
+Úmluva. Zadáme-li funkci pouze předpisem, rozumíme jejím definičním oborem
+množinu všech čísel z C∞ , pro něž má daný předpis smysl.1
+
+Příklady 2.2.
+
+    a) 𝑓 (𝑧) := 𝑧 2 . . . jednoznačná funkce, 𝐷𝑓 = C∞ ;
+
+    b) 𝑓 (𝑧) := Arg 𝑧 . . . nekonečněznačná funkce, 𝐷𝑓 = C ∖ {0}.
+     1
+         Například: definičním oborem funkce 𝑓 definované předpisem
+
+                                                         1
+                                              𝑓 (𝑧) :=
+                                                         𝑧
+je množina 𝐷𝑓 = C ∪ {∞}.
+2.2 Některé důležité komplexní funkce                                                         9
+
+
+Úmluva. Někdy budeme – nepříliš přesně – psát
+
+                               Arg 𝑧 = arg 𝑧 + 2𝑘𝜋, 𝑘 ∈ Z,
+
+místo správného zápisu
+
+                              Arg 𝑧 = {arg 𝑧 + 2𝑘𝜋 : 𝑘 ∈ Z}.
+
+(Podobně i pro jiné mnohoznačné funkce.)
+
+
+ Definice 2.3. Buď 𝑓 mnohoznačná funkce. Jednoznačnou funkci 𝜙 nazýváme
+ jednoznačnou větví (mnohoznačné) funkce 𝑓 , platí-li současně
+  (1) 𝐷𝜙 ⊂ 𝐷𝑓,
+  (2) ∀𝑧 ∈ 𝐷𝜙 : 𝜙(𝑧) ∈ 𝑓 (𝑧).
+
+
+Příklad 2.4. Funkce
+                                     𝜙1 (𝑧) := arg 𝑧,
+                                     𝜙2 (𝑧) := arg 𝑧 + 2𝜋
+
+jsou dvě – navzájem různé – jednoznačné větve funkce 𝑓 (𝑧) := Arg 𝑧.
+
+
+
+2.2      Některé důležité komplexní funkce
+2.2.1      Exponenciální funkce
+Exponenciální funkci definujeme pro každé 𝑧 = 𝑥 + 𝑖𝑦 ∈ C předpisem 1
+
+                              e𝑧 = e𝑥+𝑖𝑦 := e𝑥 (cos 𝑦 + 𝑖 sin 𝑦).
+   1
+     Pozorný čtenář může být touto definicí zneklidněn, značíme totiž symbolem „e“ dvě různé
+funkce:
+                             e𝑧 : C → C ∖ {0} a e𝑥 : R → R+ .
+Nemusíme se však bát, protože pro 𝑧 = 𝑥 + 0𝑖 = 𝑥 je
+
+                              e𝑧 = e𝑥+0𝑖 = e𝑥 (cos 0 + 𝑖 sin 0) = e𝑥 ;
+
+jinak řečeno: „komplexní“ exponenciální funkce je rozšířením „reálné“ exponenciální funkce na C.
+  Ze stejného důvodu nebudeme v dalším měnit označení ani některých jiných komplexních funkcí
+(např. sin, cos, sinh, cosh, ln, ... ).
+10                                    Komplexní funkce reálné a komplexní proměnné
+
+
+Věta 2.5 (Vlastnosti exponenciální funkce).
+  (i) e𝑧 je funkce jednoznačná.
+ (ii) Oborem hodnot funkce e𝑧 je C ∖ {0}.
+ (iii) Funkce e𝑧 je periodická s periodou 2𝜋𝑖.
+
+Důkaz uvedených tvrzení plyne přímo z definice a vlastností reálných funkcí e𝑥 ,
+sin 𝑥, cos 𝑥. Ukažme si pro ilustraci, jak lze například dokázat 2𝜋𝑖-periodicitu expo-
+nenciální funkce:
+                e𝑧+2𝜋𝑖 = e𝑥+𝑖𝑦+2𝜋𝑖 = e𝑥 (cos(𝑦 + 2𝜋) + 𝑖 sin(𝑦 + 2𝜋)) =
+                         = e𝑥 (cos 𝑦 + 𝑖 sin 𝑦) = e𝑥+𝑖𝑦 = e𝑧 .
+
+
+
+2.2.2    Goniometrické funkce
+Goniometrické funkce jsou definovány předpisy
+
+                                  e𝑖𝑧 − e−𝑖𝑧            e𝑖𝑧 + e−𝑖𝑧
+                       sin 𝑧 :=              , cos 𝑧 :=            ,
+                                      2𝑖                     2
+                                     sin 𝑧             cos 𝑧
+                           tg 𝑧 :=         , cotg 𝑧 :=       .
+                                     cos 𝑧             sin 𝑧
+
+Věta 2.6 (Vlastnosti goniometrických funkcí).
+  (i) Všechny goniometrické funkce jsou jednoznačné.
+ (ii) sin 𝑧 a cos 𝑧 jsou funkce periodické s periodou 2𝜋,
+      tg 𝑧 a cotg 𝑧 jsou funkce periodické s periodou 𝜋.
+ (iii) Pro každé 𝑧 ∈ C platí:
+
+                           sin(−𝑧) = − sin 𝑧, cos(−𝑧) = cos 𝑧,
+                          tg(−𝑧) = − tg 𝑧, cotg(−𝑧) = − cotg 𝑧.
+
+ (iv) Pro každé 𝑧 ∈ C platí tzv. Eulerův vzorec
+
+                                      e𝑖𝑧 = cos 𝑧 + 𝑖 sin 𝑧.
+
+  (v)
+                         sin 𝑧 = 0 ⇔ [∃𝑘 ∈ Z : 𝑧 = 𝑘𝜋] ,
+                                     [︁             𝜋    ]︁
+                         cos 𝑧 = 0 ⇔ ∃𝑘 ∈ Z : 𝑧 = + 𝑘𝜋 .
+                                                    2
+2.2 Některé důležité komplexní funkce                                                  11
+
+
+Příklad 2.7. Určete Re 𝑧 a Im 𝑧, je-li 𝑧 = cos(4 + 𝑖).
+
+Řešení.
+                                             e𝑖(4+𝑖) + e−𝑖(4+𝑖)
+                          𝑧 = cos(4 + 𝑖) =                      =
+                                                      2
+      e−1 (cos 4 + 𝑖 sin 4) + e (cos(−4) + 𝑖 sin(−4))   e−1 + e           e−1 − e
+  =                                                   =         cos 4 + 𝑖         sin 4,
+                              2                            2                 2
+a proto
+                      Re 𝑧 = cosh 1 cos 4, Im 𝑧 = − sinh 1 sin 4.
+                                                                                           N
+
+
+2.2.3     Hyperbolické funkce
+Hyperbolické funkce definujeme předpisy
+
+                                  e𝑧 − e−𝑧             e𝑧 + e−𝑧
+                        sinh 𝑧 :=          , cosh 𝑧 :=          ,
+                                      2                    2
+                                     sinh 𝑧              cosh 𝑧
+                          tgh 𝑧 :=          , cotgh 𝑧 :=        .
+                                     cosh 𝑧              sinh 𝑧
+
+Poznámka 2.8. Podobně jako v reálném oboru můžeme i pro komplexní funkce
+zavést pojem inverzní funkce. Na rozdíl od funkcí reálných však budeme definovat
+inverzní funkci i pro funkce, které nejsou prosté. V takovém případě pak bude
+příslušná inverzní funkce funkcí mnohoznačnou. Příkladem může být níže definovaná
+logaritmická funkce.
+
+
+2.2.4     Logaritmická funkce
+Logaritmickou funkci definujeme jako funkci inverzní k funkci exponenciální, tzn.
+
+                               Ln 𝑧 := {𝑤 ∈ C : e𝑤 = 𝑧}.
+
+Z vlastnosti (ii) exponenciální funkce (viz větu 2.5) vyplývá, že definičním oborem
+funkce Ln 𝑧 je množina C ∖ {0}.
+   Buď
+                                 𝑧 = |𝑧|(cos 𝜙 + 𝑖 sin 𝜙),
+kde |𝑧| > 0 a 𝜙 ∈ R, a položme
+
+                                      Ln 𝑧 = 𝑢 + 𝑖𝑣.
+12                                           Komplexní funkce reálné a komplexní proměnné
+
+
+Potom je
+                                                  e𝑢+𝑖𝑣 = 𝑧,
+tj.
+                              e𝑢 (cos 𝑣 + 𝑖 sin 𝑣) = |𝑧| (cos 𝜙 + 𝑖 sin 𝜙) ,
+a proto 1
+                               𝑢 = ln |𝑧| ∧ [∃𝑘 ∈ Z : 𝑣 = 𝜙 + 2𝑘𝜋] .
+
+          Zjistili jsme, že pro každé 𝑧 ∈ C ∖ {0} je
+
+                                 Ln 𝑧 = ln |𝑧| + 𝑖(𝜙 + 2𝑘𝜋), 𝑘 ∈ Z,
+
+neboli, že
+                                        Ln 𝑧 = ln |𝑧| + 𝑖Arg 𝑧.
+
+Příklad 2.9.
+                                                  √        3𝜋
+                             Ln(−1 + 𝑖) = ln          2+      𝑖 + 2𝑘𝜋𝑖, 𝑘 ∈ Z.
+                                                            4
+
+
+ Definice 2.10. Funkci hlavní hodnota logaritmu definujeme na C ∖ {0} předpisem
+
+                                         ln 𝑧 := ln |𝑧| + 𝑖 arg 𝑧.
+
+
+Příklad 2.11.
+                                                           √        3𝜋
+                                      ln(−1 − 𝑖) = ln          2−      𝑖.
+                                                                     4
+
+
+2.2.5           Obecná mocninná funkce
+Připomeňme si: je-li 𝑛 ∈ N resp. −𝑛 ∈ N, je funkce 𝑧 ↦→ 𝑧 𝑛 definovaná předpisem
+                                                                            1
+                                 𝑧 𝑛 := 𝑧𝑧𝑧
+                                        ⏟ .⏞. . 𝑧      resp. 𝑧 𝑛 :=             .
+                                                                        𝑧 −𝑛
+                                         𝑛-krát
+
+          Definujme nyní mocninnou funkci i pro 𝑎 ∈ C takové, že ± 𝑎 ∈
+                                                                     / N:
+                                                                ozn.
+                                  𝑧 𝑎 := {e𝑎𝑠 : 𝑠 ∈ Ln 𝑧} = e𝑎 Ln 𝑧 .
+
+Příklad 2.12.
+
+          2𝑖 = e𝑖 Ln 2 = e𝑖(ln 2+2𝑘𝜋𝑖) = e−2𝑘𝜋+𝑖 ln 2 = e−2𝑘𝜋 (cos(ln 2) + 𝑖 sin(ln 2)) , 𝑘 ∈ Z.
+
+      1
+          Symbol „ln“ zde znamená přirozený logaritmus, tj. funkci z R+ do R.
+2.3 Reálná a imaginární část funkce                                               13
+
+
+2.2.6    𝑛-tá odmocnina
+Funkci 𝑛-tá odmocnina (𝑛 ∈ N, 𝑛 ̸= 1) definujeme předpisem
+                                 √
+                                 𝑛
+                                     𝑧 := {𝑤 ∈ C : 𝑤𝑛 = 𝑧}.
+
+
+
+Cvičení 2.13.
+
+a) Dokažte, že pro každé 0 ̸= 𝑧 ∈ C a 1 < 𝑛 ∈ N platí:
+                                             √
+                                             𝑛
+                                                       1
+                                                 𝑧 = 𝑧𝑛
+                       1
+   a že funkce 𝑧 ↦→ 𝑧 𝑛 je právě 𝑛-značná.
+
+b) Dokažte, že pro 𝑎 = 𝑚 𝑛
+                           , kde 𝑚 ∈ Z ∖ {0} a 𝑛 ∈ N jsou navzájem nesoudělná
+                           𝑎
+   čísla, je funkce 𝑧 ↦→ 𝑧 právě 𝑛-značná.
+
+c) Dokažte, že pro 𝑎 ∈ C ∖ Q je funkce 𝑧 ↦→ 𝑧 𝑎 nekonečněznačná.
+
+
+
+Příklad 2.14.
+                     √       1         1         1 𝜋           𝜋    𝜋
+                       𝑖 = 𝑖 4 = e 4 Ln 𝑖 = e 4 ( 2 𝑖+2𝑘𝜋𝑖) = e 8 𝑖+𝑘 2 𝑖 =
+                     4
+
+
+                      (︁ 𝜋     𝜋 )︁         (︁ 𝜋       𝜋 )︁
+                = cos      +𝑘       + 𝑖 sin       +𝑘        , 𝑘 ∈ {0, 1, 2, 3}.
+                         8     2               8        2
+
+
+
+
+2.3     Reálná a imaginární část funkce
+
+Úmluva. Pokud nebude řečeno jinak, budeme pojmem komplexní funkce rozumět
+funkci jednoznačnou.
+
+Poznámka 2.15. Ukažme si, jak lze každou konečnou komplexní funkci 𝑓 , pro niž
+platí 𝐷𝑓 ⊂ C, tzn. že
+                                           𝑓 : C → C,
+
+vyjádřit pomocí dvou reálných funkcí dvou reálných proměnných.
+14                                  Komplexní funkce reálné a komplexní proměnné
+
+
+Definice 2.16. Buď 𝑓 : C → C. Funkci
+
+                          𝑢 : R2 → R resp. 𝑣 : R2 → R
+
+definovanou na množině
+
+                           {(𝑥, 𝑦) ∈ R2 : 𝑥 + 𝑖𝑦 ∈ 𝐷𝑓 }
+
+předpisem
+
+               𝑢(𝑥, 𝑦) := Re 𝑓 (𝑥 + 𝑖𝑦) resp. 𝑣(𝑥, 𝑦) := Im 𝑓 (𝑥 + 𝑖𝑦)
+nazýváme reálnou resp. imaginární částí funkce 𝑓 .
+Skutečnost, že 𝑢 resp. 𝑣 je reálnou resp. imaginární částí funkce 𝑓 budeme zapisovat
+symbolem
+                                      𝑓 = 𝑢 + 𝑖𝑣.
+
+
+Příklad 2.17. Najděme reálnou a imaginární část funkce
+                                                𝑧
+                                     𝑓 (𝑧) :=     .
+                                                𝑧
+
+
+Řešení.
+                                       𝑥 + 𝑖𝑦  𝑥2 − 𝑦 2     2𝑥𝑦
+                𝑓 (𝑧) = 𝑓 (𝑥 + 𝑖𝑦) =          = 2       +𝑖 2     ,
+                                       𝑥 − 𝑖𝑦  𝑥 +𝑦   2   𝑥 + 𝑦2
+
+a proto 𝑓 = 𝑢 + 𝑖𝑣, kde
+
+                                 𝑥2 − 𝑦 2                2𝑥𝑦
+                    𝑢(𝑥, 𝑦) :=            a 𝑣(𝑥, 𝑦) :=          .
+                                 𝑥2 + 𝑦 2              𝑥2 + 𝑦 2
+
+                                                                                  N
+
+
+
+
+2.4       Limita funkce komplexní proměnné
+
+Úmluva. Píšeme-li
+                                    𝑧0 ̸= 𝑧𝑛 → 𝑧0 ,
+
+myslíme tím, že 𝑧𝑛 → 𝑧0 a že pro všechna dost velká 𝑛 ∈ N je 𝑧𝑛 ∈ C∞ ∖ {𝑧0 }.
+2.4 Limita funkce komplexní proměnné                                                         15
+
+
+ Definice 2.18. Řekneme, že funkce 𝑓 : C∞ → C∞ má v bodě 𝑧0 ∈ C∞ limitu
+ 𝑎 ∈ C∞ a píšeme lim 𝑓 (𝑧) = 𝑎, platí-li implikace
+                      𝑧→𝑧0
+
+
+                                     𝑧0 ̸= 𝑧𝑛 → 𝑧0 ⇒ 𝑓 (𝑧𝑛 ) → 𝑎
+
+ (tím rozumíme: pro každou posloupnost (𝑧𝑛 ) takovou, že 𝑧0 ̸= 𝑧𝑛 → 𝑧0 , platí, že
+ 𝑓 (𝑧𝑛 ) → 𝑎).
+
+
+
+Věta 2.19. Nechť 𝑓 : C∞ → C∞ a nechť 𝑧0 , 𝑎 ∈ C∞ . Potom lim 𝑓 (𝑧) = 𝑎 právě
+                                                                                     𝑧→𝑧0
+tehdy, platí-li
+                      (∀𝑈 (𝑎)) (∃𝑃 (𝑧0 )) (∀𝑧 ∈ 𝑃 (𝑧0 )) : 𝑓 (𝑧) ∈ 𝑈 (𝑎).
+
+
+
+Věta 2.20. Nechť 𝑓 = 𝑢 + 𝑖𝑣 : C → C a nechť 𝑧0 = 𝑥0 + 𝑖𝑦0 a 𝑎 = 𝛼 + 𝑖𝛽.
+Potom lim 𝑓 (𝑧) = 𝑎 právě tehdy, platí-li
+          𝑧→𝑧0
+
+
+                       lim          𝑢(𝑥, 𝑦) = 𝛼    ∧             lim          𝑣(𝑥, 𝑦) = 𝛽.
+                  (𝑥,𝑦)→(𝑥0 ,𝑦0 )                           (𝑥,𝑦)→(𝑥0 ,𝑦0 )
+
+
+
+Příklady 2.21.
+
+a)                    (︂            )︂      (︂         )︂              (︂     )︂
+                            𝑧−𝑖                   1                   1
+                 lim             = lim             = lim                         =
+                 𝑧→𝑖       𝑧2 + 1    𝑧→𝑖         𝑧+𝑖   𝑥+𝑖𝑦→𝑖   𝑥 + 𝑖(𝑦 + 1)
+                                 (︂                                     )︂
+                                           𝑥                −(𝑦 + 1)
+                         = lim                      +𝑖 2                   =
+                          𝑥+𝑖𝑦→𝑖    𝑥2 + (𝑦 + 1)2        𝑥 + (𝑦 + 1)2
+                    (︂               )︂                (︂               )︂
+                            𝑥                               −(𝑦 + 1)              1   1
+       = lim            2          2
+                                        + 𝑖 lim            2          2
+                                                                           = 0 − 𝑖 = − 𝑖.
+        (𝑥,𝑦)→(0,1)    𝑥 + (𝑦 + 1)         (𝑥,𝑦)→(0,1)    𝑥 + (𝑦 + 1)             2   2
+
+b) lim arg 𝑧 neexistuje, protože
+   𝑧→−1
+                    (︁        𝑛
+                                )︁         (︁           )︁
+                                                  (−1)𝑛
+  ∙ −1 ̸= 𝑧𝑛 := cos 𝜋 + (−1)𝑛
+                                   + 𝑖 sin    𝜋 +   𝑛
+                                                           → −1,
+     ∙ arg (𝑧2𝑛 ) → −𝜋,
+     ∙ arg (𝑧2𝑛+1 ) → 𝜋.
+16                                    Komplexní funkce reálné a komplexní proměnné
+
+
+2.5        Spojitost funkce komplexní proměnné
+
+
+Definice 2.22. Řekneme, že funkce 𝑓 : C∞ → C∞ je spojitá v bodě 𝑧0 ∈ C∞ ,
+platí-li
+                             lim 𝑓 (𝑧) = 𝑓 (𝑧0 ).
+                                   𝑧→𝑧0
+
+
+Řekneme, že funkce 𝑓 je spojitá na množině 𝑀 ⊂ C∞ , platí-li pro každé 𝑧0 ∈ 𝑀
+implikace                           }︃
+                        𝑧𝑛 → 𝑧0
+                                       ⇒ 𝑓 (𝑧𝑛 ) → 𝑓 (𝑧0 ).
+                    ∀𝑛 ∈ N : 𝑧𝑛 ∈ 𝑀
+
+Řekneme, že funkce 𝑓 je spojitá, je-li spojitá na svém definičním oboru.
+
+
+
+Věta 2.23. Nechť 𝑓 : C∞ → C∞ a nechť 𝑧0 ∈ C∞ . Potom následující tvrzení
+jsou ekvivalentní:
+
+     (i)
+                                    𝑓 je spojitá v bodě 𝑧0 ,
+  (ii)
+                                𝑧𝑛 → 𝑧0 ⇒ 𝑓 (𝑧𝑛 ) → 𝑓 (𝑧0 ),
+ (iii)
+                 (∀𝑈 (𝑓 (𝑧0 ))) (∃𝑈 (𝑧0 )) (∀𝑧 ∈ 𝑈 (𝑧0 )) : 𝑓 (𝑧) ∈ 𝑈 (𝑓 (𝑧0 )) .
+
+
+Cvičení 2.24. Rozmyslete si, jak spolu souvisí spojitost funkce
+
+                                 𝑓 = 𝑢 + 𝑖𝑣 : C → C
+
+se spojitostí funkcí
+                                     𝑢, 𝑣 : R2 → R.
+
+
+Příklady 2.25.
+
+a) Funkce arg 𝑧 není spojitá, neboť není spojitá (např.) v bodě −1
+   (viz příklad 2.21 b) ).
+                                                               / R− ∧ 𝑧 ̸= 0}.
+b) Funkce arg 𝑧 je spojitá na množině C ∖ (−∞, 0⟩ = {𝑧 ∈ C : 𝑧 ∈
+2.6 Komplexní funkce reálné proměnné. Křivky                                  17
+
+
+2.6        Komplexní funkce reálné proměnné. Křivky
+Buď 𝑓 komplexní funkcí reálné proměnné, tj. buď 𝑓 zobrazením z R do C∞ . Podobně
+jako u komplexních funkcí komplexní proměnné můžeme i zde zavést pojem limity
+a spojitosti.
+
+
+Definice 2.26. Buď 𝑓 : R → C∞ .
+Řekneme, že funkce 𝑓 má v bodě 𝑡0 ∈ R limitu 𝑎 ∈ C∞ a píšeme lim 𝑓 (𝑡) = 𝑎,
+                                                                     𝑡→𝑡0
+platí-li
+                        𝑡0 ̸= 𝑡𝑛 → 𝑡0 (v R) ⇒ 𝑓 (𝑡𝑛 ) → 𝑎.
+Řekneme, že funkce 𝑓 je spojitá v bodě 𝑡0 ∈ R, platí-li
+
+                                  lim 𝑓 (𝑡) = 𝑓 (𝑡0 ).
+                                  𝑡→𝑡0
+
+
+Řekneme, že funkce 𝑓      je spojitá na množině 𝑀 ⊂ R, platí-li pro každé 𝑡0 ∈ 𝑀
+implikace                                }︃
+                            𝑡𝑛 → 𝑡0
+                                              ⇒ 𝑓 (𝑡𝑛 ) → 𝑓 (𝑡0 ).
+                       ∀𝑛 ∈ N : 𝑡𝑛 ∈ 𝑀
+Řekneme, že funkce 𝑓 je spojitá, je-li spojitá na svém definičním oboru.
+
+
+   Velice důležitou třídu spojitých funkcí tvoří křivky.
+
+Definice 2.27. Křivkou v C∞ (resp. v C) rozumíme každou spojitou komplexní
+funkci reálné proměnné
+
+                          𝛾 : 𝐼 → C∞ (resp. 𝛾 : 𝐼 → C),
+
+kde 𝐼 = 𝐷𝛾 ⊂ R je interval.
+Množinu
+                      ⟨𝛾⟩ := 𝛾(𝐼) = {𝛾(𝑡) : 𝑡 ∈ 𝐼} ⊂ C∞
+pak nazýváme geometrickým obrazem křivky 𝛾. Je-li 𝑀 = ⟨𝛾⟩, říkáme, že 𝛾 je
+parametrizací množiny 𝑀 .
+
+Poznámka 2.28. Již jsme si všimli, že existuje vzájemně jednoznačný vztah mezi
+body R2 a body C:
+                              (𝑥, 𝑦) ↔ 𝑥 + 𝑖𝑦.
+   Podobně si lze všimnout, že existuje vzájemně jednoznačný vztah mezi křivkami
+v R2 a křivkami v C:
+                         𝛾 = (𝛾1 , 𝛾2 ) ↔ 𝛾 = 𝛾1 + 𝑖𝛾2 .
+18                                      Komplexní funkce reálné a komplexní proměnné
+
+
+Můžeme proto i pro křivky v C považovat za známé pojmy zavedené pro křivky v R2
+(viz [1]). Uveďme pro příklad některé z nich:
+∙ jednoduchá křivka,
+∙ uzavřená křivka,
+∙ jednoduchá uzavřená křivka,
+∙ opačně orientovaná křivka,
+∙ hladký oblouk,
+∙ po částech hladká křivka,
+∙ počáteční a koncový bod křivky,
+∙ derivace křivky v bodě,
+∙ tečný vektor křivky, ... .
+
+Cvičení 2.29. Znázorněte v Gaussově rovině geometrický obraz křivky 𝛾, je-li
+
+a) 𝛾(𝑡) := 2 − 3𝑖 + 2e−2𝑖𝑡 , 𝑡 ∈ ⟨0, 34 𝜋⟩;
+           ⎧
+               𝑖𝑡           𝜋
+           ⎨4e , 𝑡 ∈ ⟨0, 2 ⟩,
+           ⎪
+b) 𝛾(𝑡) := 𝑖(4 + 𝜋2 − 𝑡), 𝑡 ∈ ⟨ 𝜋2 , 4 + 𝜋2 ⟩,
+           ⎪
+             𝑡 − 4 − 𝜋2 , 𝑡 ∈ ⟨4 + 𝜋2 , 8 + 𝜋2 ⟩.
+           ⎩
+
+
+
+ Definice 2.30.
+
+ ∙ Uzávěrem množiny 𝑀 ⊂ C∞ rozumíme množinu
+
+          𝑀 := {𝑧 ∈ C∞ : existuje posloupnost (𝑧𝑛 ) v 𝑀 taková, že 𝑧𝑛 → 𝑧}.
+
+     (Rozumíme-li uzavřenými množinami doplňky množin otevřených, lze 𝑀 ekvi-
+     valentně definovat jako nejmenší uzavřenou množinu obsahující 𝑀 .)
+ ∙ Množiny 𝐴, 𝐵 ⊂ C∞ nazýváme oddělenými, platí-li
+
+                                     𝐴 ∩ 𝐵 = 𝐴 ∩ 𝐵 = ∅.
+
+ ∙ Množina 𝑀 ⊂ C∞ se nazývá souvislá, nelze-li ji napsat jako sjednocení dvou
+   neprázdných oddělených množin. Tzn. že 𝑀 ⊂ C∞ je souvislá, platí-li implikace
+                                     }︃
+                       𝑀 =𝐴∪𝐵
+                                         ⇒ [𝐴 = ∅ ∨ 𝐵 = ∅] .
+                   𝐴∩𝐵 =𝐴∩𝐵 =∅
+2.6 Komplexní funkce reálné proměnné. Křivky                                              19
+
+
+ Definice 2.31. Množina Ω ⊂ C∞ se nazývá oblastí, platí-li současně tyto dvě
+ podmínky:
+ (1) Ω je otevřená množina (viz definici 1.9),
+ (2) Ω je souvislá množina (tzn. – v případě otevřené množiny – že každé dva body
+     Ω lze spojit křivkou v Ω; přesněji: pro každé dva body 𝑧1 , 𝑧2 ∈ Ω existuje
+     křivka 𝛾 : ⟨𝑎, 𝑏⟩ → Ω taková, že 𝛾(𝑎) = 𝑧1 , 𝛾(𝑏) = 𝑧2 ).
+
+
+
+ Definice 2.32. Buď 𝑀 ⊂ C∞ . Množinu 𝐾 ⊂ 𝑀 nazýváme komponentou množiny
+ 𝑀 , má-li současně tyto dvě vlastnosti:
+ (1) 𝐾 je souvislá množina;
+ (2) je-li 𝐾 * ⊂ 𝑀 souvislá množina obsahující 𝐾 (tzn. 𝐾 ⊂ 𝐾 * ), je 𝐾 = 𝐾 * . a
+      a
+          Komponentou množiny tedy nazýváme každou její maximální souvislou podmnožinu.
+
+
+
+Poznámka 2.33. Dá se ukázat,1 že každá množina 𝑀 ⊂ C∞ je sjednocením sys-
+tému všech svých komponent; tento systém je přitom disjunktní.
+
+
+ Definice 2.34. Oblast Ω ⊂ C∞ , jejíž doplněk v C∞ (tj. množina C∞ ∖ Ω) má
+ právě 𝑛 různých komponent, se nazývá 𝑛–násobně souvislá oblast. Jednonásobně
+ souvislá oblast se nazývá jednoduše souvislá oblast.
+
+
+Příklady 2.35.
+
+a) ∅, C, C∞ , 𝑈 (𝑧), kde 𝑧 ∈ C∞ , jsou jednoduše souvislé oblasti.
+b) 𝑃 (𝑧), C ∖ {𝑧}, kde 𝑧 ∈ C, jsou dvojnásobně souvislé oblasti.
+c) 𝑈 (1, 2010) ∖ {2, 4, 5 + 𝑖} je čtyřnásobně souvislá oblast.
+d) 𝑈 (3, 2) ∪ 𝑈 (4𝑖, 3) není oblast (není souvislá).
+e) C∞ ∖ {𝑧 ∈ C : arg 𝑧 ∈ ⟨0, 𝜋4 ⟩} není oblast (není otevřená).
+
+
+
+
+  1
+      Viz např. [4].
+20
+
+
+
+
+Kapitola 3
+
+Derivace komplexní funkce
+komplexní proměnné
+
+3.1            Derivace funkce
+
+Definice 3.1. Buď 𝑓 : C → C.
+Derivaci funkce 𝑓 v bodě 𝑧0 ∈ C definujeme rovností
+
+                                                      𝑓 (𝑧) − 𝑓 (𝑧0 )
+                                      𝑓 ′ (𝑧0 ) := lim                ,
+                                                 𝑧→𝑧0     𝑧 − 𝑧0
+existuje-li limita vpravo a je-li konečná.
+Řekneme, že funkce 𝑓 je holomorfní na množině Ω, je-li Ω ⊂ C otevřená množina
+a existuje-li 𝑓 ′ (𝑧) pro každé 𝑧 ∈ Ω.
+Řekneme, že funkce 𝑓 je holomorfní v bodě 𝑧0 ∈ C, je-li 𝑓 holomorfní na nějakém
+okolí bodu 𝑧0 (tj. má-li derivaci v každém bodě nějakého okolí 𝑈 (𝑧0 )).
+
+
+Poznámka 3.2. Všimněme si, že definice derivace je formálně totožná s definicí
+derivace reálné funkce reálné proměnné. Formálně stejné by byly formulace i důkazy
+mnoha vět o „počítání“ derivací.1 Nebudeme je proto uvádět.
+
+
+Věta 3.3. Má-li funkce 𝑓 : C → C derivaci v bodě 𝑧0 ∈ C, je 𝑓 v bodě 𝑧0 spojitá.
+
+Důkaz. Z předpokladu
+                                                   𝑓 (𝑧) − 𝑓 (𝑧0 )
+                                    𝑓 ′ (𝑧0 ) = lim                ∈C
+                                              𝑧→𝑧0     𝑧 − 𝑧0
+     1
+         Máme na mysli např. věty o derivování součtu, rozdílu, součinu, podílu, složené funkce, ... .
+3.1 Derivace funkce                                                                            21
+
+
+plyne existence prstencového okolí 𝑃 (𝑧0 ) takového, že platí
+                                   ⃒                 ⃒
+                                   ⃒ 𝑓 (𝑧) − 𝑓 (𝑧0 ) ⃒
+                    ∀𝑧 ∈ 𝑃 (𝑧0 ) : ⃒
+                                   ⃒                 ⃒ < |𝑓 ′ (𝑧0 )| + 1,
+                                         𝑧 − 𝑧0 ⃒
+
+a proto taky
+
+                  ∀𝑧 ∈ 𝑃 (𝑧0 ) : 0 5 |𝑓 (𝑧) − 𝑓 (𝑧0 )| < (|𝑓 ′ (𝑧0 )| + 1) |𝑧 − 𝑧0 |.
+
+   Vezměme nyní libovolnou posloupnost (𝑧𝑛 ) takovou, že 𝑧𝑛 → 𝑧0 . Z výše uvede-
+ného tvrzení pak vyplývá, že |𝑓 (𝑧𝑛 ) − 𝑓 (𝑧0 )| → 0, a proto 𝑓 (𝑧𝑛 ) → 𝑓 (𝑧0 ).
+   Právě jsme dokázali spojitost funkce 𝑓 v bodě 𝑧0 (viz větu 2.23).
+
+
+
+
+Věta 3.4. Funkce 𝑓 = 𝑢 + 𝑖𝑣 má v bodě 𝑧0 = 𝑥0 + 𝑖𝑦0 derivaci právě tehdy, platí-li
+tyto dvě podmínky:
+  (i) 𝑢 a 𝑣 jsou diferencovatelné v bodě (𝑥0 , 𝑦0 ), a
+ (ii) 𝑢 a 𝑣 splňují v bodě (𝑥0 , 𝑦0 ) tzv. Cauchyho–Riemannovy podmínky:
+
+                                             𝜕𝑢              𝜕𝑣
+                                                (𝑥0 , 𝑦0 ) =    (𝑥0 , 𝑦0 ),
+                                             𝜕𝑥              𝜕𝑦
+                                             𝜕𝑢              𝜕𝑣
+                                         −      (𝑥0 , 𝑦0 ) =    (𝑥0 , 𝑦0 ).
+                                             𝜕𝑦              𝜕𝑥
+
+Navíc, pokud 𝑓 ′ (𝑧0 ) existuje, platí
+
+                              𝜕𝑢               𝜕𝑣            𝜕𝑣               𝜕𝑢
+                𝑓 ′ (𝑧0 ) =      (𝑥0 , 𝑦0 ) + 𝑖 (𝑥0 , 𝑦0 ) =    (𝑥0 , 𝑦0 ) − 𝑖 (𝑥0 , 𝑦0 ).
+                              𝜕𝑥               𝜕𝑥            𝜕𝑦               𝜕𝑦
+   a
+       Připomeňme si důležité tvrzení - postačující podmínku diferencovatelnosti:
+                                                     𝜕𝜙 𝜕𝜙
+                   Buď 𝜙 : R2 → R. Jsou-li funkce       a         spojité v bodě (𝑥0 , 𝑦0 ),
+                                                     𝜕𝑥     𝜕𝑦
+                   je funkce 𝜙 diferencovatelná v bodě (𝑥0 , 𝑦0 ).
+
+
+
+
+Poznámka 3.5. Vyjádření 𝑓 ′ pomocí parciálních derivací funkcí 𝑢 a 𝑣 a z něho ply-
+noucí Cauchyho–Riemannovy podmínky by neměly být po prohlédnutí následujících
+řádků žádným překvapením. 1
+   1
+       Je třeba si ovšem domyslet smysl výrazů typu: „ lim . . .“ .
+                                                            ℎ→0
+                                                            ℎ∈R
+22                                       Derivace komplexní funkce komplexní proměnné
+
+
+Všimněme si: existuje-li 𝑓 ′ (𝑧0 ), je
+
+                       𝑓 (𝑧) − 𝑓 (𝑧0 )       𝑓 (𝑥0 + ℎ + 𝑖𝑦0 ) − 𝑓 (𝑥0 + 𝑖𝑦0 )
+       𝑓 ′ (𝑧0 ) = lim                 = lim                                   =
+                  𝑧→𝑧0     𝑧 − 𝑧0        ℎ→0 (𝑥0 + ℎ + 𝑖𝑦0 ) − (𝑥0 + 𝑖𝑦0 )
+                                          ℎ∈R
+
+                      𝑢(𝑥0 + ℎ, 𝑦0 ) + 𝑖𝑣(𝑥0 + ℎ, 𝑦0 ) − 𝑢(𝑥0 , 𝑦0 ) − 𝑖𝑣(𝑥0 , 𝑦0 )
+              = lim                                                                 =
+                  ℎ→0                (𝑥0 + ℎ − 𝑥0 ) + 𝑖(𝑦0 − 𝑦0 )
+                  ℎ∈R
+
+                      𝑢(𝑥0 + ℎ, 𝑦0 ) − 𝑢(𝑥0 , 𝑦0 )         𝑣(𝑥0 + ℎ, 𝑦0 ) − 𝑣(𝑥0 , 𝑦0 )
+              = lim                                + 𝑖 lim                              =
+                  ℎ→0             ℎ                    ℎ→0             ℎ
+                  𝜕𝑢               𝜕𝑣
+              =      (𝑥0 , 𝑦0 ) + 𝑖 (𝑥0 , 𝑦0 ),
+                  𝜕𝑥               𝜕𝑥
+a podobně
+
+                       𝑓 (𝑧) − 𝑓 (𝑧0 )       𝑓 (𝑥0 + 𝑖(𝑦0 + 𝑠)) − 𝑓 (𝑥0 + 𝑖𝑦0 )
+       𝑓 ′ (𝑧0 ) = lim                 = lim                                    =
+                  𝑧→𝑧0     𝑧 − 𝑧0        𝑠→0 (𝑥0 + 𝑖(𝑦0 + 𝑠)) − (𝑥0 + 𝑖𝑦0 )
+                                          𝑠∈R
+
+                      𝑢(𝑥0 , 𝑦0 + 𝑠) + 𝑖𝑣(𝑥0 , 𝑦0 + 𝑠) − 𝑢(𝑥0 , 𝑦0 ) − 𝑖𝑣(𝑥0 , 𝑦0 )
+              = lim                                                                 =
+                  𝑠→0                (𝑥0 − 𝑥0 ) + 𝑖(𝑦0 + 𝑠 − 𝑦0 )
+                  𝑠∈R
+
+                      𝑣(𝑥0 , 𝑦0 + 𝑠) − 𝑣(𝑥0 , 𝑦0 ) 1     𝑢(𝑥0 , 𝑦0 + 𝑠) − 𝑢(𝑥0 , 𝑦0 )
+              = lim                               + lim                               =
+                  𝑠→0              𝑠               𝑖 𝑠→0              𝑠
+                  𝜕𝑣               𝜕𝑢
+              =      (𝑥0 , 𝑦0 ) − 𝑖 (𝑥0 , 𝑦0 ).
+                  𝜕𝑦               𝜕𝑦
+
+
+Příklad 3.6. Zjistěme, ve kterých bodech má funkce
+
+                                           𝑓 (𝑧) := e𝑧
+
+derivaci, a vyjádřeme ji.
+
+
+Řešení.
+Pro každé 𝑥 + 𝑖𝑦 ∈ C platí:
+
+                          𝑓 (𝑥 + 𝑖𝑦) = e𝑥+𝑖𝑦 = e𝑥 cos 𝑦 +𝑖 e𝑥 sin 𝑦 ,
+                                               ⏟ ⏞         ⏟ ⏞
+                                                  =:𝑢(𝑥,𝑦)    =:𝑣(𝑥,𝑦)
+
+
+                               𝜕𝑢                     𝜕𝑣
+                                  (𝑥, 𝑦) = e𝑥 cos 𝑦 =    (𝑥, 𝑦),
+                               𝜕𝑥                     𝜕𝑦
+                                 𝜕𝑢                     𝜕𝑣
+                             −      (𝑥, 𝑦) = e𝑥 sin 𝑦 =    (𝑥, 𝑦).
+                                 𝜕𝑦                     𝜕𝑥
+3.2 Harmonické funkce, harmonicky sdružené funkce                                   23
+
+
+Protože funkce 𝑢 a 𝑣 jsou navíc zřejmě diferencovatelné v každém bodě (𝑥, 𝑦) ∈ R2 ,
+platí pro každé 𝑧 = 𝑥 + 𝑖𝑦 ∈ C, že
+                                                           𝜕𝑢           𝜕𝑣
+                               𝑓 ′ (𝑧) = 𝑓 ′ (𝑥 + 𝑖𝑦) =       (𝑥, 𝑦) + 𝑖 (𝑥, 𝑦) =
+                                                           𝜕𝑥           𝜕𝑥
+                         = e𝑥 cos 𝑦 + 𝑖e𝑥 sin 𝑦 = e𝑥+𝑖𝑦 = 𝑓 (𝑥 + 𝑖𝑦) = 𝑓 (𝑧).
+                                                                                    N
+
+
+3.2            Harmonické funkce,
+               harmonicky sdružené funkce
+
+ Definice 3.7. Buď 𝑀 ⊂ R2 otevřená množina. Řekneme, že funkce 𝜙 : R2 → R je
+ harmonická na množině 𝑀 , platí-li pro každý bod (𝑥, 𝑦) ∈ 𝑀 tyto dvě podmínky:
+  (1) 𝜙 má v bodě (𝑥, 𝑦) spojité všechny parciální derivace až do druhého řádu
+      včetně (tj. 𝜙 je třídy 𝐶 2 na 𝑀 ),
+                           2               2
+  (2) Δ𝜙(𝑥, 𝑦) := 𝜕𝜕𝑥𝜙2 (𝑥, 𝑦) + 𝜕𝜕𝑦𝜙2 (𝑥, 𝑦) = 0.
+
+
+Příklady 3.8.
+
+a) Funkce 𝜙(𝑥, 𝑦) := 𝑥 + 𝑦 + e𝑥 cos 𝑦 je harmonická na R2 .
+b) Funkce 𝜙(𝑥, 𝑦) := Im (ln(𝑥 + 𝑖𝑦)) není harmonická na R2 ∖ {(0, 0)}. 1
+
+Úmluva. V dalším budeme psát zkráceně (ale nepříliš přesně), že „funkce 𝜙 je
+harmonická na množině Ω ⊂ C“, místo správného „funkce 𝜙 je harmonická na
+množině {(𝑥, 𝑦) ∈ R2 : 𝑥 + 𝑖𝑦 ∈ Ω}“.
+
+Pozorování 3.9. Předpokládejme, že funkce 𝑓 = 𝑢 + 𝑖𝑣 má v každém bodě ob-
+lasti Ω ⊂ C derivaci druhého řádu 2 a že funkce 𝑢 a 𝑣 jsou třídy 𝐶 2 na množině
+{(𝑥, 𝑦) ∈ R2 : 𝑥 + 𝑖𝑦 ∈ Ω}. Z věty 3.4 pak plyne, že pro každý bod 𝑥 + 𝑖𝑦 ∈ Ω platí
+      1
+          Otázka čtenáři: Proč?
+      2
+          Buď 𝑛 ∈ N. Definujme (𝑛 + 1)–ní derivaci funkce 𝑓 v bodě 𝑧0 ∈ C indukcí
+                                                      (︁    )︁′
+                                       𝑓 (𝑛+1) (𝑧0 ) = 𝑓 (𝑛) (𝑧0 ),
+
+tj.
+                                                        𝑓 (𝑛) (𝑧) − 𝑓 (𝑛) (𝑧0 )
+                                     𝑓 (𝑛+1) (𝑧0 ) = lim                        ,
+                                                   𝑧→𝑧0         𝑧 − 𝑧0
+existuje-li limita vpravo a je-li konečná.
+24                                        Derivace komplexní funkce komplexní proměnné
+
+
+
+                                𝜕𝑢           𝜕𝑣        𝜕𝑣           𝜕𝑢
+              𝑓 ′ (𝑥 + 𝑖𝑦) =       (𝑥, 𝑦) + 𝑖 (𝑥, 𝑦) =    (𝑥, 𝑦) − 𝑖 (𝑥, 𝑦),
+                                𝜕𝑥           𝜕𝑥        𝜕𝑦           𝜕𝑦
+
+                             𝜕 2𝑢            𝜕 2𝑣            𝜕 2𝑢            𝜕 2𝑣
+           𝑓 ′′ (𝑥 + 𝑖𝑦) =        (𝑥, 𝑦) + 𝑖      (𝑥, 𝑦) = −      (𝑥, 𝑦) − 𝑖      (𝑥, 𝑦).
+                             𝜕𝑥2             𝜕𝑥2             𝜕𝑦 2            𝜕𝑦 2
+    Zaměřme nyní svoji pozornost na poslední z uvedených rovností: porovnáním
+reálných a imaginárních částí zjistíme, že
+
+                         ∀𝑥 + 𝑖𝑦 ∈ Ω : Δ𝑢(𝑥, 𝑦) = 0 = Δ𝑣(𝑥, 𝑦),
+
+neboli, že funkce 𝑢 a 𝑣 jsou na oblasti Ω harmonické.
+
+     Následující věta toto pozorování ještě zobecňuje.
+
+
+Věta 3.10. Nechť funkce 𝑓 = 𝑢 + 𝑖𝑣 je holomorfní na oblasti Ω ⊂ C. Pak funkce
+𝑢 a 𝑣 jsou harmonické na Ω.
+
+
+
+Definice 3.11. Řekneme, že funkce 𝑢, 𝑣 : R2 → R jsou harmonicky sdružené na
+oblasti Ω ⊂ C, platí-li současně:
+(1) 𝑢 a 𝑣 jsou harmonické na Ω,
+(2) 𝑢 a 𝑣 splňují na Ω Cauchyho–Riemannovy podmínky.
+
+
+Pozorování 3.12. Všimněme si, že harmonicky sdružené funkce tvoří právě reálné
+a imaginární části holomorfních funkcí.
+
+Příklad 3.13. Najděme (existuje-li) holomorfní funkci 𝑓 = 𝑢 + 𝑖𝑣, je-li
+
+                                   𝑢(𝑥, 𝑦) := 𝑥2 − 𝑦 2 + 2𝑥𝑦.
+
+
+Řešení. Hledejme funkci 𝑣 : R2 → R „svázanou“ Cauchyho–Riemannovými pod-
+mínkami s funkcí 𝑢:
+
+            𝜕𝑢                    𝜕𝑣
+               (𝑥, 𝑦) = 2𝑥 + 2𝑦 =    (𝑥, 𝑦) ⇒ 𝑣(𝑥, 𝑦) = 2𝑥𝑦 + 𝑦 2 + 𝜙(𝑥),
+            𝜕𝑥                    𝜕𝑦
+kde 𝜙 : R → R. Nyní dosaďme do druhé z Cauchyho–Riemannových podmínek:
+
+                        𝜕𝑢                    𝜕𝑣
+                    −      (𝑥, 𝑦) = 2𝑦 − 2𝑥 =    (𝑥, 𝑦) = 2𝑦 + 𝜙′ (𝑥),
+                        𝜕𝑦                    𝜕𝑥
+3.3 Poznámka ke „geometrickému významu“ derivace                                  25
+
+
+a proto
+                                   𝜙(𝑥) = −𝑥2 + 𝑐, kde 𝑐 ∈ R,
+                                   𝑣(𝑥, 𝑦) = 2𝑥𝑦 + 𝑦 2 − 𝑥2 + 𝑐.
+      Snadno se lze přesvědčit,1 že funkce
+
+                      𝑓 (𝑥 + 𝑖𝑦) := 𝑥2 − 𝑦 2 + 2𝑥𝑦 + 𝑖(2𝑥𝑦 + 𝑦 2 − 𝑥2 + 𝑐)
+
+je při každé volbě 𝑐 ∈ R holomorfní na C.
+                                                                                   N
+
+
+Věta 3.14. Nechť 𝑢 resp. 𝑣 je harmonická funkce na jednoduše souvislé
+oblasti Ω ⊂ C. Potom existuje až na ryze imaginární resp. reálnou konstantu
+jednoznačně určená funkce 𝑓 : C → C taková, že
+  (i) 𝑓 je holomorfní na Ω,
+ (ii) pro každé 𝑥+𝑖𝑦 ∈ Ω platí: 𝑢(𝑥, 𝑦) = Re 𝑓 (𝑥+𝑖𝑦) resp. 𝑣(𝑥, 𝑦) = Im 𝑓 (𝑥+𝑖𝑦).
+
+
+Cvičení 3.15.
+a) Najděte všechny na oblasti C ∖ {0} holomorfní funkce 𝑓 = 𝑢 + 𝑖𝑣, kde
+                                                                𝑦
+                                             𝑣(𝑥, 𝑦) :=               .
+                                                             𝑥2 + 𝑦 2
+b) Dokažte, že je funkce
+                                           𝑣(𝑥, 𝑦) := ln(𝑥2 + 𝑦 2 )
+      harmonická na oblasti C ∖ {0}, a že přesto neexistuje funkce 𝑢 : R2 → R taková,
+      aby 𝑓 := 𝑢 + 𝑖𝑣 byla holomorfní na C ∖ {0}.
+
+
+
+3.3         Poznámka ke „geometrickému významu“
+            derivace
+
+Předpokládejme, že je funkce 𝑓 : C → C holomorfní v bodě 𝑧0 ∈ C a že
+                                                                        ′
+                                  0 ̸= 𝑓 ′ (𝑧0 ) = |𝑓 ′ (𝑧0 )| e𝑖 arg 𝑓 (𝑧0 ) .
+
+      Z definice derivace pak plyne, že
+                                ⃒                 ⃒
+                                ⃒ 𝑓 (𝑧) − 𝑓 (𝑧0 ) ⃒
+                            lim ⃒                 ⃒ = |𝑓 ′ (𝑧0 )| ∈ R+ ,
+                           𝑧→𝑧0 ⃒     𝑧 − 𝑧0 ⃒
+  1
+      Stačí ověřit podmínky (i) a (ii) z věty 3.4.
+26                                           Derivace komplexní funkce komplexní proměnné
+
+
+a proto pro 𝑧 „blízké“ bodu 𝑧0 je číslo |𝑓 (𝑧) − 𝑓 (𝑧0 )| „blízké“ číslu |𝑓 ′ (𝑧0 )| · |𝑧 − 𝑧0 |.
+Jinak řečeno: pro „malá“ 𝛿 > 0 se 𝑓 –obraz kružnice {𝑧 ∈ C : |𝑧 − 𝑧0 | = 𝛿} „málo
+liší“ od kružnice {𝑤 ∈ C : |𝑤 − 𝑓 (𝑧0 )| = |𝑓 ′ (𝑧0 )| · 𝛿}.
+    Ukažme si nyní, jak lze geometricky interpretovat arg 𝑓 ′ (𝑧0 ). Buď 𝛾 libovolný
+hladký oblouk v C takový, že 𝛾(𝑡0 ) = 𝑧0 . Pak číslo arg 𝛾 ′ (𝑡0 ) udává úhel, který
+svírá tečný vektor 𝛾 ′ (𝑡0 ) s kladnou částí reálné osy.1 Teď uvažujme (na „dostatečně
+malém“ okolí bodu 𝑡0 korektně definovanou) křivku Γ(𝑡) := 𝑓 (𝛾(𝑡)) a zkoumejme
+odchylku tečného vektoru Γ′ (𝑡0 ) od kladné části reálné osy, tj. argument Γ′ (𝑡0 ).
+Protože Γ′ (𝑡0 ) = 𝑓 ′ (𝛾(𝑡0 )) 𝛾 ′ (𝑡0 ) = 𝑓 ′ (𝑧0 )𝛾 ′ (𝑡0 ), je
+
+                                arg 𝑓 ′ (𝑧0 ) + arg 𝛾 ′ (𝑡0 ) ∈ Arg Γ′ (𝑡0 ).
+
+Jinak řečeno: číslo arg 𝑓 ′ (𝑧0 ) udává úhel, o který je třeba otočit směrový vektor
+tečny hladkého oblouku 𝛾 v bodě 𝛾(𝑡0 ) = 𝑧0 tak, abychom dostali směrový vektor
+tečny křivky Γ := 𝑓 ∘ 𝛾 v bodě Γ(𝑡0 ) = 𝑓 (𝑧0 ), přičemž na konkrétní volbě křivky 𝛾
+nezáleží.
+   Tyto úvahy nás vedou k následující definici.
+
+
+ Definice 3.16. Buď funkce 𝑓 : C → C holomorfní v bodě 𝑧0 a buď 𝑓 ′ (𝑧0 ) ̸= 0.
+ Číslo |𝑓 ′ (𝑧0 )| nazýváme koeficientem roztažnosti funkce 𝑓 v bodě 𝑧0 . a
+ Číslo arg 𝑓 ′ (𝑧0 ) nazýváme úhlem otočení funkce 𝑓 v bodě 𝑧0 .
+     Je-li navíc |𝑓 ′ (𝑧0 )| < 1 resp. |𝑓 ′ (𝑧0 )| > 1, mluvíme někdy o kontrakci resp. dilataci funkce 𝑓
+         a
+
+ v bodě 𝑧0 .
+
+
+
+
+     1
+         Kreslete si obrázek!
+                                                                                                 27
+
+
+
+
+Kapitola 4
+
+Konformní zobrazení
+
+4.1       Základní vlastnosti
+
+ Definice 4.1. Řekneme, že funkce 𝑓 : C∞ → C∞                           je konformní na otevřené
+ množině 𝐺 ⊂ C∞ , platí-li současně:
+  (1) 𝑓 je spojitá a prostá na 𝐺,
+  (2) 𝑓 ′ existuje ve všech bodech množiny 𝐺 s výjimkou nejvýše konečně mnoha.
+
+
+Cvičení 4.2. Rozmyslete si, na jakých oblastech jsou konformní funkce:
+
+                                  e𝑧 , ln 𝑧, sin 𝑧, 𝑧 2 , 𝑧 4 , ... .
+
+
+ Definice 4.3. Řekneme, že otevřené množiny 𝐺1 , 𝐺2 ⊂ C∞                         jsou konformně
+ ekvivalentní, existuje-li funkce 𝑓 : C∞ → C∞ taková, že
+  (1) 𝑓 je konformní na 𝐺1 ,
+  (2) 𝑓 (𝐺1 ) = 𝐺2 .
+
+Vlastnosti konformních funkcí
+ i) Je-li 𝑓 konformní na 𝐺, je 0 ̸= 𝑓 ′ (𝑧) ∈ C pro všechna 𝑧 ∈ 𝐺 s výjimkou nej-
+    výše dvou bodů: bodu ∞ (pokud patří do 𝐺) a bodu (je-li v 𝐺 takový), jehož
+    𝑓 –obrazem je ∞. 1
+
+ii) Funkce inverzní ke konformnímu zobrazení je konformní.
+   1
+    Všimněme si, že odtud vyplývá, že konformní funkce 𝑓 zachovává úhly mezi křivkami vy-
+cházejícími z bodu 𝑧0 (𝑧0 ∈ 𝐺, 𝑧0 ̸= ∞ =  ̸ 𝑓 (𝑧0 )) – viz geometrický význam arg 𝑓 ′ (𝑧0 ) na straně
+26. Této vlastnosti funkce 𝑓 se říká konformnost v bodě 𝑧0 .
+28                                                                  Konformní zobrazení
+
+
+iii) Obrazem oblasti při konformním zobrazení je oblast.
+
+iv) Rozdělme nyní všechny jednoduše souvislé oblasti v C∞ do čtyř skupin:
+
+         1. skupina obsahuje pouze prázdnou množinu,
+         2. skupina obsahuje pouze C∞ ,
+         3. skupina obsahuje všechny oblasti tvaru C∞ ∖ {𝑧0 }, kde 𝑧0 ∈ C∞ ,
+         4. skupina obsahuje všechny ostatní jednoduše souvislé oblasti. 1
+
+         Pak platí: jednoduše souvislé oblasti Ω1 a Ω2 jsou konformně ekvivalentní právě
+         tehdy, patří-li obě do stejné skupiny.
+
+Prozkoumejme nyní podrobněji jeden velice důležitý typ konformních zobrazení.
+
+
+4.2           Lineární lomené funkce
+
+ Definice 4.4. Lineární lomenou funkcí rozumíme každé zobrazení 𝑓 : C∞ → C∞ ,
+ k němuž existují čísla 𝑎, 𝑏, 𝑐, 𝑑 ∈ C taková, že 𝑎𝑑 − 𝑏𝑐 ̸= 0 a že
+                                   {︃
+                                      𝑎𝑧+𝑏
+                                      𝑐𝑧+𝑑
+                                           , je-li 𝑧 ∈ C,
+                           𝑓 (𝑧) =    𝑎
+                                      𝑐
+                                        ,    je-li 𝑧 = ∞.
+
+
+Vlastnosti lineárních lomených funkcí
+ i) Lineární lomené funkce jsou jediná konformní zobrazení C∞ na C∞ .
+
+ii) Inverzní zobrazení k lineární lomené funkci je lineární lomená funkce.
+
+iii) Obrazem zobecněné kružnice při lineárním lomeném zobrazení je zobecněná
+     kružnice. (Zobecněnou kružnicí rozumíme kružnici (v C) nebo přímku – k té
+     počítáme i bod ∞.)
+
+iv) Nechť každá z množin {𝑧1 , 𝑧2 , 𝑧3 }, {𝑤1 , 𝑤2 , 𝑤3 } obsahuje tři navzájem různá
+    čísla z C∞ . Pak existuje právě jedna lineární lomená funkce 𝑓 , pro niž je 𝑓 (𝑧1 ) =
+    = 𝑤1 , 𝑓 (𝑧2 ) = 𝑤2 a 𝑓 (𝑧3 ) = 𝑤3 .
+
+v) Speciálním případem lineárních lomených zobrazení jsou lineární funkce,
+   tj. funkce definované předpisem 𝑓 (𝑧) := 𝑎𝑧 + 𝑏, kde 𝑎, 𝑏 ∈ C, 𝑎 ̸= 0. 2
+     1
+     Tzn. všechny neprázdné jednoduše souvislé oblasti, jejichž doplněk obsahuje alespoň dva
+body.
+   2
+     Rozmyslete si, že každou lineární funkci lze získat složením tří zobrazení:
+otočení (𝑧 ↦→ e𝑖 arg 𝑎 𝑧), stejnolehlosti (𝑧 ↦→ |𝑎|𝑧) a posunutí (𝑧 ↦→ 𝑧 + 𝑏).
+4.2 Lineární lomené funkce                                                             29
+
+
+Příklad 4.5. Najděte obraz kružnice
+
+                                   𝐾 = {𝑧 ∈ C : |𝑧 − 1| = 1}
+
+při zobrazení
+                                                     1
+                                             𝑓 (𝑧) := .
+                                                     𝑧
+
+
+Řešení. Protože pro body 0, 2, 1+𝑖 ∈ 𝐾 platí: 𝑓 (0) = ∞, 𝑓 (2) = 12 , 𝑓 (1+𝑖) = 21 − 12 𝑖,
+je obrazem kružnice 𝐾 přímka: 1
+                                                     1
+                              𝑓 (𝐾) = {𝑧 ∈ C : Re 𝑧 = } ∪ {∞}.
+                                                     2
+                                                                                        N
+
+
+
+
+  1
+      Viz vlastnost iii) lineárních lomených funkcí.
+30
+
+
+
+
+Kapitola 5
+
+Integrál komplexní funkce.
+Cauchyho věty. Cauchyho vzorce.
+
+5.1           Integrál komplexní funkce reálné a komplexní
+              proměnné
+
+Věta 5.1 (Jordanova). Nechť 𝛾 je jednoduchá uzavřená křivka v C. Potom
+
+                                              C∞ ∖ ⟨𝛾⟩ = Ω1 ∪ Ω2 ,
+
+kde Ω1 a Ω2 jsou dvě disjunktní,a neprázdné a jednoduše souvislé oblasti, jejichž
+společnou hranicí je ⟨𝛾⟩.
+     a
+         Tzn. Ω1 ∩ Ω2 = ∅.
+
+
+
+
+Definice 5.2. Uvažujme situaci z Jordanovy věty. Tu z oblastí Ω1 , Ω2 , která ne-
+obsahuje ∞, nazýváme vnitřkem křivky 𝛾 a značíme int 𝛾, tu, která ∞ obsahuje,
+nazýváme vnějškem křivky 𝛾 a značíme ext 𝛾.
+
+
+
+Definice 5.3. Buď funkce 𝑓 = 𝑢 + 𝑖𝑣 : R → C spojitá na intervalu ⟨𝑎, 𝑏⟩
+(𝑎, 𝑏 ∈ R; 𝑎 < 𝑏).a Pak definujeme
+                 ∫︁ 𝑏                ∫︁ 𝑏                        ∫︁ 𝑏                 ∫︁ 𝑏
+                        𝑓 (𝑡) d𝑡 =          𝑢(𝑡) + 𝑖𝑣(𝑡) d𝑡 :=          𝑢(𝑡) d𝑡 + 𝑖          𝑣(𝑡) d𝑡.
+                   𝑎                  𝑎                           𝑎                    𝑎
+     a
+         Tzn., že funkce 𝑢(𝑡) := Re 𝑓 (𝑡), 𝑣(𝑡) := Im 𝑓 (𝑡) : R → R jsou spojité na ⟨𝑎, 𝑏⟩.
+5.1 Integrál komplexní funkce reálné a komplexní proměnné                                       31
+
+
+Definice 5.4. Buď 𝛾 : ⟨𝑎, 𝑏⟩ → C po částech hladká křivka a buď funkce
+𝑓 = 𝑢 + 𝑖𝑣 : C → C spojitá na ⟨𝛾⟩. Pak definujemea
+     ∫︁             ∫︁                             ∫︁
+        𝑓 (𝑧) d𝑧 :=    𝑢(𝑥, 𝑦) d𝑥 − 𝑣(𝑥, 𝑦) d𝑦 + 𝑖    𝑣(𝑥, 𝑦) d𝑥 + 𝑢(𝑥, 𝑦) d𝑦,
+           𝛾                     (𝛾)                                         (𝛾)
+
+
+kde integrály na pravé straně rovnosti jsou křivkové integrály 2. druhub (𝛾 zde
+chápeme jako křivku v R2 ).
+   a
+       Pomůcka pro snadnější zapamatování:
+
+                       𝑓 (𝑧) d𝑧 = (𝑢 + 𝑖𝑣)( d𝑥 + 𝑖 d𝑦) = 𝑢 d𝑥 − 𝑣 d𝑦 + 𝑖(𝑣 d𝑥 + 𝑢 d𝑦).
+
+
+   b
+       Definici křivkového integrálu 2. druhu si lze připomenout v [1].
+
+
+
+Věta 5.5. Nechť 𝛾 : ⟨𝑎, 𝑏⟩ → C je hladký oblouk a nechť funkce 𝑓 : C → C je
+spojitá na ⟨𝛾⟩. Potom platí
+                                        ∫︁                 ∫︁ 𝑏
+                                              𝑓 (𝑧) d𝑧 =          𝑓 (𝛾(𝑡))𝛾 ′ (𝑡) d𝑡.
+                                          𝛾                 𝑎
+
+
+
+Důkaz. Označme 𝑓 = 𝑢 + 𝑖𝑣 a 𝛾 = 𝛾1 + 𝑖𝛾2 . Potom platí
+     ∫︁            ∫︁                             ∫︁
+        𝑓 (𝑧) d𝑧 =    𝑢(𝑥, 𝑦) d𝑥 − 𝑣(𝑥, 𝑦) d𝑦 + 𝑖    𝑣(𝑥, 𝑦) d𝑥 + 𝑢(𝑥, 𝑦) d𝑦 =
+          𝛾                  (𝛾)                                            (𝛾)
+
+                            ∫︁ 𝑏
+                        =          𝑢(𝛾1 (𝑡), 𝛾2 (𝑡))𝛾1′ (𝑡) − 𝑣(𝛾1 (𝑡), 𝛾2 (𝑡))𝛾2′ (𝑡) d𝑡+
+                             𝑎
+                            ∫︁ 𝑏
+                       +𝑖          𝑣(𝛾1 (𝑡), 𝛾2 (𝑡))𝛾1′ (𝑡) + 𝑢(𝛾1 (𝑡), 𝛾2 (𝑡))𝛾2′ (𝑡) d𝑡 =
+                             𝑎
+                                 ∫︁ 𝑏
+                            =           (𝑢(𝛾1 (𝑡), 𝛾2 (𝑡)) + 𝑖𝑣(𝛾1 (𝑡), 𝛾2 (𝑡))) 𝛾1′ (𝑡)+
+                                   𝑎
+                         +𝑖 (𝑢(𝛾1 (𝑡), 𝛾2 (𝑡)) + 𝑖𝑣(𝛾1 (𝑡), 𝛾2 (𝑡))) 𝛾2′ (𝑡) d𝑡 =
+                 ∫︁ 𝑏                                               ∫︁ 𝑏
+                                             ′         ′
+               =      𝑓 (𝛾1 (𝑡) + 𝑖𝛾2 (𝑡)) (𝛾1 (𝑡) + 𝑖𝛾2 (𝑡)) d𝑡 =        𝑓 (𝛾(𝑡))𝛾 ′ (𝑡) d𝑡.
+                   𝑎                                                               𝑎
+
+
+
+
+Příklad 5.6. Vypočtěte                                 ∫︁
+                                                             1
+                                                               d𝑧,
+                                                           𝛾 𝑧
+32                        Integrál komplexní funkce. Cauchyho věty. Cauchyho vzorce.
+
+
+kde 𝛾(𝑡) := 5e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩.
+
+Řešení.
+– užitím definice 5.4:
+                                                              −𝑦
+      ∫︁         ∫︁                                   ∫︁
+          1               𝑥             𝑦                                   𝑥
+            d𝑧 =        2     2
+                                d𝑥 + 2       2
+                                               d𝑦 + 𝑖        2     2
+                                                                     d𝑥 + 2      d𝑦 =
+        𝛾 𝑧        (𝛾) 𝑥 + 𝑦        𝑥 +𝑦                (𝛾) 𝑥 + 𝑦        𝑥 + 𝑦2
+          ∫︁ 2𝜋                                        ∫︁ 2𝜋
+                −25 sin 𝑡 cos 𝑡 25 sin 𝑡 cos 𝑡               25 sin2 𝑡 25 cos2 𝑡
+       =                        +               d𝑡 + 𝑖                +          d𝑡 =
+            0         25             25                  0      25        25
+                                          ∫︁ 2𝜋
+                                  =0+𝑖          1 d𝑡 = 2𝜋𝑖 ;
+                                                  0
+
+
+– pomocí věty 5.5:
+                     ∫︁            ∫︁ 2𝜋                     ∫︁ 2𝜋
+                        1                   1
+                          d𝑧 =                  5𝑖e𝑖𝑡 d𝑡 =           𝑖 d𝑡 = 2𝜋𝑖 .
+                      𝛾 𝑧           0      5e𝑖𝑡                 0
+
+                                                                                        N
+
+
+5.2      Cauchyho věty
+
+Věta 5.7 (Cauchyho). Nechť funkce 𝑓 je holomorfní na jednoduše souvislé
+oblasti Ω ⊂ C. Pak pro každou uzavřenou po částech hladkou křivku 𝛾 v Ω (tzn.
+⟨𝛾⟩ ⊂ Ω) platí                ∫︁
+                                                𝑓 (𝑧) d𝑧 = 0.
+                                            𝛾
+
+
+
+Důkaz. Označme 𝑓 = 𝑢 + 𝑖𝑣 a definujme vektorová pole
+
+                              𝑓1 (𝑥, 𝑦) := (𝑢(𝑥, 𝑦), −𝑣(𝑥, 𝑦)) ,
+                               𝑓2 (𝑥, 𝑦) := (𝑣(𝑥, 𝑦), 𝑢(𝑥, 𝑦)) .
+
+Potom 𝑓1 a 𝑓2 jsou třídy 𝐶 2 na jednoduše souvislé oblasti
+
+                             Ω* = {(𝑥, 𝑦) ∈ R2 : 𝑥 + 𝑖𝑦 ∈ Ω}
+
+(viz větu 3.10), a protože navíc v Ω* platí
+
+                                  𝜕𝑢   𝜕(−𝑣)              𝜕𝑣   𝜕𝑢
+                                     =                a      =
+                                  𝜕𝑦    𝜕𝑥                𝜕𝑦   𝜕𝑥
+5.2 Cauchyho věty                                                              33
+
+
+(viz větu 3.4), jsou i potenciální na Ω* (viz [1]). Proto
+             ∫︁            ∫︁                 ∫︁
+                𝑓 (𝑧) d𝑧 =    𝑓1 (𝑥, 𝑦)d𝑠 + 𝑖    𝑓2 (𝑥, 𝑦)d𝑠 = 0 + 𝑖0 = 0.
+                  𝛾               (𝛾)                        (𝛾)
+
+
+
+
+Věta 5.8 (zobecnění Cauchyho věty). Nechť Ω = int 𝛾, kde 𝛾 je jednoduchá
+uzavřená po částech hladká křivka v C. Pak pro každou funkci 𝑓 : C → C, která je
+holomorfní na Ω a spojitá na Ω = Ω ∪ ⟨𝛾⟩, platí a
+                                 ∫︁
+                                    𝑓 (𝑧) d𝑧 = 0.
+                                                𝛾
+
+   a
+       Všimněme si souvislosti s Greenovou větou – viz [1].
+
+
+
+Pozorování 5.9. Buďte
+                                            𝛾, 𝛾1 , 𝛾2 , . . . , 𝛾𝑛
+takové jednoduché uzavřené po částech hladké a kladně orientované křivky v C, že
+pro každé 𝑖, 𝑗 ∈ {1, 2, . . . , 𝑛} platí:
+
+                                         ⟨𝛾𝑖 ⟩ ⊂ ext 𝛾𝑗 , je-li 𝑖 ̸= 𝑗,
+                                                ⟨𝛾𝑖 ⟩ ⊂ int 𝛾.
+Pak množina
+                           Ω = int 𝛾 ∩ ext 𝛾1 ∩ ext 𝛾2 ∩ . . . ∩ ext 𝛾𝑛
+je (𝑛 + 1)-násobně souvislou oblastí.1
+
+
+
+Věta 5.10 (Cauchyho věta pro vícenásobně souvislou oblast). Nechť Ω
+je (𝑛 + 1)-násobně souvislou oblastí výše popsaného typu a nechť 𝑓 : C → C je
+holomorfní na Ω a spojitá na
+
+                              Ω = Ω ∪ ⟨𝛾⟩ ∪ ⟨𝛾1 ⟩ ∪ ⟨𝛾2 ⟩ ∪ . . . ∪ ⟨𝛾𝑛 ⟩.
+
+Pak platí
+                                   ∫︁                  𝑛 ∫︁
+                                                      ∑︁
+                                         𝑓 (𝑧) d𝑧 =                𝑓 (𝑧) d𝑧.
+                                     𝛾                 𝑖=1    𝛾𝑖
+
+
+
+  1
+      Namalujte si obrázek!
+34                          Integrál komplexní funkce. Cauchyho věty. Cauchyho vzorce.
+
+
+5.3          Cauchyho integrální vzorce
+
+Věta 5.11. Nechť 𝛾 je jednoduchá uzavřená po částech hladká kladně orientovaná
+křivka v C a nechť funkce 𝑓 : C → C je holomorfní na Ω = int 𝛾 a spojitá na
+Ω = Ω ∪ ⟨𝛾⟩. Potom pro každé 𝑧0 ∈ Ω platí
+                                        ∫︁
+                                      1     𝑓 (𝑧)
+                           𝑓 (𝑧0 ) =              d𝑧.                      (♣)
+                                     2𝜋𝑖 𝛾 𝑧 − 𝑧0
+
+Navíc: je-li 𝑛 ∈ N, existuje 𝑓 (𝑛) (𝑧0 ) pro každé 𝑧0 ∈ Ω a platí
+                                            ∫︁
+                           (𝑛)           𝑛!        𝑓 (𝑧)
+                          𝑓 (𝑧0 ) =                        d𝑧.                            (♠)
+                                        2𝜋𝑖 𝛾 (𝑧 − 𝑧0 )𝑛+1
+
+
+Důkaz. Dokažme pouze tvrzení (♣).
+Buď 𝑧0 ∈ Ω libovolný bod. Definujme pro každé 𝑟 > 0 křivku
+
+                                 𝛾𝑟 (𝑡) := 𝑧0 + 𝑟e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩.
+
+Z věty 5.10 pak plyne, že
+                                         [︂∫︁                                       ]︂
+                                                𝑓 (𝑧) − 𝑓 (𝑧0 )
+  ∫︁                  ∫︁                                             ∫︁
+       𝑓 (𝑧)               𝑓 (𝑧)                                          𝑓 (𝑧0 )
+             d𝑧 = lim            d𝑧= lim                        d𝑧 +              d𝑧 .
+    𝛾 𝑧 − 𝑧0     𝑟→0+ 𝛾 𝑧 − 𝑧0
+                         𝑟
+                                    𝑟→0+     𝛾𝑟     𝑧 − 𝑧0             𝛾𝑟 𝑧 − 𝑧0
+
+
+         Z předpokladu
+                                               𝑓 (𝑧) − 𝑓 (𝑧0 )
+                                𝑓 ′ (𝑧0 ) = lim                ∈C
+                                          𝑧→𝑧0     𝑧 − 𝑧0
+plyne
+                                                            ⃒                 ⃒
+                                                            ⃒ 𝑓 (𝑧) − 𝑓 (𝑧0 ) ⃒
+              (∃𝛿 > 0, 𝑘 > 0)(∀𝑧 ∈ C : 0 < |𝑧 − 𝑧0 | < 𝛿) : ⃒
+                                                            ⃒                 ⃒ 5 𝑘,
+                                                                  𝑧 − 𝑧0 ⃒
+
+a proto pro všechna „dost malá“ 𝑟 > 0 platí1
+                          ⃒∫︁                      ⃒
+                          ⃒     𝑓 (𝑧) − 𝑓 (𝑧0 )    ⃒
+                          ⃒                     d𝑧 ⃒ 5 𝑘2𝜋𝑟,
+                          ⃒
+                             𝛾𝑟     𝑧 − 𝑧0         ⃒
+     1
+    Využíváme tohoto odhadu křivkového integrálu: Buď 𝛾 : ⟨𝑎, 𝑏⟩ → C hladký oblouk a buď funkce
+𝑓 : C → C spojitá na ⟨𝛾⟩. Potom platí
+                          ⃒∫︁        ⃒                 ∫︁ 𝑏
+                                                            |𝛾 ′ (𝑡)| d𝑡 .
+                          ⃒          ⃒
+                          ⃒ 𝑓 (𝑧) d𝑧 ⃒ 5 sup |𝑓 (𝑧)| ·
+                          ⃒          ⃒
+                             𝛾           𝑧∈⟨𝛾⟩
+                                                       ⏟𝑎       ⏞
+                                                        ... délka křivky 𝛾
+5.3 Cauchyho integrální vzorce                                                       35
+
+
+neboli
+                                          𝑓 (𝑧) − 𝑓 (𝑧0 )
+                                      ∫︁
+                                lim                       d𝑧 = 0.
+                               𝑟→0+    𝛾𝑟     𝑧 − 𝑧0
+
+    Navíc platí
+       ∫︁                    (︂      ∫︁ 2𝜋            )︂
+            𝑓 (𝑧0 )                         1      𝑖𝑡
+   lim              d𝑧 = lim 𝑓 (𝑧0 )            𝑟𝑖e d𝑡 = lim (𝑓 (𝑧0 )2𝜋𝑖)= 𝑓 (𝑧0 )2𝜋𝑖,
+  𝑟→0+ 𝛾 𝑧 − 𝑧0
+          𝑟
+                        𝑟→0+           0   𝑟e𝑖𝑡          𝑟→0+
+
+
+
+a proto (stačí „zkombinovat“ podtržená tvrzení)
+                            ∫︁
+                                 𝑓 (𝑧)
+                                       d𝑧 = 𝑓 (𝑧0 )2𝜋𝑖.
+                              𝛾 𝑧 − 𝑧0
+
+
+
+
+Pozorování 5.12.
+
+
+∙ Z věty 5.11 vyplývá, že derivací holomorfní funkce získáme opět holomorfní funkci;
+  jinak řečeno: je-li funkce 𝑓 holomorfní na otevřené množině Ω a 𝑛 ∈ N, je funkce
+  𝑓 (𝑛) holomorfní na Ω.
+∙ Uvažujme situaci z věty 5.11 Pak hodnoty funkce 𝑓 na Ω jsou jednoznačně
+  určeny hodnotami 𝑓 na ⟨𝛾⟩.
+∙ Vzorec (♠) můžeme získat, zderivujeme-li formálně 𝑛-krát podle 𝑧0 obě strany
+  rovnosti (♣).
+
+Příklad 5.13. Vypočtěte
+                                                  e𝑧
+                                           ∫︁
+                                                        d𝑧,
+                                            𝛾 𝑧(1 − 𝑧)
+                                                      3
+
+kde 𝛾(𝑡) := 23 e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩.
+Řešení. Z věty 5.10 plyne, že
+                      e𝑧                  e𝑧                  e𝑧
+              ∫︁                 ∫︁                  ∫︁
+                            d𝑧 =                d𝑧 +                d𝑧,
+                𝛾 𝑧(1 − 𝑧)         𝛾1 𝑧(1 − 𝑧)         𝛾2 𝑧(1 − 𝑧)
+                          3                   3                   3
+
+
+kde
+                                           1
+                                𝛾1 (𝑡) := e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩;
+                                           4
+                                              1
+                              𝛾2 (𝑡) := 1 + e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩.
+                                              4
+    Nyní aplikujme tvrzení věty 5.11:
+                                         e𝑧
+                     e𝑧                                        e𝑧
+            ∫︁                    ∫︁                     [︂         ]︂
+                                       (1−𝑧)3
+                            d𝑧 =                d𝑧 = 2𝜋𝑖                 = 2𝜋𝑖,
+              𝛾1 𝑧(1 − 𝑧)           𝛾1 𝑧 − 0                (1 − 𝑧)3 𝑧=0
+                          3
+36                             Integrál komplexní funkce. Cauchyho věty. Cauchyho vzorce.
+
+                                                 𝑧             [︂(︂ 𝑧 )︂′′ ]︂
+                       e𝑧                  − e𝑧
+              ∫︁                     ∫︁
+                                                        2𝜋𝑖          e
+                              d𝑧 =                 d𝑧 =            −             = 𝜋𝑖(−e),
+                𝛾2 𝑧(1 − 𝑧)           𝛾2 (𝑧 − 1)
+                            3                    3       2!          𝑧       𝑧=1
+
+         a proto
+                                                e𝑧
+                                     ∫︁
+                                                      d𝑧 = 𝜋𝑖(2 − e).
+                                          𝛾 𝑧(1 − 𝑧)
+                                                    3
+
+                                                                                             N
+
+
+
+5.4           Primitivní funkce, nezávislost integrálu
+              na cestě
+
+Definice 5.14. Řekneme, že funkce 𝐹 : C → C je primitivní k funkci 𝑓 : C → C
+na oblasti Ω ⊂ C, platí-li pro každé 𝑧 ∈ Ω, že 𝐹 ′ (𝑧) = 𝑓 (𝑧).
+
+
+Věta 5.15. Nechť 𝐹 je primitivní funkcí k 𝑓 na oblasti Ω. Pak funkce tvaru 𝐹 + 𝑘,
+kde 𝑘 ∈ C, tvoří právě všechny primitivní funkce k 𝑓 na Ω.
+
+Důkaz. Máme dokázat:
+ i) 𝑘 ∈ C ⇒ 𝐹 + 𝑘 je primitivní k 𝑓 na Ω,
+ii) Φ je primitivní k 𝑓 na Ω ⇒ ∃𝑘 ∈ C : Φ = 𝐹 + 𝑘.
+
+Ad i). (𝐹 + 𝑘)′ = 𝐹 ′ + 0 = 𝑓 v Ω.
+Ad ii). Definujme funkci 𝐺 = 𝑢 + 𝑖𝑣 : C → C předpisem
+
+                                           𝐺(𝑧) := Φ(𝑧) − 𝐹 (𝑧).
+
+Pak pro každé 𝑧 ∈ Ω platí 𝐺′ (𝑧) = 0, a proto1
+                                                            𝜕𝑢           𝜕𝑣
+                        ∀𝑥 + 𝑖𝑦 ∈ Ω : 0 = 𝐺′ (𝑥 + 𝑖𝑦) =        (𝑥, 𝑦) + 𝑖 (𝑥, 𝑦),
+                                                            𝜕𝑥           𝜕𝑥
+a tedy taky
+                               𝜕𝑢          𝜕𝑣              𝜕𝑣           𝜕𝑢
+             ∀𝑥 + 𝑖𝑦 ∈ Ω :        (𝑥, 𝑦) =    (𝑥, 𝑦) = 0 =    (𝑥, 𝑦) = − (𝑥, 𝑦) = 0.
+                               𝜕𝑥          𝜕𝑦              𝜕𝑥           𝜕𝑦
+
+Odtud plyne, že funkce 𝑢 a 𝑣 jsou na množině {(𝑥, 𝑦) ∈ R2 : 𝑥 + 𝑖𝑦 ∈ Ω} konstantní.
+Dokázali jsme, že funkce 𝐺 = 𝑢 + 𝑖𝑣 = Φ − 𝐹 je na Ω konstantní.
+
+     1
+         Viz větu 3.4
+5.4 Primitivní funkce, nezávislost integrálu na cestě                                       37
+
+
+ Definice 5.16. Řekneme, že integrál funkce 𝑓 : C → C nezávisí v oblasti Ω ⊂ C
+ na cestě, platí-li pro každé dvě po částech hladké křivky 𝛾1 a 𝛾2 takové, že
+ ∙ ⟨𝛾1 ⟩ ∪ ⟨𝛾2 ⟩ ⊂ Ω,
+                    𝑜𝑧𝑛.
+ ∙ p.b.𝛾1 = p.b.𝛾2 = 𝑧1 ,
+                    𝑜𝑧𝑛.
+ ∙ k.b.𝛾1 = k.b.𝛾2 = 𝑧2 ,
+ rovnost                   ∫︁                 ∫︁                      ∫︁ 𝑧2
+                                                               𝑜𝑧𝑛.
+                                 𝑓 (𝑧) d𝑧 =            𝑓 (𝑧) d𝑧 =             𝑓 (𝑧) d𝑧.
+                            𝛾1                    𝛾2                   𝑧1
+
+
+
+
+Věta 5.17. Nechť funkce 𝑓 : C → C je holomorfní na jednoduše souvislé
+oblasti Ω ⊂ C. Pak integrál funkce 𝑓 nezávisí v Ω na cestě.
+
+Důkaz ponechme jako cvičení; dokazované tvrzení je přímým důsledkem věty 5.7.
+
+
+Věta 5.18 (Morerova). Nechť funkce 𝑓 : C → C je spojitá na oblasti Ω ⊂ C
+a nechť pro každou jednoduchou uzavřenou po částech hladkou křivku 𝛾 v Ω platí
+                                ∫︁
+                                   𝑓 (𝑧) d𝑧 = 0.
+                                              𝛾
+
+Pak 𝑓 je holomorfní na Ω.
+
+
+Věta 5.19. Nechť integrál spojité funkce 𝑓 : C → C nezávisí v oblasti Ω ⊂ C
+na cestě. Pak existuje primitivní funkce k 𝑓 na Ω.
+Navíc: je-li 𝑧0 ∈ Ω libovolný bod, je funkce 𝐹 definovaná předpisem a
+                                          ∫︁ 𝑧
+                                 𝐹 (𝑧) :=      𝑓 (𝜉) d𝜉
+                                                          𝑧0
+
+primitivní funkcí k 𝑓 na Ω.
+   a
+                ∫︀ 𝑧                           ∫︀
+    Symbolem „ 𝑧0 𝑓 (𝜉) d𝜉 “ rozumíme integrál 𝛾 𝑓 (𝜉) d𝜉, kde 𝛾 je libovolná po částech hladká
+křivka v Ω, pro niž je p.b.𝛾 = 𝑧0 a k.b.𝛾 = 𝑧.
+
+
+                              ∫︀ 𝑧
+Důkaz. Buď 𝑧0 ∈ Ω a 𝐹 (𝑧) := 𝑧0 𝑓 (𝜉) d𝜉.
+  Máme dokázat, že pro každé 𝑧 ∈ Ω platí:
+                           ⃒                           ⃒
+                           ⃒ 𝐹 (𝑧 + ℎ) − 𝐹 (𝑧)         ⃒
+                       lim ⃒
+                           ⃒                   − 𝑓 (𝑧)⃒⃒ = 0.
+                       ℎ→0           ℎ
+38                              Integrál komplexní funkce. Cauchyho věty. Cauchyho vzorce.
+
+
+Buď 𝑧 ∈ Ω libovolný bod.
+  Vezměme 𝑃 (0) takové, aby
+                                             ∀ℎ ∈ 𝑃 (0) : 𝑧 + ℎ ∈ Ω,
+a definujme pro každé ℎ ∈ 𝑃 (0) křivku 𝛾ℎ předpisem
+                                            𝛾ℎ (𝑡) := 𝑧 + 𝑡ℎ, 𝑡 ∈ ⟨0, 1⟩.
+Pak pro každé ℎ ∈ 𝑃 (0) platí:
+                                                  1 ⃒⃒ 𝑧+ℎ
+              ⃒                            ⃒         ⃒∫︁                         ⃒
+              ⃒ 𝐹 (𝑧 + ℎ) − 𝐹 (𝑧)          ⃒                                     ⃒
+          05⃒ ⃒                    − 𝑓 (𝑧)⃒ =
+                                           ⃒                  𝑓 (𝜉) d𝜉 − 𝑓 (𝑧)ℎ⃒⃒ =
+                        ℎ                        |ℎ| 𝑧
+                                                     ⃒
+                 ⃒∫︁                  ∫︁        ⃒         ⃒∫︁                    ⃒
+             1 ⃒⃒                               ⃒      1 ⃒⃒                      ⃒
+          =          𝑓 (𝜉) d𝜉 − 𝑓 (𝑧)      1 d𝜉 ⃒ =
+                                                ⃒              𝑓 (𝜉) − 𝑓 (𝑧) d𝜉 ⃒⃒ 5
+            |ℎ| 𝛾ℎ
+                 ⃒
+                                        𝛾ℎ           |ℎ| 𝛾ℎ
+                                                          ⃒
+
+                   1
+              5      · sup |𝑓 (𝜉) − 𝑓 (𝑧)| · |ℎ| = sup |𝑓 (𝜉) − 𝑓 (𝑧)| → 0 pro ℎ → 0,
+                  |ℎ| 𝜉∈⟨𝛾ℎ ⟩                     𝜉∈⟨𝛾ℎ ⟩
+
+
+protože 𝑓 je podle předpokladů spojitá v bodě 𝑧.
+
+Příklad 5.20. Funkce
+                                                   1
+                                                        𝑓 (𝑧) :=
+                                                   𝑧
+je holomorfní na jednoduše souvislé oblasti Ω = C ∖ {𝑧 ∈ R : 𝑧 5 0}, a proto
+(integrujeme přes křivky ležící v Ω) funkce
+               ∫︁ 𝑧            ∫︁ |𝑧|        ∫︁ 𝑧                     ∫︁ arg 𝑧
+                                      1            1            |𝑧|
+      𝐹 (𝑧) :=      𝑓 (𝜉) d𝜉 =          d𝑥 +         d𝜉 = [ln 𝑥]1 + 𝑖       d𝑡 = ln 𝑧
+                 1               1    𝑥        |𝑧| 𝜉                    0
+
+je primitivní funkcí k funkci 𝑓 na Ω.1
+
+Pozorování 5.21. Buď funkce 𝐹 primitivní ∫︀ 𝑧      k funkci 𝑓 na jednoduše souvislé
+oblasti Ω a buď 𝑧1 , 𝑧2 ∈ Ω. Zkoumejme 𝑧12 𝑓 (𝑧) d𝑧. 2
+   Zvolme libovolně bod 𝑧0 ∈ Ω. Pak existuje konstanta 𝑘 ∈ C taková, že
+                                              ∫︁ 𝑧
+                           ∀𝑧 ∈ Ω : 𝐹 (𝑧) =        𝑓 (𝜉) d𝜉 + 𝑘
+                                                                   𝑧0
+
+(viz věty 5.15, 5.17 a 5.19), a proto
+                              ∫︁ 𝑧2                ∫︁ 𝑧0                  ∫︁ 𝑧2
+                                      𝑓 (𝑧) d𝑧 =             𝑓 (𝑧) d𝑧 +           𝑓 (𝑧) d𝑧 =
+                               𝑧1                       𝑧1                   𝑧0
+               (︂∫︁ 𝑧1                 )︂     (︂∫︁ 𝑧2                   )︂
+                                                                                                 𝑜𝑧𝑛.
+         =−              𝑓 (𝑧) d𝑧 + 𝑘 +                 𝑓 (𝑧) d𝑧 + 𝑘         = 𝐹 (𝑧2 ) − 𝐹 (𝑧1 ) = [𝐹 (𝑧)]𝑧𝑧21 .
+                  𝑧0                             𝑧0
+
+     1
+         Promyslete si podrobně!
+     2
+         Opět integrujeme přes po částech hladké křivky ležící v Ω.
+5.4 Primitivní funkce, nezávislost integrálu na cestě                             39
+
+
+     Toto pozorování lze zobecnit:
+
+Věta 5.22. Nechť existuje primitivní funkce k funkci 𝑓 : C → C na oblasti Ω ⊂ C.
+Pak integrál funkce 𝑓 nezávisí v oblasti Ω na cestě. Navíc: je-li 𝐹 primitivní funkcí
+k funkci 𝑓 na oblasti Ω a je-li 𝛾 po částech hladká křivka v Ω, je
+                        ∫︁
+                           𝑓 (𝑧) d𝑧 = 𝐹 (𝑘.𝑏. 𝛾) − 𝐹 (𝑝.𝑏. 𝛾).
+                                𝛾
+
+
+
+Příklady 5.23.
+                                                           (︀ )︀′
+a) Buď 𝛾(𝑡) := e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩. Pak 𝛾 𝑧12 d𝑧 = 0, protože − 𝑧1 = 𝑧12 v oblasti
+                                     ∫︀
+
+   C ∖ {0}.
+   ∫︀ 1+𝑖              ∫︀ 1+𝑖
+b) 0 sin 𝑧 cos 𝑧 d𝑧 = 0 12 sin(2𝑧) d𝑧 = 14 [− cos(2𝑧)]1+𝑖
+                                                       0  = 14 (1 − cos(2 + 2𝑖)) .
+     ∫︀ 2𝜋𝑖                      ∫︀ 2𝜋𝑖 𝑧
+c)    0
+              𝑧e𝑧 d𝑧 = [𝑧e𝑧 ]2𝜋𝑖
+                             0 − 0     e d𝑧 = 2𝜋𝑖 − [e𝑧 ]2𝜋𝑖
+                                                         0 = 2𝜋𝑖
+
+     (počítali jsme „per partes“).
+40
+
+
+
+
+Kapitola 6
+
+Číselné řady. Posloupnosti a řady
+funkcí.
+
+6.1          Číselné řady
+
+Definice 6.1. Řadou (komplexních čísel) rozumíme výraz
+                                                                          ∞
+                                                                  𝑜𝑧𝑛.
+                                                                         ∑︁
+                              𝑧1 + 𝑧2 + · · · + 𝑧𝑛 + . . . =                   𝑧𝑛 ,                 (♡)
+                                                                         𝑛=1
+
+kde pro každé 𝑛 ∈ N je 𝑧𝑛 ∈ C.
+Číslo 𝑧𝑛 nazýváme 𝑛-tým členem řady (♡), posloupnost (𝑠𝑛 ) definovanou předpi-
+sem                                                     𝑛
+                                                  𝑜𝑧𝑛.
+                                                       ∑︁
+                       𝑠𝑛 := 𝑧1 + 𝑧2 + · · · + 𝑧𝑛 =       𝑧𝑘
+                                                                         𝑘=1
+
+nazýváme posloupností částečných součtů řady (♡).
+Říkáme, že řada (♡) konverguje, existuje-li (konečná) lim 𝑠𝑛 ∈ C; v takovém pří-
+padě pak číslo
+                                  𝑠 = lim 𝑠𝑛
+nazýváme součtem řady (♡) a píšeme a
+                                                      ∞
+                                                     ∑︁
+                                                𝑠=         𝑧𝑛 .
+                                                     𝑛=1
+
+
+(Řadu, která není konvergentní, nazýváme divergentní řadou.)
+                                          ∞
+     a
+                                          ∑︀
+         Zde nepřehlédněme, že symbolem         𝑧𝑛 značíme řadu i její součet, tj. číslo! Ale nebojme se,
+                                          𝑛=1
+z kontextu bude vždy jasné, o které z těchto dvou možností právě mluvíme.
+6.1 Číselné řady                                                                                               41
+
+
+                                         ∞
+                                               𝑧𝑛 . Pak platí:a
+                                         ∑︀
+Věta 6.2. Uvažujme řadu
+                                         𝑛=1
+
+  (i) (nutná podmínka konvergence)
+                                         ∞
+                                        ∑︁
+                                               𝑧𝑛 konverguje ⇒ lim 𝑧𝑛 = 0.
+                                        𝑛=1
+
+
+ (ii) ( „konvergence řady = konvergence řady reálných a řady imaginárních částí“)
+                ∞
+               ∑︁                                           ∞
+                                                           ∑︁       ∞
+                                                                   ∑︁
+                  (𝑥𝑛 + 𝑖𝑦𝑛 ) konverguje ⇔ konvergují řady    𝑥𝑛 a    𝑦𝑛 ;
+                𝑛=1                                                                  𝑛=1      𝑛=1
+
+                                               ∞
+                                               ∑︀
+        navíc, konverguje-li řada                   (𝑥𝑛 + 𝑖𝑦𝑛 ), platí pro její součet:
+                                               𝑛=1
+
+                                          ∞
+                                         ∑︁                ∞
+                                                          ∑︁         ∞
+                                                                    ∑︁
+                                            (𝑥𝑛 + 𝑖𝑦𝑛 ) =    𝑥𝑛 + 𝑖    𝑦𝑛 .
+                                         𝑛=1                    𝑛=1            𝑛=1
+
+
+ (iii) (Bolzanova–Cauchyho podmínka)
+                                                  ∞
+                                                 ∑︁
+                                                       𝑧𝑛 konverguje ⇔
+                                                 𝑛=1
+                           ∀𝜀 ∈ R+ (∃𝑛0 ∈ N) (∀𝑛, 𝑚 ∈ N; 𝑛, 𝑚 > 𝑛0 ) : |𝑠𝑛 − 𝑠𝑚 | < 𝜀
+                      (︀          )︀
+                ⇔
+                                                                 𝑛
+                                                                ∑︁
+                                                       (𝑠𝑛 :=         𝑧𝑘 ).
+                                                                𝑘=1
+
+
+
+ (iv) ( „absolutní konvergence řady ⇒ konvergence řady“)
+                                   ∞
+                                  ∑︁                               ∞
+                                                                  ∑︁
+                                        |𝑧𝑛 | konverguje ⇒                  𝑧𝑛 konverguje .
+                                  𝑛=1                                 𝑛=1
+
+                                    ∞
+                                    ∑︀                                                          ∞
+                                                                                                ∑︀
+        (Řekneme, že řada                 𝑧𝑛 konverguje absolutně, konverguje-li řada                 |𝑧𝑛 |.
+                                    𝑛=1                                                         𝑛=1
+        Řadu, která konverguje, ale nekonverguje absolutně, nazýváme neabso-
+        lutně konvergentní řadou.)
+ (v) (srovnávací kritérium)
+
+                           ∀𝑛 ∈ N : |𝑧𝑛 | 5 𝑎𝑛 ⎬
+                                               ⎫
+                                                  ∞
+                            ∞                    ∑︁
+                               𝑎𝑛 konverguje ⎭ ⇒     𝑧𝑛 konverguje absolutně.
+                            ∑︀
+                            𝑛=1                  𝑛=1
+
+   a
+       Doporučuji čtenáři, aby si prohlédl [2].
+42                                                   Číselné řady. Posloupnosti a řady funkcí.
+
+
+ (vi) (d’Alembertovo kritérium)
+                           ⃒      ⃒        ∞
+                       lim ⃒ 𝑧𝑛+1
+                                          ∑︀
+                                    < 1 ⇒     𝑧𝑛 konverguje absolutně,
+                           ⃒      ⃒
+                              𝑧𝑛  ⃒
+                                          𝑛=1
+                           ⃒      ⃒        ∞
+                       lim ⃒ 𝑧𝑛+1
+                                          ∑︀
+                                    > 1 ⇒     𝑧𝑛 diverguje.
+                           ⃒      ⃒
+                              𝑧𝑛  ⃒
+                                                 𝑛=1
+
+
+(vii) (Cauchyho kritérium)
+                           √︀             ∞
+                                         ∑︀
+                       lim 𝑛 |𝑧𝑛 | < 1 ⇒     𝑧𝑛 konverguje absolutně,
+                                         𝑛=1
+                           √︀             ∞
+                                         ∑︀
+                       lim 𝑛 |𝑧𝑛 | > 1 ⇒     𝑧𝑛 diverguje.
+                                                 𝑛=1
+
+
+(viii) (integrální kritérium)
+      Nechť funkce 𝑓 : R → R je nezáporná, nerostoucí a spojitá na intervalu
+      ⟨1, +∞) a nechť pro každé 𝑛 ∈ N je |𝑧𝑛 | = 𝑓 (𝑛). Pak platí
+                                ∞
+                               ∑︁                      ∫︁ +∞
+                                     |𝑧𝑛 | < +∞ ⇔              𝑓 (𝑥) d𝑥 < +∞ .
+                               𝑛=1                      1
+
+
+ (ix) (Leibnizovo kritérium)
+                                                  }︃          ∞
+                   ∀𝑛 ∈ N : 0 5 𝑧𝑛+1 5 𝑧𝑛                    ∑︁
+                               lim 𝑧𝑛 = 0               ⇒          (−1)𝑛+1 𝑧𝑛 konverguje.
+                                                             𝑛=1
+
+
+ (x) (tvrzení o konvergenci geometrické řady)
+            ∞
+               𝑞 𝑛−1 , kde 𝑞 ∈ C, konverguje právě tehdy, je-li |𝑞| < 1. V takovém
+           ∑︀
+     Řada
+             𝑛=1
+       případě pak platí
+                                            ∞
+                                           ∑︁                1
+                                                 𝑞 𝑛−1 =        .
+                                           𝑛=1
+                                                            1−𝑞
+
+
+
+Příklady 6.3.
+a) Řada
+                                             ∞
+                                            ∑︁ 𝑛
+                                                       (1 + 𝑖)𝑛
+                                            𝑛=1
+                                                3𝑛
+     konverguje absolutně, protože
+                    ⃒ 𝑛+1                             √
+                    ⃒ 3𝑛+1 (1 + 𝑖)𝑛+1 ⃒ ⃒ 1 𝑛 + 1
+                                      ⃒ ⃒          ⃒
+                                                   ⃒    2
+                    ⃒ 𝑛𝑛 (1 + 𝑖)𝑛 ⃒ = ⃒ 3 𝑛 (1 + 𝑖)⃒ → 3 < 1.
+                    ⃒                 ⃒ ⃒          ⃒
+                           3
+6.2 Posloupnosti funkcí. Bodová a stejnoměrná konvergence                            43
+
+
+b) Řada
+                                            ∞     𝜋
+                                           ∑︁  e𝑖 𝑛
+                                               √
+                                           𝑛=1
+                                                  𝑛
+                                              𝑖𝜋
+  diverguje, protože pro každé 𝑛 ∈ N je e√𝑛𝑛 = √1𝑛 cos 𝜋𝑛 + 𝑖 √1𝑛 sin 𝜋𝑛 a současně řada
+   ∞
+      √1 cos 𝜋 diverguje. 1
+  ∑︀
+        𝑛    𝑛
+  𝑛=1
+
+
+
+6.2        Posloupnosti funkcí. Bodová a stejnoměrná
+           konvergence
+
+Definice 6.4. Řekneme, že posloupnost komplexních funkcí (𝑓𝑛 ) konverguje
+bodově na množině Ω ⊂ C∞ k funkci 𝑓 , a píšeme 𝑓𝑛 → 𝑓 na Ω, platí-li
+
+                                ∀𝑧 ∈ Ω : lim 𝑓𝑛 (𝑧) = 𝑓 (𝑧),
+
+tj. platí-li
+
+          (∀𝑧 ∈ Ω) ∀𝜀 ∈ R+ (∃𝑛0 ∈ N) (∀𝑛 ∈ N, 𝑛 = 𝑛0 ) : 𝑓𝑛 (𝑧) ∈ 𝑈 (𝑓 (𝑧), 𝜀).
+                  (︀      )︀
+
+
+Poznámka 6.5. Přirozené číslo 𝑛0 vyskytující se ve výše uvedené podmínce závisí
+obecně na volbě 𝑧 ∈ Ω a 𝜀 ∈ R+ . Jestliže lze číslo 𝑛0 zvolit nezávisle na volbě bodu
+𝑧 ∈ Ω a jsou-li funkce 𝑓𝑛 a 𝑓 konečné, mluvíme o stejnoměrné konvergenci na Ω.
+Řekněme to přesněji:
+
+Definice 6.6. Buďte pro každé 𝑛 ∈ N funkce 𝑓𝑛 a 𝑓 konečné a defino-
+vané na množině Ω ⊂ C∞ . Řekneme, že posloupnost funkcí (𝑓𝑛 ) konverguje
+stejnoměrně na množině Ω k funkci 𝑓 , a píšeme 𝑓𝑛 →
+                                                  → 𝑓 na Ω, platí-li
+
+                                   [︂                   ]︂
+                                lim sup |𝑓𝑛 (𝑧) − 𝑓 (𝑧)| = 0,
+                                     𝑧∈Ω
+
+tj. platí-li
+
+         ∀𝜀 ∈ R+ (∃𝑛0 ∈ N) (∀𝑛 ∈ N, 𝑛 = 𝑛0 ) (∀𝑧 ∈ Ω) : 𝑓𝑛 (𝑧) ∈ 𝑈 (𝑓 (𝑧), 𝜀).
+       (︀       )︀
+
+
+
+Věta 6.7. Nechť 𝑓𝑛 →→ 𝑓 na Ω a nechť pro každé 𝑛 ∈ N je funkce 𝑓𝑛 spojitá na Ω.
+Pak funkce 𝑓 je spojitá na Ω.
+  1
+      Rozmyslete si podrobně!
+44                                                                             Číselné řady. Posloupnosti a řady funkcí.
+
+
+Definice 6.8. Buďte pro každé 𝑛 ∈ N funkce 𝑓𝑛 a 𝑓 konečné a definované na
+množině Ω ⊂ C∞ . Řekneme, že funkční řada
+                                                                                                        ∞
+                                                                                                𝑜𝑧𝑛.
+                                                                                                       ∑︁
+                                𝑓1 (𝑧) + 𝑓2 (𝑧) + · · · + 𝑓𝑛 (𝑧) + . . . =                                    𝑓𝑛 (𝑧)         (♠)
+                                                                                                       𝑛=1
+
+konverguje bodově resp. stejnoměrně na množině Ω ke svému součtu 𝑓 ,
+konverguje-li posloupnost (𝑠𝑛 ) částečných součtů funkční řady (♠)a bodově resp.
+stejnoměrně na Ω k funkci 𝑓 .
+                      𝑛
+     a
+                     ∑︀
+         𝑠𝑛 (𝑧) :=         𝑓𝑘 (𝑧).
+                     𝑘=1
+
+
+
+
+Věta 6.9 (Weierstrassova). Nechť pro každé 𝑛 ∈ N je funkce 𝑓𝑛 holomorfní na
+                                   ∞
+                                   ∑︀
+oblasti Ω ⊂ C a nechť funkční řada    𝑓𝑛 (𝑧) konverguje na Ω lokálně stejnoměrně,
+                                                                  𝑛=1
+tzn. že
+                                                             ∞
+                                                            ∑︁
+             (∀𝑧 ∈ Ω) (∃𝑈 (𝑧) ⊂ Ω) :                               𝑓𝑛 (𝑧) konverguje stejnoměrně na 𝑈 (𝑧).
+                                                            𝑛=1
+
+Potom je funkce 𝑓 definovaná předpisem
+                                                                            ∞
+                                                                           ∑︁
+                                                            𝑓 (𝑧) :=                𝑓𝑛 (𝑧)
+                                                                           𝑛=1
+
+holomorfní na oblasti Ω a pro každé 𝑝 ∈ N a 𝑧 ∈ Ω platí rovnost
+                                                                            ∞
+                                                                           ∑︁
+                                                            (𝑝)
+                                                        𝑓         (𝑧) =          𝑓𝑛(𝑝) (𝑧).
+                                                                           𝑛=1
+
+Navíc: je-li 𝛾 po částech hladká křivka v Ω, platí
+                                             ∫︁                           ∞ ∫︁
+                                                                         ∑︁
+                                                                                                       a
+                                                      𝑓 (𝑧)d𝑧 =                     𝑓𝑛 (𝑧)d𝑧.
+                                                  𝛾                      𝑛=1    𝛾
+
+     a
+         Zapsáno symbolicky:
+                               (︁∑︁         )︁′       ∑︁           ′
+                                                                          ∫︁ (︁∑︁          )︁       ∑︁ (︂∫︁         )︂
+                                      ...         =         (. . . ) ,               ...        =             ...        .
+                                                                                                  45
+
+
+
+
+Kapitola 7
+
+Mocninné řady. Taylorovy řady.
+
+7.1      Mocninné řady
+
+ Definice 7.1. Mocninnou řadou o středu 𝑧0 ∈ C rozumíme funkční řadu tvaru
+                                                                ∞
+                                                        𝑜𝑧𝑛.
+                                                               ∑︁
+                𝑎0 + 𝑎1 (𝑧 − 𝑧0 ) + 𝑎2 (𝑧 − 𝑧0 )2 + . . . =          𝑎𝑛 (𝑧 − 𝑧0 )𝑛 ,            (♣)
+                                                               𝑛=0
+
+ kde pro každé 𝑛 ∈ N ∪ {0} je 𝑎𝑛 ∈ C.
+
+   Zabývejme se nyní konvergencí řady (♣), tj. zkoumejme, pro jaká 𝑧 ∈ C daná
+řada konverguje. Je zřejmé, že řada (♣) konverguje pro 𝑧 = 𝑧0 , tj. ve svém středu,
+a má tam součet 𝑎0 . Předpokládejme nyní, že řada (♣) konverguje v bodě 𝑧1 ̸= 𝑧0 ,
+a buď 𝑧 ∈ C takový bod, že |𝑧 − 𝑧0 | < |𝑧1 − 𝑧0 |. Pak pro každé 𝑛 ∈ N platí
+                                                        ⃒         ⃒𝑛
+                                                     𝑛 ⃒ 𝑧 − 𝑧0 ⃒
+                                  𝑛
+                                                        ⃒         ⃒
+                     |𝑎𝑛 (𝑧 − 𝑧0 ) | = |𝑎𝑛 (𝑧1 − 𝑧0 ) | ⃒            .          (⋆)
+                                                          𝑧1 − 𝑧0 ⃒
+                                                      ∞
+                                                            𝑎𝑛 (𝑧1 −𝑧0 )𝑛 konverguje, vyplývá,
+                                                      ∑︀
+Nyní aplikujme větu 6.2. Z předpokladu, že řada
+                                                      𝑛=0
+že
+                                  lim (𝑎𝑛 (𝑧1 − 𝑧0 )𝑛 ) = 0,
+a proto existuje 𝑘 ∈ R⃒+ takové,
+                              ⃒    že pro každé 𝑛 ∈ N je |𝑎𝑛 (𝑧1 − 𝑧0 )𝑛 | 5 𝑘.
+Navíc, z předpokladu ⃒ 𝑧𝑧−𝑧   ⃒ < 1 plyne konvergence (geometrické) řady
+                      ⃒ 0⃒
+                        1 −𝑧0
+
+                                      ∞
+                                         ⃒ 𝑧 − 𝑧0 ⃒𝑛
+                                         ⃒         ⃒
+                                     ∑︁
+                                        𝑘⃒
+                                         ⃒         ⃒ ,
+                                     𝑛=0
+                                           𝑧1 − 𝑧0 ⃒
+                                                                                   ∞
+                                                                                        𝑎𝑛 (𝑧 − 𝑧0 )𝑛
+                                                                                   ∑︀
+a proto ze vztahu (⋆) (a srovnávacího kritéria) vyplývá, že řada
+                                                                                  𝑛=0
+absolutně konverguje. Toto zjištění je zobecněno v následující větě.
+46                                                                    Mocninné řady. Taylorovy řady.
+
+
+                                                                 ∞
+                                                                       𝑎𝑛 (𝑧 − 𝑧0 )𝑛 konverguje v bodě
+                                                                 ∑︀
+Věta 7.2 (Abelova). Nechť mocninná řada
+                                                                 𝑛=0
+𝑧1 ̸= 𝑧0 . Pak konverguje absolutně a lokálně stejnoměrně v 𝑈 (𝑧0 , |𝑧1 − 𝑧0 |) .
+                                    ∞
+                                       𝑎𝑛 (𝑧 −𝑧0 )𝑛 diverguje v bodě 𝑧2 ∈ C, diverguje
+                                    ∑︀
+Důsledek. Pokud mocninná řada
+                                             𝑛=0
+i v každém bodě množiny
+
+                                   {𝑧 ∈ C : |𝑧 − 𝑧0 | > |𝑧2 − 𝑧0 |}.
+
+
+
+Věta 7.3. Pro každou mocninnou řadu (♣) o středu 𝑧0 existuje právě jedno číslo
+𝑅 ∈ ⟨0, +∞)∪{+∞} (říkejme mu poloměr konvergence mocninné řady (♣) takové,
+že
+(i) řada (♣) konverguje absolutně, je-li |𝑧 − 𝑧0 | < 𝑅,
+(ii) řada (♣) diverguje, je-li |𝑧 − 𝑧0 | > 𝑅.
+
+
+Důkaz. Dokazované tvrzení je snadným důsledkem předchozí věty 7.2. Stačí defino-
+vat               {︃                    ∞
+                                                                   }︃
+                                       ∑︁
+         𝑅 := sup |𝑧 − 𝑧0 | : 𝑧 ∈ C ∧      𝑎𝑛 (𝑧 − 𝑧0 )𝑛 konverguje .
+                                                        𝑛=0
+
+
+
+
+Definice 7.4. Platí-li pro poloměr konvergence 𝑅 mocninné řady (♣), že
+0 < 𝑅 < +∞, nazýváme 𝑈 (𝑧0 , 𝑅) kruhem konvergence mocninné řady (♣);
+je-li 𝑅 = +∞, rozumíme kruhem konvergence mocninné řady (♣) množinu
+𝑈 (𝑧0 , +∞) := C.
+
+
+Poznámka 7.5. Předpokládejme, že pro poloměr konvergence 𝑅 mocninné řady
+∞
+   𝑎𝑛 (𝑧 − 𝑧0 )𝑛 platí, že 0 < 𝑅 < +∞. Uvědomme si, že obecně nelze říci nic
+∑︀
+𝑛=0
+o konvergenci této řady v bodech kružnice
+
+                                       {𝑧 ∈ C : |𝑧 − 𝑧0 | = 𝑅}.
+
+         Situaci ilustrujme těmito třemi mocninnými řadami:1
+                                       ∞           ∞             ∞
+                                      ∑︁
+                                             𝑛
+                                                  ∑︁ 𝑧𝑛         ∑︁ 𝑧𝑛
+                                            𝑧 ,             ,              .
+                                      𝑛=1         𝑛=1
+                                                        𝑛       𝑛=1
+                                                                      𝑛2
+                                                                        ∞
+     1
+                                                                               𝑎𝑛 (𝑧 − 𝑧0 )𝑛 , kde 𝑧0 = 0 a 𝑎0 = 0.
+                                                                        ∑︀
+         Jedná se ve všech třech případech o mocninné řady tvaru
+                                                                       𝑛=0
+7.1 Mocninné řady                                                                                 47
+
+
+      Protože                           ⃒ 𝑛+1 ⃒            ⃒ 𝑧𝑛+1 ⃒
+                       ⃒ 𝑛+1 ⃒
+                       ⃒𝑧               ⃒𝑧 ⃒               ⃒        ⃒
+                             ⃒          ⃒ 𝑛+1 ⃒            ⃒ (𝑛+1)2 ⃒
+                       ⃒ 𝑧 𝑛 ⃒ → |𝑧|,   ⃒ 𝑧𝑛 ⃒ → |𝑧|,      ⃒ 𝑧𝑛 ⃒ → |𝑧|,
+                       ⃒     ⃒
+                                        ⃒ 𝑛 ⃒              ⃒ 𝑛2 ⃒
+je (viz d’Alembertovo kritérium) poloměr konvergence každé z těchto mocninných
+řad roven 1. Navíc platí:
+        ∞
+           𝑧 𝑛 diverguje v každém bodě kružnice {𝑧 ∈ C : |𝑧| = 1} (pro žádné 𝑧 ∈ C,
+        ∑︀
+∙ řada
+          𝑛=1
+                                                                              ∞
+                                                                                   𝑧 𝑛 , tj. podmínka
+                                                                              ∑︀
+  |𝑧| = 1, není totiž splněna nutná podmínka konvergence řady
+                                                                             𝑛=1
+  lim 𝑧 𝑛 = 0);
+         ∞ 𝑛
+            𝑧
+         ∑︀
+∙ řada       𝑛
+                konverguje (neabsolutně) pro 𝑧 = −1 (viz Leibnizovo kritérium) a di-
+          𝑛=1
+  verguje pro 𝑧 = 1 (viz integrální kritérium);
+        ∞ 𝑛
+           𝑧
+       ∑︀
+∙ řada     𝑛2
+              konverguje (absolutně) pro každé 𝑧 ∈ C, |𝑧| = 1 (viz integrální krité-
+          𝑛=1
+  rium).
+
+
+Věta 7.6. Nechť existuje
+                     ⃒      ⃒
+                     ⃒ 𝑎𝑛+1 ⃒ 𝑜𝑧𝑛.
+                            ⃒ = 𝐿, resp. lim 𝑛 |𝑎𝑛 | 𝑜𝑧𝑛.
+                                             √︀
+                 lim ⃒
+                     ⃒                                = 𝐾.
+                        𝑎𝑛 ⃒
+                                                           ∞
+                                                                 𝑎𝑛 (𝑧 − 𝑧0 )𝑛 platí:
+                                                           ∑︀
+Pak pro poloměr konvergence 𝑅 mocninné řady
+                                                           𝑛=0
+                   ⎧ 1              +
+                                                          ⎧ 1              +
+                   ⎨ 𝐿 , je-li 𝐿 ∈ R ,
+                   ⎪                                      ⎨ 𝐾 , je-li 𝐾 ∈ R ,
+                                                          ⎪
+                𝑅=   0, je-li 𝐿 = +∞,        resp.     𝑅=   0, je-li 𝐾 = +∞,
+                   ⎪
+                   ⎩ +∞, je-li 𝐿 = 0,                     ⎪
+                                                          ⎩ +∞, je-li 𝐾 = 0.
+
+
+Důkaz. Stačí si uvědomit, že pro 𝑧 ̸= 𝑧0 je
+        ⃒ 𝑎𝑛+1 (𝑧 − 𝑧0 )𝑛+1 ⃒
+        ⃒                   ⃒
+                                                      √︀
+   lim ⃒⃒                   ⃒ = 𝐿|𝑧 − 𝑧0 |, resp. lim 𝑛 |𝑎𝑛 (𝑧 − 𝑧0 )𝑛 | = 𝐾|𝑧 − 𝑧0 |,
+            𝑎𝑛 (𝑧 − 𝑧0 )𝑛   ⃒
+
+a užít d’Alembertovo, resp. Cauchyho kritérium.
+
+Příklad 7.7. Určete obor konvergence mocninné řady 1
+                                            ∞
+                                           ∑︁ 𝑛
+                                                     𝑧𝑛.
+                                           𝑛=0
+                                               2𝑛
+  1
+      Tzn. určete množinu všech 𝑧 ∈ C, pro něž daná řada konverguje.
+48                                                                     Mocninné řady. Taylorovy řady.
+
+
+Řešení.                                      √︂            √
+                                             𝑛
+                                                  𝑛        𝑛
+                                                             𝑛  1
+                                       lim         𝑛
+                                                     = lim     = ,
+                                                  2         2   2
+a proto 𝑅 = 2; daná řada konverguje (absolutně) pro každé 𝑧 ∈ 𝑈 (0, 2) a diverguje
+pro každé 𝑧 ∈ C, |𝑧| > 2.
+   Je-li |𝑧| = 2, je             ⃒𝑛 ⃒
+                             lim ⃒ 𝑛 𝑧 𝑛 ⃒ = lim 𝑛 = ∞ =
+                                                       ̸ 0,
+                                 ⃒       ⃒
+                                   2
+               ∞
+                   𝑛 𝑛
+              ∑︀
+a proto řada       2𝑛
+                      𝑧 diverguje (není splněna nutná podmínka konvergence).
+              𝑛=0
+                                                                                                   N
+
+Příklad 7.8. Určete poloměr konvergence mocninné řady
+                                                   ∞
+                                                  ∑︁ (2𝑛)!
+                                                                𝑧𝑛.
+                                                  𝑛=0
+                                                      (𝑛!)2
+
+
+Řešení.                          (2(𝑛+1))!
+                                 ((𝑛+1)!)2        (2𝑛 + 2)(2𝑛 + 1)
+                                   (2𝑛)!     =                     → 4,
+                                   (𝑛!)2           (𝑛 + 1)(𝑛 + 1)
+a proto 𝑅 = 41 .
+                                                                                                   N
+
+
+                                                 ∞
+                                                       𝑎𝑛 (𝑧 − 𝑧0 )𝑛 má poloměr konvergence 𝑅 > 0.
+                                                 ∑︀
+Věta 7.9. Nechť mocninná řada
+                                                 𝑛=0
+Pak je funkce 𝑓 definovaná předpisem
+                                                        ∞
+                                                       ∑︁
+                                        𝑓 (𝑧) :=             𝑎𝑛 (𝑧 − 𝑧0 )𝑛
+                                                       𝑛=0
+
+holomorfní na oblasti 𝑈 (𝑧0 , 𝑅).
+Navíc: pro každé 𝑝 ∈ N a 𝑧 ∈ 𝑈 (𝑧0 , 𝑅) platí rovnost
+                                  ∞
+                                 ∑︁
+                   𝑓 (𝑝) (𝑧) =         𝑛 (𝑛 − 1) . . . (𝑛 − 𝑝 + 1) 𝑎𝑛 (𝑧 − 𝑧0 )𝑛−𝑝
+                                 𝑛=𝑝
+
+                      ∞
+                            𝑛 (𝑛 − 1) . . . (𝑛 − 𝑝 + 1) 𝑎𝑛 (𝑧 − 𝑧0 )𝑛−𝑝 má taky poloměr kon-
+                      ∑︀
+a mocninná řada
+                      𝑛=𝑝
+vergence 𝑅.
+7.1 Mocninné řady                                                                      49
+
+
+Důkaz. Věta je přímým důsledkem Weierstrassovy a Abelovy věty (viz věty 6.9
+a 7.2).
+
+
+
+Příklad 7.10. Určete součet mocninné řady
+
+                                             ∞
+                                            ∑︁          𝑧𝑛
+                                                (−1)𝑛−1
+                                            𝑛=1
+                                                        𝑛
+
+v kruhu konvergence.
+
+
+
+
+Řešení. Protože
+                                                 1
+                                                𝑛+1
+                                                 1      → 1,
+                                                 𝑛
+
+je kruhem konvergence dané mocninné řady oblast 𝑈 (0, 1). Definujme funkci 𝑓 před-
+pisem
+                                      ∞
+                                     ∑︁         𝑧𝑛
+                            𝑓 (𝑧) :=     (−1)𝑛−1 .
+                                     𝑛=1
+                                                𝑛
+
+Pak pro každé 𝑧 ∈ C, |𝑧| < 1, platí
+
+                         ∞                        ∞
+                        ∑︁                       ∑︁                     1       1
+            𝑓 ′ (𝑧) =         (−1)𝑛−1 𝑧 𝑛−1 =           (−𝑧)𝑛−1 =            =     ,
+                        𝑛=1                       𝑛=1
+                                                                    1 − (−𝑧)   1+𝑧
+
+a proto existuje 𝑐 ∈ C takové, že pro každé 𝑧 ∈ 𝑈 (0, 1) je
+
+                                         𝑓 (𝑧) = ln(1 + 𝑧) + 𝑐.
+
+Protože ale zřejmě platí:
+                                    0 = 𝑓 (0) = ln 1 + 𝑐 = 𝑐,
+
+je pro každé 𝑧 ∈ 𝑈 (0, 1)
+
+                                          ∞
+                                         ∑︁              𝑧𝑛
+                               𝑓 (𝑧) =         (−1)𝑛−1      = ln(1 + 𝑧).
+                                         𝑛=1
+                                                         𝑛
+
+                                                                                       N
+50                                                                  Mocninné řady. Taylorovy řady.
+
+
+                                                              ∞
+                                                                    𝑎𝑛 (𝑧 − 𝑧0 )𝑛 má poloměr konver-
+                                                              ∑︀
+Věta 7.11 (Abelova). Nechť mocninná řada
+                                                              𝑛=0
+gence 𝑅 ∈ (0, +∞) a nechť tato řada konverguje v bodě
+
+                                     𝑧1 = 𝑧0 + 𝑅e𝑖𝜙 , kde 𝜙 ∈ R.
+
+Pak je funkce 𝑓 definovaná předpisem
+                                                   ∞
+                                                  ∑︁
+                                       𝑓 (𝑧) :=         𝑎𝑛 (𝑧 − 𝑧0 )𝑛
+                                                  𝑛=0
+
+spojitá na úsečce s krajními body 𝑧0 a 𝑧1 , tj. na množině
+
+                𝑧0 + 𝑟e𝑖𝜙 : 𝑟 ∈ ⟨0, 𝑅⟩ = {𝑧0 + (𝑧1 − 𝑧0 ) 𝑡 : 𝑡 ∈ ⟨0, 1⟩} .
+             {︀                       }︀
+
+
+Speciálně:
+
+            𝑓 (𝑧1 ) = 𝑓 𝑧0 + 𝑅e𝑖𝜙 = lim 𝑓 𝑧0 + 𝑟e𝑖𝜙 = lim 𝑓 (𝑧0 + (𝑧1 − 𝑧0 ) 𝑡) .
+                       (︀        )︀      (︀        )︀
+                                        𝑟→𝑅−                         𝑡→1−
+
+
+
+Příklad 7.12. Vypočtěte součet řady
+                                            ∞
+                                           ∑︁         1
+                                               (−1)𝑛−1 .
+                                           𝑛=1
+                                                      𝑛
+
+
+Řešení. Předně si uvědomme, že uvedená řada konverguje. 1 Uvažujme nyní funkci
+𝑓 definovanou předpisem:
+                                                ∞
+                                               ∑︁         𝑧𝑛
+                                      𝑓 (𝑧) :=     (−1)𝑛−1 .
+                                               𝑛=1
+                                                          𝑛
+
+Z věty 7.11 a předcházejícího příkladu pak vyplývá, že
+                   ∞
+                  ∑︁         1
+                      (−1)𝑛−1 = 𝑓 (1) = lim 𝑓 (𝑧) = lim (ln(1 + 𝑧)) = ln 2.
+                  𝑛=1
+                             𝑛         𝑧→1−        𝑧→1−
+
+
+                                                                                                  N
+
+
+
+
+     1
+         Viz Leibnizovo kritérium.
+7.2 Taylorovy řady                                                                 51
+
+
+7.2         Taylorovy řady
+Dosud jsme ukázali, že součtem mocninné řady je (v kruhu konvergence) holomorfní
+funkce. Následující věta říká, že každá holomorfní funkce je (alespoň lokálně) souč-
+tem jisté mocninné řady.
+
+Věta 7.13 (o rozvoji holomorfní funkce do Taylorovy řady).
+ Nechť funkce 𝑓 je holomorfní na 𝑈 (𝑧0 , 𝑅), kde 𝑧0 ∈ C a 𝑅 ∈ (0, +∞) ∪ {+∞}.
+                                             ∞
+                                                𝑎𝑛 (𝑧 − 𝑧0 )𝑛 taková, že pro každé
+                                             ∑︀
+Pak existuje právě jedna mocninná řada
+                                                         𝑛=0
+𝑧 ∈ 𝑈 (𝑧0 , 𝑅) platí
+                                             ∞
+                                            ∑︁
+                                  𝑓 (𝑧) =         𝑎𝑛 (𝑧 − 𝑧0 )𝑛 .
+                                            𝑛=0
+
+Navíc, je-li 𝜚 libovolné reálné číslo takové, že 0 < 𝜚 < 𝑅, platí pro koeficienty výše
+uvedené (tzv. Taylorovy) řady
+
+                             𝑓 (𝑛) (𝑧0 )
+                                                    ∫︁
+                                            1              𝑓 (𝑧)
+                        𝑎𝑛 =             =                       𝑛+1
+                                                                     d𝑧,
+                                 𝑛!        2𝜋𝑖        𝛾 (𝑧 − 𝑧0 )
+
+kde
+                             𝛾(𝑡) := 𝑧0 + 𝜚 e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩
+                                 (𝑛 ∈ {0, 1, 2, 3, . . . }) .
+
+Pozorování 7.14. Je-li 𝑓 holomorfní na C, je poloměr konvergence její Taylorovy
+řady (o středu v libovolném bodě 𝑧0 ∈ C) roven +∞. Příklady takovýchto funkcí
+(a jejich Taylorových řad o středu 0):
+               ∞                ∞                              ∞
+          𝑧
+              ∑︁  𝑧𝑛           ∑︁
+                                        𝑛   𝑧 2𝑛+1            ∑︁
+                                                                      𝑛 𝑧
+                                                                          2𝑛
+         e =         , sin 𝑧 =     (−1)             , cos 𝑧 =     (−1)       .
+              𝑛=0
+                  𝑛!           𝑛=0
+                                          (2𝑛 + 1)!           𝑛=0
+                                                                       (2𝑛)!
+
+Příklad 7.15. Najděte Taylorovu řadu funkce 𝑓 o středu 𝑧0 , je-li
+             1
+a) 𝑓 (𝑧) := 3−𝑧 , 𝑧0 = 0,
+             1
+b) 𝑓 (𝑧) := 3−𝑧 , 𝑧0 = −1 + 3𝑖,
+c) 𝑓 (𝑧) := ln 𝑧, 𝑧0 = 2.
+
+Řešení.
+Ad a) Předně si uvědomme, že funkce 𝑓 je holomorfní na 𝑈 (0, 3). Při hledání její
+Taylorovy řady nám dobře poslouží tvrzení o konvergenci geometrické řady: 1
+                                                    ∞            ∞
+                                 1    1 1        1 ∑︁ (︁ 𝑧 )︁𝑛 ∑︁ 𝑧 𝑛
+        ∀𝑧 ∈ 𝑈 (0, 3) : 𝑓 (𝑧) =     =          =              =          .
+                                3−𝑧   3 1 − 𝑧3   3 𝑛=0 3        𝑛=0
+                                                                    3𝑛+1
+  1
+      Viz větu 6.2.
+52                                                          Mocninné řady. Taylorovy řady.
+
+
+Ad b) Postupujme podobně jako před chviličkou. Pro každé
+
+                   𝑧 ∈ 𝑈 (−1 + 3𝑖, |3 − (−1 + 3𝑖)| ) = 𝑈 (−1 + 3𝑖, 5)
+
+platí
+                                                              ∞
+         1                1                1        1        ∑︁  (𝑧 + 1 − 3𝑖)𝑛
+𝑓 (𝑧) =     =                          =                   =                   .
+        3−𝑧   4 − 3𝑖 − (𝑧 − (−1 + 3𝑖))   4 − 3𝑖 1 − 𝑧+1−3𝑖
+                                                     4−3𝑖    𝑛=0
+                                                                  (4 − 3𝑖)𝑛+1
+
+
+
+
+Ad c) Funkce 𝑓 je zřejmě holomorfní na 𝑈 (2, 2). Pro každé 𝑧 ∈ 𝑈 (2, 2) platí:
+                                 ∞               )︂𝑛 ∑︁∞
+                                                          (−1)𝑛
+                                          (︂
+         ′     1  1    1      1 ∑︁      𝑛    𝑧−2
+        𝑓 (𝑧) = =           =       (−1)            =           (𝑧 − 2)𝑛 ,
+               𝑧  2 1 + 𝑧−2
+                         2
+                              2 𝑛=0
+                                              2       𝑛=0
+                                                           2𝑛+1
+
+
+
+a proto existuje 𝑐 ∈ C takové, že pro každé 𝑧 ∈ 𝑈 (2, 2) platí
+                                      ∞
+                                     ∑︁ (−1)𝑛 (𝑧 − 2)𝑛+1
+                           𝑓 (𝑧) =                               + 𝑐.
+                                     𝑛=0
+                                         2𝑛+1      𝑛+1
+
+Protože zřejmě
+                                      𝑓 (2) = ln 2 = 𝑐,
+je
+                                                    ∞
+                                                   ∑︁ (−1)𝑛−1
+                  ∀𝑧 ∈ 𝑈 (2, 2) : 𝑓 (𝑧) = ln 2 +                        (𝑧 − 2)𝑛 .
+                                                   𝑛=1
+                                                             2𝑛 𝑛
+                                                                                        N
+
+
+Věta 7.16 (Liouvillova). Nechť funkce 𝑓 je na C holomorfní a omezená (tzn.,
+že existuje 𝑀 ∈ R+ takové, že pro každé 𝑧 ∈ C je |𝑓 (𝑧)| 5 𝑀 ). Pak je 𝑓 na C
+konstantní.
+
+
+Důkaz. Už víme (viz větu 7.13), že
+                                                    ∞
+                                                   ∑︁
+                               ∀𝑧 ∈ C : 𝑓 (𝑧) =           𝑎𝑛 𝑧 𝑛 ,
+                                                   𝑛=0
+
+kde – pro každé 𝑛 ∈ N ∪ {0} a každé 𝜚 ∈ (0, +∞) –
+                                                 ∫︁ 2𝜋
+                                                        𝑓 (𝜚 e𝑖𝑡 )
+                         ∫︁
+                       1       𝑓 (𝑧)          1                       𝑖𝑡
+                 𝑎𝑛 =           𝑛+1
+                                     d𝑧 =                     𝑛+1 𝜚 𝑖e d𝑡
+                      2𝜋𝑖 𝛾 𝑧              2𝜋𝑖 0 (𝜚 e )    𝑖𝑡
+
+
+                               𝛾(𝑡) := 𝜚 e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩ .
+                            (︀                             )︀
+7.2 Taylorovy řady                                                                            53
+
+
+Odtud plyne (opět pro každé 𝑛 ∈ N ∪ {0} a každé 𝜚 ∈ (0, +∞)), že
+
+                        1 ⃒⃒ 2𝜋 𝑓 (𝜚 e𝑖𝑡 )
+                           ⃒∫︁                ⃒      ∫︁ 2𝜋
+                                              ⃒    1       𝑀      𝑀
+               |𝑎𝑛 | =              𝑖𝑡  𝑛 𝑖 d𝑡⃒ 5
+                                              ⃒
+                                                            𝑛
+                                                              d𝑡 = 𝑛 .
+                       2𝜋 0 (𝜚 e )
+                           ⃒                      2𝜋 0 𝜚          𝜚
+
+Protože konstantu 𝜚 ∈ R+ lze volit libovolně velkou, plyne z odhadů |𝑎𝑛 | 5 𝜚𝑀𝑛 , že
+pro každé 𝑛 ∈ N je 𝑎𝑛 = 0. Dokázali jsme, že pro každé 𝑧 ∈ C je 𝑓 (𝑧) = 𝑎0 ; funkce
+𝑓 je tedy konstantní.
+
+
+
+Věta 7.17 (Základní věta algebry). Každý polynom kladného stupně má v C
+alespoň jeden kořen. Jinak řečeno: buď funkce 𝑓 : C → C definovaná předpisem:
+
+                        𝑓 (𝑧) := 𝑎𝑛 𝑧 𝑛 + 𝑎𝑛−1 𝑧 𝑛−1 + · · · + 𝑎1 𝑧 + 𝑎0 ,
+
+kde
+                             𝑛 ∈ N, 𝑎0 , 𝑎1 , . . . , 𝑎𝑛 ∈ C, 𝑎𝑛 ̸= 0.
+
+Pak existuje 𝑧 ∈ C takové, že 𝑓 (𝑧) = 0.
+
+
+Důkaz. Předpokládejme sporem, že
+
+                                          ∀𝑧 ∈ C : 𝑓 (𝑧) ̸= 0,
+
+a uvažujme funkci
+                                                         1
+                                            𝐹 (𝑧) :=         .
+                                                       𝑓 (𝑧)
+    Pak zřejmě platí:
+∙ (︁
+  𝐹 je holomorfní na C )︁
+                            ′
+     ∀𝑧 ∈ C : 𝐹 ′ (𝑧) = − 𝑓𝑓2(𝑧)
+                              (𝑧)
+                                  ,
+∙𝐹
+ (︁ je omezená na C                                           )︁
+   lim 𝐹 (𝑧) = lim 𝑧𝑛 (𝑎𝑛 +𝑎𝑛−111 +···+𝑎0 1 ) = ∞ (𝑎
+                                                  1
+                                                    𝑛)
+                                                       = 1
+                                                         ∞
+                                                           = 0   ,
+    𝑧→∞           𝑧→∞                 𝑧        𝑧𝑛
+
+
+a proto je (viz větu 7.16) funkce 𝐹 na C konstantní. To je však spor s definicí
+funkce 𝐹 .
+
+
+ Definice 7.18. Buď funkce 𝑓 holomorfní v bodě 𝑧0 ∈ C a buď 𝑝 ∈ N. Řekneme, že
+ 𝑧0 je 𝑝 – násobným kořenem (nebo 𝑝 – násobným nulovým bodem) funkce 𝑓 , je-li
+
+               𝑓 (𝑧0 ) = 𝑓 ′ (𝑧0 ) = 𝑓 ′′ (𝑧0 ) = · · · = 𝑓 (𝑝−1) (𝑧0 ) = 0 ̸= 𝑓 (𝑝) (𝑧0 ).
+54                                                                           Mocninné řady. Taylorovy řady.
+
+
+Věta 7.19. Nechť funkce 𝑓 je holomorfní v bodě 𝑧0 ∈ C a nechť 𝑓 (𝑧0 ) = 0. Pak
+existuje 𝑈 (𝑧0 ) takové, že platí právě jedna z možností:
+   (i) 𝑓 je nulová na 𝑈 (𝑧0 ),
+  (ii) 𝑓 (𝑧) ̸= 0 pro každé 𝑧 ∈ 𝑈 (𝑧0 ) ∖ {𝑧0 }.
+
+
+Důkaz. Jak víme, z výše uvedených předpokladů vyplývá, že funkce 𝑓 je na nějakém
+okolí bodu 𝑧0 rovna součtu své Taylorovy řady (o středu 𝑧0 ). Není-li tato řada nulová
+(tj. není-li 𝑓 nulová na žádném okolí bodu 𝑧0 ), existuje zřejmě 𝑝 ∈ N takové, že 𝑧0
+je 𝑝 – násobným kořenem funkce 𝑓 ; tj. na nějakém okolí bodu 𝑧0 platí:
+               ∞                                                 ∞
+              ∑︁ 𝑓 (𝑛) (𝑧0 )                  𝑛             𝑝
+                                                                ∑︁ 𝑓 (𝑛) (𝑧0 )
+𝑓 (𝑧) =                               (𝑧 − 𝑧0 ) = (𝑧 − 𝑧0 )                      (𝑧 − 𝑧0 )𝑛−𝑝 = (𝑧 − 𝑧0 )𝑝 𝜙(𝑧),
+              𝑛=𝑝
+                            𝑛!                                  𝑛=𝑝
+                                                                        𝑛!
+
+kde funkce                                            ∞
+                                                     ∑︁ 𝑓 (𝑛) (𝑧0 )
+                                           𝜙(𝑧) :=                    (𝑧 − 𝑧0 )𝑛−𝑝
+                                                     𝑛=𝑝
+                                                              𝑛!
+
+je holomorfní (a proto spojitá) a nenulová v bodě 𝑧0 . 1 Odtud plyne, že existuje
+𝑈 (𝑧0 ) takové, že funkce 𝜙 je nenulová v 𝑈 (𝑧0 ), a proto
+
+                                 ∀𝑧 ∈ 𝑈 (𝑧0 ) ∖ {𝑧0 } : 𝑓 (𝑧) = (𝑧 − 𝑧0 )𝑝 𝜙(𝑧) ̸= 0.
+
+
+
+         Ukažme si jeden důležitý důsledek věty 7.19.
+
+Věta 7.20. Nechť funkce 𝑓 a 𝑔 jsou holomorfní na oblasti Ω ⊂ C a nechť 𝛾 je
+taková jednoduchá křivka v Ω, že 𝑓 = 𝑔 na ⟨𝛾⟩. Pak 𝑓 = 𝑔 na Ω.
+
+
+Cvičení 7.21. Dokažte pomocí věty 7.20, že pro každé 𝑧 ∈ C platí:
+a) sin2 𝑧 + cos2 𝑧 = 1,
+b) sin(2𝑧) = 2 sin 𝑧 cos 𝑧,
+c) cos2 𝑧 = 1+cos(2𝑧)
+               2
+                      , sin2 𝑧 = 1−cos(2𝑧)
+                                    2
+                                           ,
+                        2
+d) Re 𝑧 > 0 ⇒ ln (𝑧 ) = 2 ln 𝑧.
+
+
+
+
+                      (𝑝)
+     1
+         𝜙(𝑧0 ) = 𝑓      (𝑧0 )
+                        𝑝!     ̸= 0
+                                                                                  55
+
+
+
+
+Kapitola 8
+
+Laurentovy řady. Klasifikace
+singulárních bodů.
+
+8.1     Laurentovy řady
+
+Definice 8.1. Laurentovou řadou o středu 𝑧0 ∈ C rozumíme výraz tvaru
+                                        ∞
+                                       ∑︁
+                                               𝑎𝑛 (𝑧 − 𝑧0 )𝑛 ,                   (♠)
+                                      𝑛=−∞
+
+
+kde pro každé 𝑛 ∈ {. . . , −3, −2, −1, 0, 1, 2, 3, . . . } je 𝑎𝑛 ∈ C.
+Mocninnou řadu                       ∞
+                                    ∑︁
+                                        𝑎𝑛 (𝑧 − 𝑧0 )𝑛
+                                       𝑛=0
+
+nazýváme regulární částí Laurentovy řady (♠), funkční řadu
+                          ∞                            ∞
+                         ∑︁
+                                             −𝑛
+                                                      ∑︁              1
+                               𝑎−𝑛 (𝑧 − 𝑧0 )      =         𝑎−𝑛
+                         𝑛=1                          𝑛=1
+                                                                  (𝑧 − 𝑧0 )𝑛
+
+hlavní částí Laurentovy řady (♠).
+Řekneme, že Laurentova řada (♠) konverguje na množině Ω ⊂ C, konverguje-li na
+Ω její regulární i hlavní část. V takovém případě pak funkci 𝑓 definovanou na Ω
+předpisem 𝑓 (𝑧) := 𝑓1 (𝑧) + 𝑓2 (𝑧), kde 𝑓1 resp. 𝑓2 je součtem regulární resp. hlavní
+části Laurentovy řady (♠), nazýváme součtem Laurentovy řady (♠).
+
+
+   Zabývejme se nyní konvergencí Laurentovy řady (♠); a podívejme se nejdříve na
+konvergenci její hlavní části. Položíme-li
+                                             1
+                                     𝜉=           ,
+                                           𝑧 − 𝑧0
+56                                            Laurentovy řady. Klasifikace singulárních bodů.
+
+
+bude
+                                   ∞                     ∞
+                                  ∑︁          1         ∑︁
+                                      𝑎−𝑛           𝑛
+                                                      =     𝑎−𝑛 𝜉 𝑛 ,
+                                  𝑛=1
+                                          (𝑧 − 𝑧0 )     𝑛=1
+
+kde řada napravo je mocninnou řadou o středu 0 („v proměnné“ 𝜉). Buď 𝜌 její
+poloměr konvergence. Pak platí: 1
+                          ∞
+                               𝑎−𝑛 𝜉 𝑛 konverguje absolutně,
+                          ∑︀
+∙ je-li |𝜉| < 𝜌, řada
+                         𝑛=1
+                          ∞
+                               𝑎−𝑛 𝜉 𝑛 diverguje.
+                          ∑︀
+∙ je-li |𝜉| > 𝜌, řada
+                         𝑛=1
+
+         Definujeme-li číslo
+                                       ⎧ 1
+                                           , je-li 0 < 𝜌 < +∞,
+                                       ⎨ 𝜌
+                                       ⎪
+                                  𝑟 :=   0, je-li 𝜌 = +∞,
+                                       ⎪
+                                       ⎩
+                                         +∞, je-li 𝜌 = 0,
+tak z předchozích úvah plyne:
+                                ∞
+                                      𝑎−𝑛 (𝑧−𝑧1 0 )𝑛 konverguje absolutně,
+                                ∑︀
+∙ je-li |𝑧 − 𝑧0 | > 𝑟, řada
+                                𝑛=1
+                                ∞
+                                      𝑎−𝑛 (𝑧−𝑧1 0 )𝑛 diverguje.
+                                ∑︀
+∙ je-li |𝑧 − 𝑧0 | < 𝑟, řada
+                                𝑛=1
+
+
+         Nyní si označme 𝑅 poloměr konvergence mocninné řady
+                                             ∞
+                                            ∑︁
+                                                   𝑎𝑛 (𝑧 − 𝑧0 )𝑛 ,
+                                             𝑛=0
+
+
+tj. regulární části Laurentovy řady (♠). Nastane právě jedna z možností:
+
+                                        𝑟 < 𝑅, 𝑟 = 𝑅, 𝑟 > 𝑅.
+
+
+  i) Je-li 𝑟 < 𝑅, konverguje Laurentova řada (♠) absolutně (a lokálně stejnoměrně)
+     na mezikruží
+                        𝑃 (𝑧0 , 𝑟, 𝑅) := {𝑧 ∈ C : 𝑟 < |𝑧 − 𝑧0 | < 𝑅}
+          a diverguje v každém bodě množiny
+
+                               {𝑧 ∈ C : |𝑧 − 𝑧0 | < 𝑟 nebo |𝑧 − 𝑧0 | > 𝑅}.
+     1
+         Viz větu 7.3.
+8.1 Laurentovy řady                                                                57
+
+
+      Navíc se dá ukázat, že součet 𝑓 Laurentovy řady (♠) je funkce holomorfní na
+      𝑃 (𝑧0 , 𝑟, 𝑅) a že pro každé 𝑝 ∈ N a 𝑧 ∈ 𝑃 (𝑧0 , 𝑟, 𝑅) platí
+                                                  ∞
+                                    (𝑝)
+                                                 ∑︁     d𝑝 ((𝑧 − 𝑧0 )𝑛 )
+                                𝑓         (𝑧) =      𝑎𝑛                  .
+                                                𝑛=−∞
+                                                              d𝑧 𝑝
+
+
+ ii) Při rovnosti 𝑟 = 𝑅 Laurentova řada (♠) diverguje v každém bodě množiny
+
+                                     {𝑧 ∈ C : |𝑧 − 𝑧0 | =
+                                                        ̸ 𝑟 = 𝑅}.
+
+iii) V posledním z případů, tj. je-li 𝑟 > 𝑅, neexistuje žádné 𝑧 ∈ C, ve kterém
+     Laurentova řada (♠) konverguje.
+
+    Situace je podobná té z podkapitoly 7.1. Ukázali jsme, že součtem Lauren-
+tovy řady je (samozřejmě za předpokladu 𝑟 < 𝑅) funkce holomorfní na mezi-
+kruží 𝑃 (𝑧0 , 𝑟, 𝑅). Následující věta říká, že každá funkce holomorfní na mezikruží
+𝑃 (𝑧0 , 𝑟, 𝑅) je součtem jisté Laurentovy řady.
+
+Věta 8.2 (o rozvoji holomorfní funkce do Laurentovy řady).
+Nechť funkce 𝑓 je holomorfní na 𝑃 (𝑧0 , 𝑟, 𝑅), kde 𝑧0 ∈ C a 0 5 𝑟 < 𝑅 5 +∞.
+                                              ∞
+                                                  𝑎𝑛 (𝑧 − 𝑧0 )𝑛 taková, že pro každé
+                                              ∑︀
+Pak existuje právě jedna Laurentova řada
+                                                         𝑛=−∞
+𝑧 ∈ 𝑃 (𝑧0 , 𝑟, 𝑅) platí
+                                                 ∞
+                                                ∑︁
+                                    𝑓 (𝑧) =           𝑎𝑛 (𝑧 − 𝑧0 )𝑛 .
+                                               𝑛=−∞
+
+Navíc, je-li 𝜚 libovolné reálné číslo takové, že 𝑟 < 𝜚 < 𝑅, platí pro koeficienty výše
+uvedené Laurentovy řady (tzv. Laurentova rozvoje funkce 𝑓 ), že
+                                        ∫︁
+                                     1         𝑓 (𝑧)
+                              𝑎𝑛 =                     d𝑧,
+                                    2𝜋𝑖 𝛾 (𝑧 − 𝑧0 )𝑛+1
+
+kde
+                              𝛾(𝑡) := 𝑧0 + 𝜚 e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩
+                          (𝑛 ∈ {. . . , −3, −2, −1, 0, 1, 2, 3, . . . }) .
+
+
+
+Příklad 8.3. Najděte Laurentův rozvoj funkce
+                                                        1
+                                     𝑓 (𝑧) :=
+                                                  (𝑧 − 1)(𝑧 − 2)
+na všech maximálních mezikružích se středem 𝑧0 = 0, na nichž je 𝑓 holomorfní.
+58                                       Laurentovy řady. Klasifikace singulárních bodů.
+
+
+Řešení. Laurentův rozvoj funkce 𝑓 máme zřejmě najít na těchto třech mezikružích:
+                           𝑃 (0, 0, 1), 𝑃 (0, 1, 2), 𝑃 (0, 2, +∞).
+     Nejdříve si uvědomme, že pro každé 𝑧 ∈ C ∖ {1, 2} je
+                                        1       1
+                                  𝑓 (𝑧) =  −       .
+                                       𝑧−2 𝑧−1
+     Nyní přistupme zvlášť k jednotlivým mezikružím.
+a) Protože platí implikace:
+                                                                 ∞ (︀ )︀            ∞
+                                 1                                   𝑧 𝑛
+                                    = − 12 1−1 𝑧   = − 12                                     1
+                                                                                                 𝑧𝑛,
+                                                                 ∑︀                 ∑︀
+                |𝑧| < 2    ⇒    𝑧−2                                       2
+                                                                                =         − 2𝑛+1
+                                               2                 𝑛=0                𝑛=0
+                                                       ∞
+                                   1     1
+                                                             𝑧𝑛,
+                                                       ∑︀
+                |𝑧| < 1    ⇒    − 𝑧−1 = 1−𝑧 =
+                                                       𝑛=0
+
+
+     je pro každé 𝑧 ∈ 𝑃 (0, 0, 1) = {𝑧 ∈ C : 0 < |𝑧| < 1} :
+                                          ∞ (︂                       )︂
+                                         ∑︁                      1
+                                 𝑓 (𝑧) =      1−                          𝑧𝑛.
+                                           𝑛=0
+                                                             2𝑛+1
+     (Všimněme si, že jsme našli – jak bylo lze čekat – Taylorovu řadu.)
+b) Již víme (viz část a), že pro každé 𝑧 ∈ C takové, že 1 < |𝑧| < 2, platí
+                                            ∞
+                                      1    ∑︁   1
+                                         =    − 𝑛+1 𝑧 𝑛 .
+                                    𝑧 − 2 𝑛=0 2
+     Protože navíc platí
+                                              ∞ (︂ )︂𝑛    ∞
+                          1     1 1        1 ∑︁ 1        ∑︁     1
+             |𝑧| > 1 ⇒ −     =−      1 = −             =     − 𝑛+1 ,
+                         𝑧−1    𝑧 1− 𝑧     𝑧 𝑛=0 𝑧       𝑛=0
+                                                              𝑧
+     je pro každé 𝑧 ∈ 𝑃 (0, 1, 2) = {𝑧 ∈ C : 1 < |𝑧| < 2} :
+                                          ∞                           ∞
+                                         ∑︁        1         1
+                                                             𝑛
+                                                                     ∑︁
+                               𝑓 (𝑧) =       − 𝑛+1 𝑧 +     − 𝑛.
+                                         𝑛=0
+                                              2        𝑛=1
+                                                            𝑧
+
+c) Z implikace uvedené v části b) a z pozorování
+                                                    ∞ (︂ )︂𝑛    ∞
+                                 1    1 1        1 ∑︁ 2        ∑︁   2𝑛
+                 |𝑧| > 2 ⇒          =          =             =
+                                𝑧−2   𝑧 1 − 𝑧2   𝑧 𝑛=0 𝑧       𝑛=0
+                                                                   𝑧 𝑛+1
+     snadno plyne, že pro každé 𝑧 ∈ 𝑃 (0, 2, +∞) = {𝑧 ∈ C : 2 < |𝑧|} platí
+                                           ∞
+                                          ∑︁  (︀ 𝑛−1    )︀ 1
+                                  𝑓 (𝑧) =       2    − 1 𝑛.
+                                                           𝑧
+                                          𝑛=1                                                          N
+8.2 Izolované singularity a jejich klasifikace                                     59
+
+
+Cvičení 8.4. Najděte Laurentův rozvoj funkce
+                                                   1
+                                  𝑓 (𝑧) :=
+                                             (𝑧 − 1)(𝑧 − 2)
+na všech maximálních mezikružích se středem 𝑧0 = 1, na nichž je 𝑓 holomorfní.
+
+
+8.2        Izolované singularity a jejich klasifikace
+
+ Definice 8.5. Bod 𝑧0 ∈ C nazýváme izolovanou singularitou funkce 𝑓 , jsou-li
+ splněny tyto dvě podmínky:
+ (1) funkce 𝑓 není holomorfní v bodě 𝑧0 ,
+ (2) existuje prstencové okolí 𝑃 (𝑧0 ), na němž je 𝑓 holomorfní.
+
+ Je-li bod 𝑧0 izolovanou singularitou funkce 𝑓 , existuje číslo 𝑅 ∈ R+ takové, že 𝑓 je
+ holomorfní na 𝑃 (𝑧0 , 𝑅) = 𝑃 (𝑧0 , 0, 𝑅), a protoa
+                                                     ∞
+                                                    ∑︁
+                        ∀𝑧 ∈ 𝑃 (𝑧0 , 𝑅) : 𝑓 (𝑧) =          𝑎𝑛 (𝑧 − 𝑧0 )𝑛 .
+                                                    𝑛=−∞
+
+ Podle počtu nenulových koeficientů hlavní části této Laurentovy řady rozlišme tři
+ případy:
+ a) všechny koeficienty hlavní části jsou nulové (tj. 𝑎−𝑛 = 0 pro každé 𝑛 ∈ N),
+ b) existuje aspoň jeden ale nejvýše konečně mnoho nenulových koeficientů hlavní
+    části (tzn. existuje 𝑛 ∈ N takové, že 𝑎−𝑛 ̸= 0 a že pro každé 𝑘 ∈ N, 𝑘 > 𝑛, je
+    𝑎−𝑘 = 0),
+ c) existuje nekonečně mnoho nenulových koeficientů hlavní části.
+
+ Nastane-li případ a), nazýváme bod 𝑧0 odstranitelnou singularitou funkce 𝑓 , v pří-
+ padě b) se bod 𝑧0 nazývá pólem (násobnosti 𝑛) funkce 𝑓 b a za situace c) budeme
+ bodu 𝑧0 říkat podstatná singularita funkce 𝑓 .
+   a
+       Viz větu 8.2.
+   b
+       Pól násobnosti 1 nazýváme taky jednoduchým pólem.
+
+
+
+Věta 8.6. Buď 𝑧0 ∈ C izolovanou singularitou funkce 𝑓 . Pak platí:
+  (i) 𝑧0 je odstranitelnou singularitou funkce 𝑓 právě tehdy, je-li
+
+                                          lim 𝑓 (𝑧) ∈ C;
+                                         𝑧→𝑧0
+60                                     Laurentovy řady. Klasifikace singulárních bodů.
+
+
+ (ii) 𝑧0 je pólem funkce 𝑓 (resp. pólem násobnosti 𝑛 funkce 𝑓 ) právě tehdy,
+      je-li
+                                   lim 𝑓 (𝑧) = ∞
+                                         𝑧→𝑧0
+                       (︂                                             )︂
+                                                             𝑛
+                         resp. je-li   lim [(𝑧 − 𝑧0 ) 𝑓 (𝑧)] ∈ C ∖ {0} ;
+                                       𝑧→𝑧0
+
+
+(iii) 𝑧0 je podstatnou singularitou funkce 𝑓 právě tehdy, jestliže lim 𝑓 (𝑧) ne-
+                                                                               𝑧→𝑧0
+         existuje.
+
+
+Věta 8.7 (Velká Picardova). Nechť 𝑧0 ∈ C je podstatnou singularitou
+funkce 𝑓 . Pak 𝑓 nabývá na libovolném prstencovém okolí bodu 𝑧0 všech hodnot
+z C s výjimkou nejvýš jedné, tzn.
+
+                       (∀𝑃 (𝑧0 )) (∃𝑧 ∈ C) : C ∖ {𝑧} ⊂ 𝑓 (𝑃 (𝑧0 )) .
+
+
+
+
+8.3         Laurentova řada o středu ∞,
+            klasifikace bodu ∞
+
+Definice 8.8. Laurentovou řadou o středu ∞ rozumíme výraz tvaru
+                                            ∞
+                                           ∑︁ 𝑎𝑛
+                                                         ,                                (♠)
+                                          𝑛=−∞
+                                                    𝑧𝑛
+
+kde pro každé 𝑛 ∈ {. . . , −3, −2, −1, 0, 1, 2, 3, . . . } je 𝑎𝑛 ∈ C.
+Mocninnou řadu                          ∞
+                                       ∑︁
+                                            𝑎−𝑛 𝑧 𝑛
+                                          𝑛=1
+
+nazýváme hlavní částí Laurentovy řady (♠), funkční řadu
+                                               ∞
+                                              ∑︁ 𝑎𝑛
+                                              𝑛=0
+                                                    𝑧𝑛
+
+regulární částí Laurentovy řady (♠). a
+     a
+    Všimněme si, že formálně není rozdíl mezi Laurentovou řadou o středu 0 a Laurentovou
+řadou o středu ∞. Chceme-li tyto dva případy rozlišit, je nutno udat střed řady nebo určit její
+hlavní resp. regulární část.
+8.3 Laurentova řada o středu ∞, klasifikace bodu ∞                                  61
+
+
+   Podobně jako u Laurentových řad o středu 𝑧0 ∈ C zavádíme pojem konvergence
+Laurentovy řady o středu ∞ a jejího součtu; podobně bychom dospěli k mezikruží
+konvergence – tentokrát tvaru
+                                                      1        1
+                       𝑃 (∞, 𝑟, 𝑅) := {𝑧 ∈ C :          < |𝑧| < }.
+                                                      𝑅        𝑟
+I zde platí: konverguje-li Laurentova řada (♠) na mezikruží 𝑃 (∞, 𝑟, 𝑅) ̸= ∅, je součet
+této řady na 𝑃 (∞, 𝑟, 𝑅) holomorfní funkcí. Platí i analogie věty 8.2:
+
+Věta 8.9. Nechť funkce 𝑓 je holomorfní na 𝑃 (∞, 𝑟, 𝑅) ̸= ∅. Pak existuje právě
+                       ∞
+                           𝑎𝑛
+                       ∑︀
+jedna Laurentova řada      𝑧𝑛
+                              taková, že pro každé 𝑧 ∈ 𝑃 (∞, 𝑟, 𝑅) platí
+                         𝑛=−∞
+
+                                                ∞
+                                               ∑︁ 𝑎𝑛
+                                     𝑓 (𝑧) =             .
+                                               𝑛=−∞
+                                                    𝑧𝑛
+
+Navíc, je-li 𝜚 libovolné reálné číslo takové, že
+                                        1    1
+                                          <𝜚< ,
+                                        𝑅    𝑟
+platí pro koeficienty výše uvedené Laurentovy řady
+                              ∫︁                ∫︁
+                            1     𝑓 (𝑧)       1
+                     𝑎𝑛 =          −𝑛+1
+                                        d𝑧 =       𝑓 (𝑧)𝑧 𝑛−1 d𝑧,
+                           2𝜋𝑖 𝛾 𝑧           2𝜋𝑖 𝛾
+
+kde
+                               𝛾(𝑡) := 𝜚 e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩
+                        (𝑛 ∈ {. . . , −3, −2, −1, 0, 1, 2, 3, . . . }) .
+
+
+
+ Definice 8.10. Řekneme, že ∞ je izolovanou singularitou funkce 𝑓 , existuje-li
+ 𝑃 (∞), na němž je 𝑓 holomorfní.
+
+
+    Je-li ∞ izolovanou singularitou funkce 𝑓 , můžeme na nějakém 𝑃 (∞) funkci 𝑓
+rozložit v Laurentovu řadu o středu ∞; tzn.
+                                                          ∞
+                                                         ∑︁ 𝑎𝑛
+                           ∀𝑧 ∈ 𝑃 (∞) : 𝑓 (𝑧) =                     .
+                                                        𝑛=−∞
+                                                               𝑧𝑛
+
+Stejně jako u konečných izolovaných singularit i zde podle počtu nenulových koefi-
+cientů hlavní části této Laurentovy řady klasifikujeme bod ∞. Platí i analogie věty
+8.6:
+62                                Laurentovy řady. Klasifikace singulárních bodů.
+
+
+Věta 8.11. Buď ∞ izolovanou singularitou funkce 𝑓 . Pak platí:
+ (i) ∞ je odstranitelnou singularitou funkce 𝑓 právě tehdy, je-li
+
+                                        lim 𝑓 (𝑧) ∈ C;
+                                    𝑧→∞
+
+
+(ii) ∞ je pólem funkce 𝑓 (resp. pólem násobnosti 𝑛 funkce 𝑓 ) právě tehdy,
+     je-li
+                                 lim 𝑓 (𝑧) = ∞
+                                    𝑧→∞
+                        (︂                                    )︂
+                                               𝑓 (𝑧)
+                          resp. je-li      lim       ∈ C ∖ {0} ;
+                                          𝑧→∞ 𝑧 𝑛
+
+
+(iii) ∞ je podstatnou singularitou funkce 𝑓 právě tehdy, jestliže lim 𝑓 (𝑧) ne-
+                                                                  𝑧→∞
+      existuje.
+                                                                                                           63
+
+
+
+
+Kapitola 9
+
+Rezidua. Reziduová věta
+
+9.1           Reziduum funkce a jeho výpočet
+
+
+Definice 9.1. Buď 𝑧0 ∈ C (resp. ∞) izolovanou singularitou funkce 𝑓 a buď
+                                    ∞                                     ∞
+                                   ∑︁
+                                                            𝑛
+                                                                         ∑︁ 𝑎𝑛
+                                             𝑎𝑛 (𝑧 − 𝑧0 )       (resp.               )
+                                  𝑛=−∞                                   𝑛=−∞
+                                                                                𝑧𝑛
+
+Laurentův rozvoj funkce 𝑓 na nějakém prstencovém okolí bodu 𝑧0 (resp. ∞).
+Číslo 𝑎−1 (resp. −𝑎1 ) nazýváme reziduum funkce 𝑓 v bodě 𝑧0 (resp. ∞) a značíme
+res 𝑓 (𝑧0 ) (resp. res 𝑓 (∞)). a
+      a
+          Někdy budeme používat i značení: res 𝑓 (𝑧) (resp. res 𝑓 (𝑧)).
+                                                  𝑧=𝑧0               𝑧=∞
+
+
+
+
+Poznámka 9.2. Na místě je přirozená otázka, proč se číslo 𝑎−1 (resp. −𝑎1 ) nazývá
+„reziduum funkce“. 1 K odpovědi si stačí uvědomit, že za situace z výše uvedené
+definice platí2
+
+                                        ∫︁                      ∫︁ (︃ ∑︁
+                                                                       ∞
+                                                                                           )︃
+                                   1                      1
+                  res 𝑓 (𝑧0 ) =              𝑓 (𝑧)d𝑧 =                      𝑎𝑛 (𝑧 − 𝑧0 )𝑛 d𝑧
+                                  2𝜋𝑖    𝛾               2𝜋𝑖     𝛾   𝑛=−∞
+                                                   ∫︁                      ∫︁ (︃ ∑︁
+                                                                                  ∞
+                                                                                               )︃
+                                      1                            1                      𝑎𝑛
+                (resp. res 𝑓 (∞) = −                  𝑓 (𝑧)d𝑧 = −                                   d𝑧).
+                                     2𝜋𝑖            𝛾             2𝜋𝑖       𝛾        𝑛=−∞
+                                                                                          𝑧𝑛
+
+
+  1
+      „Reziduum“ znamená „zbytek“ nebo „zůstatek“.
+  2
+      Viz větu 8.2 (resp. větu 8.9).
+64                                                                       Rezidua. Reziduová věta
+
+
+Věta 9.3. Platí:
+ (i) Je-li 𝑧0 ∈ C odstranitelnou singularitou funkce 𝑓 , je res 𝑓 (𝑧0 ) = 0. a
+ (ii) Je-li funkce 𝑓 holomorfní v bodě 𝑧0 ∈ C a má-li funkce 𝑔 v bodě 𝑧0 jednoduchý
+      pól, je
+                             res (𝑓 (𝑧)𝑔(𝑧)) = 𝑓 (𝑧0 ) res 𝑔(𝑧).
+                                𝑧=𝑧0                         𝑧=𝑧0
+
+(iii) Jsou-li funkce 𝑓 a 𝑔 holomorfní v bodě 𝑧0 ∈ C a je-li bod 𝑧0 jednonásobným
+      kořenem funkce 𝑔,b je          (︂       )︂
+                                        𝑓 (𝑧)      𝑓 (𝑧0 )
+                                 res             = ′       .
+                                𝑧=𝑧0    𝑔(𝑧)      𝑔 (𝑧0 )
+(iv) Je-li bod 𝑧0 ∈ C, resp. ∞ pólem násobnosti 𝑘 funkce 𝑓 , je
+                                              (︂ 𝑘−1                       )︂
+                                   1            d    (︀               𝑘
+                                                                        )︀
+                    res 𝑓 (𝑧) =           lim          𝑓 (𝑧)(𝑧 − 𝑧0 )         ,
+                   𝑧=𝑧0         (𝑘 − 1)! 𝑧→𝑧0 d𝑧 𝑘−1
+         resp.
+                                       (−1)𝑘                𝑘+1
+                                                   (︂                 )︂
+                                                      𝑘+2 d
+                          res 𝑓 (𝑧) =           lim 𝑧            𝑓 (𝑧) .
+                         𝑧=∞          (𝑘 + 1)! 𝑧→∞        d𝑧 𝑘+1
+ (v) Je-li funkce 𝑓 holomorfní v C ∖ {𝑧1 , 𝑧2 , . . . , 𝑧𝑛 }, kde 𝑧1 , 𝑧2 , . . . , 𝑧𝑛 ∈ C jsou
+     (navzájem různé) izolované singularity funkce 𝑓 , je
+                                                 𝑛
+                                                ∑︁
+                                  res 𝑓 (∞) +         res 𝑓 (𝑧𝑖 ) = 0.
+                                                𝑖=1
+
+     a
+      Varovný příklad! Uvažujeme-li funkci 𝑓 (𝑧) := 𝑧1 , je ∞ odstranitelnou singularitou funkce
+𝑓 , a přesto platí: res 𝑓 (∞) = −1 ̸= 0.
+    b
+      Tzn. 𝑔(𝑧0 ) = 0 ̸= 𝑔 ′ (𝑧0 ).
+
+
+Cvičení 9.4. Pokuste se o důkaz věty 9.3.
+
+Příklady 9.5. Vypočtěte
+
+       (︂      )︂
+          2  1
+a) res 𝑧 sin      ,
+   𝑧=0       𝑧
+
+          𝑧 3 sin 𝑧
+b) res𝜋             ,
+     𝑧= 4 cos(2𝑧)
+
+
+               1
+c) res               .
+     𝑧=2𝜋𝑖 (e𝑧 − 1)2
+9.2 Reziduová věta                                                                             65
+
+
+Řešení.
+Ad a)
+Pro každé 𝑧 ∈ C ∖ {0} platí
+                             ∞                            ∞
+                  2  1    2
+                            ∑︁
+                                    𝑛     1        1     ∑︁    (−1)𝑛      1
+                𝑧 sin = 𝑧       (−1)              2𝑛+1
+                                                       =                 2𝑛−1
+                                                                              ,
+                     𝑧      𝑛=0
+                                      (2𝑛 + 1)! 𝑧        𝑛=0
+                                                             (2𝑛 + 1)! 𝑧
+
+a proto                                 (︂      )︂
+                                           2  1      −1   1
+                                    res 𝑧 sin      =    =− .
+                                    𝑧=0       𝑧      3!   6
+
+Ad b)
+Protože 𝜋4 je zřejmě jednonásobným kořenem funkce
+
+                                          𝑔(𝑧) := cos(2𝑧),
+
+je 1                                                              √ 3
+                                 𝑧 3 sin 𝑧
+                                             [︂ 3        ]︂
+                                                𝑧 sin 𝑧             2𝜋
+                            res𝜋           =                   =−      .
+                            𝑧= 4 cos(2𝑧)       −2 sin(2𝑧) 𝑧= 𝜋     256
+                                                             4
+
+
+Ad c)
+Protože 2𝜋𝑖 je zřejmě pólem násobnosti 2 funkce, jejíž reziduum počítáme, je 2
+                                                        ]︂′
+                                             (𝑧 − 2𝜋𝑖)2
+                                          [︂
+                          1       1
+                 res            =     lim                   = · · · = −1.
+                𝑧=2𝜋𝑖 (e𝑧 − 1)2   1! 𝑧→2𝜋𝑖 (e𝑧 − 1)2
+                                                                                                N
+
+
+
+9.2          Reziduová věta
+
+Věta 9.6 (Reziduová). Nechť Ω ⊂ C je jednoduše souvislá oblast, nechť 𝛾 je
+jednoduchá uzavřená po částech hladká kladně orientovaná křivka v Ω a nechť funkce
+𝑓 je holomorfní na Ω ∖ {𝑧1 , 𝑧2 , . . . , 𝑧𝑛 }, kde {𝑧1 , 𝑧2 , . . . , 𝑧𝑛 } ∈ int 𝛾 jsou (navzájem
+různé) izolované singularity funkce 𝑓 .
+Potom platí:
+                          ∫︁                        𝑛
+                                                   ∑︁
+                              𝑓 (𝑧)d𝑧 = 2𝜋𝑖           res 𝑓 (𝑧𝑖 ) .
+                                    𝛾               𝑖=1
+
+
+
+Důkaz je snadným důsledkem definice rezidua a vět 5.10 a 8.2.
+
+   1
+       Viz větu 9.3 – část (iii).
+   2
+       Viz větu 9.3 – část (iv).
+66                                                                                     Rezidua. Reziduová věta
+
+
+Příklad 9.7. Vypočtěte                        ∫︁
+                                                               1
+                                                    𝑧 2 sin       d𝑧,
+                                                𝛾             𝑧+1
+kde
+                                           𝛾(𝑡) := 2e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩.
+
+
+Řešení. Z reziduové věty plyne, že
+                    ∫︁
+                                 1                        1
+                        𝑧 2 sin     d𝑧 = 2𝜋𝑖 res 𝑧 2 sin     .
+                      𝛾         𝑧+1         𝑧=−1         𝑧+1
+
+Protože pro každé 𝑧 ∈ C ∖ {−1} platí:
+                                                     ∞
+                2     1   (︀      2
+                                                 )︀ ∑︁    (−1)𝑛        1
+               𝑧 sin     = (𝑧 + 1) − 2(𝑧 + 1) + 1                             ,
+                     𝑧+1                            𝑛=0
+                                                        (2𝑛 + 1)! (𝑧 + 1)2𝑛+1
+
+je 1
+                                                                                   (−1)1      (−1)0
+  ∫︁                                                                        (︂                           )︂
+           2  1                        1                                                                       5
+       𝑧 sin     d𝑧 = 2𝜋𝑖 res 𝑧 2 sin     = 2𝜋𝑖                                  1       +0+1                 = 𝜋𝑖.
+     𝛾       𝑧+1         𝑧=−1         𝑧+1                                            3!         1!             3
+                                                                                                                      N
+
+
+
+9.3            Výpočet integrálů funkcí reálné proměnné
+               pomocí reziduové věty
+                              ∫︀ 2𝜋
+a) Integrály typu              0
+                                      𝑅(sin 𝑥, cos 𝑥) d𝑥,
+kde 𝑅 : R2 → R je racionální funkce dvou proměnných a integrovaná funkce (tj.
+funkce 𝑥 ↦→ 𝑅(sin 𝑥, cos 𝑥)) je spojitá na intervalu ⟨0, 2𝜋⟩.
+
+         Zvolme substituci
+                                                      e𝑖𝑥 = 𝑧.
+Pak (zatím pouze formálně) dostaneme:
+                        𝑧 − 𝑧1           𝑧 + 𝑧1                           1
+                sin 𝑥 =        , cos 𝑥 =        , d𝑧 = e𝑖𝑥 𝑖 d𝑥, tj. d𝑥 = d𝑧,
+                          2𝑖               2                             𝑖𝑧
+a proto
+                                                                           𝑧 − 𝑧1 𝑧 + 𝑧1
+                      ∫︁ 2𝜋                               ∫︁          (︂                   )︂
+                                                                                                 1
+                              𝑅(sin 𝑥, cos 𝑥) d𝑥 =                𝑅              ,                 d𝑧,           (9.1)
+                       0                                      𝛾              2𝑖     2           𝑖𝑧
+     1
+         Rozmyslete si podrobně!
+9.3 Výpočet integrálů funkcí reálné proměnné pomocí reziduové věty                         67
+
+
+kde
+                                     𝛾(𝑥) := e𝑖𝑥 , 𝑥 ∈ ⟨0, 2𝜋⟩.
+
+   Správnost rovnosti (9.1), kterou jsme získali pouze „formálním dosazením“,
+plyne přímo z věty 5.5. Integrál vystupující napravo lze často spočítat pomocí rezi-
+duové věty.
+
+Příklad 9.8.
+                           ∫︁ 2𝜋                     ∫︁
+                                      d𝑥                      1   1
+                                   5         d𝑥 =                d𝑧 =
+                                                               𝑧+ 𝑧1
+                        0          4
+                                     − cos 𝑥                 𝑖𝑧
+                                                         𝛾 5 −
+                                                           4    2
+            ∫︁                                (︂                  )︂
+          2         d𝑧             2                   1                     1   8
+       =−                 1 = − 2𝜋𝑖 res1                       1     = −4𝜋 1    = 𝜋
+          𝑖 𝛾 (𝑧 − 2)(𝑧 − 2 )       𝑖    𝑧= 2    (𝑧 − 2)(𝑧 − 2 )           2
+                                                                             −2  3
+
+                                 𝛾(𝑥) = e𝑖𝑥 , 𝑥 ∈ ⟨0, 2𝜋⟩ .
+                              (︀                          )︀
+
+
+
+
+                           ∫︁ +∞
+                                   𝑃 (𝑥)
+b) Integrály typu                        d𝑥,
+                            −∞     𝑄(𝑥)
+
+kde 𝑃, 𝑄 : R → R jsou polynomy, pro něž platí:
+∙ 𝑄 nemá reálný kořen,
+∙ stupeň polynomu 𝑄 je alespoň o 2 větší než stupeň polynomu 𝑃 .
+
+
+   Z výše uvedených předpokladů vyplývá, že
+                      ∫︁                          ∫︁ 𝑘                 ∫︁ +∞
+                          𝑃 (𝑧)                       𝑃 (𝑥)                    𝑃 (𝑥)
+                lim             d𝑧 = lim                    d𝑥 =                     d𝑥,
+               𝑘→+∞    𝛼𝑘 𝑄(𝑧)      𝑘→+∞           −𝑘 𝑄(𝑥)              −∞     𝑄(𝑥)
+
+kde
+                                      𝛼𝑘 (𝑡) := 𝑡, 𝑡 ∈ ⟨−𝑘, 𝑘⟩,
+a že                                         ∫︁
+                                                  𝑃 (𝑧)
+                                       lim              d𝑧 = 0,
+                                      𝑘→+∞     𝛽𝑘 𝑄(𝑧)
+
+kde
+                                     𝛽𝑘 (𝑡) := 𝑘e𝑖𝑡 , 𝑡 ∈ ⟨0, 𝜋⟩.
+Proto platí                  ∫︁ +∞                           ∫︁
+                                     𝑃 (𝑥)                       𝑃 (𝑧)
+                                           d𝑥 = lim                    d𝑧,
+                               −∞    𝑄(𝑥)      𝑘→+∞           𝛾𝑘 𝑄(𝑧)
+68                                                                              Rezidua. Reziduová věta
+
+
+kde1                                       {︃
+                                                𝛼𝑘 (𝑡 + 𝑘), je-li 𝑡 ∈ ⟨−2𝑘, 0),
+                               𝛾𝑘 (𝑡) :=        𝛽𝑘 (𝑡), je-li 𝑡 ∈ ⟨0, 𝜋⟩.
+
+
+   Nyní uvažujme kruh 𝑈 (0, 𝑟) ⊂ C tak velký, aby obsahoval všechny kořeny poly-
+nomu 𝑄 (takový jistě existuje!). Pak pro každé reálné číslo 𝑘 > 𝑟 platí
+                           ∫︁              ∫︁
+                                𝑃 (𝑧)           𝑃 (𝑧)
+                                      d𝑧 =            d𝑧,
+                             𝛾𝑘 𝑄(𝑧)         𝛾𝑟 𝑄(𝑧)
+
+a proto                 ∫︁ +∞                           ∫︁               ∫︁
+                                𝑃 (𝑥)                       𝑃 (𝑧)                𝑃 (𝑧)
+                                      d𝑥 = lim                    d𝑧 =                 d𝑧.
+                          −∞    𝑄(𝑥)      𝑘→+∞           𝛾𝑘 𝑄(𝑧)              𝛾𝑟 𝑄(𝑧)
+
+
+         A teď aplikujme reziduovou větu:
+                  ∫︁ +∞            ∫︁                                                (︂           )︂
+                        𝑃 (𝑥)           𝑃 (𝑧)                       ∑︁                    𝑃 (𝑧)
+                              d𝑥 =            d𝑧 = 2𝜋𝑖                         res                     .
+                    −∞ 𝑄(𝑥)          𝛾𝑟 𝑄(𝑧)                       𝑧𝑘 ∈C:
+                                                                              𝑧=𝑧𝑘        𝑄(𝑧)
+                                                                  𝑄(𝑧𝑘 )=0,
+                                                                  Im 𝑧𝑘 >0
+
+
+
+Příklad 9.9.
+     ∫︁ +∞                                      ∫︁ +∞
+                        d𝑥                          d𝑥
+                                 d𝑥 =                                 2 d𝑥 =
+      −∞           (𝑥 + 2𝑥 + 2)2
+                     2
+                                  −∞ ((𝑥 − (−1 + 𝑖)) (𝑥 − (−1 − 𝑖)))
+                                                          (︂                 )︂′
+                             1                                      1
+ = 2𝜋𝑖 res                                    = 2𝜋𝑖 lim                          =
+      𝑧=−1+𝑖 ((𝑧 − (−1 + 𝑖)) (𝑧 − (−1 − 𝑖)))2      𝑧→−1+𝑖    (𝑧 − (−1 − 𝑖))2
+                           [︂                   ]︂
+                                       1                 𝜋
+                     = 2𝜋𝑖 −2                 3       = .
+                                (𝑧 − (−1 − 𝑖)) 𝑧=−1+𝑖    2
+
+
+
+
+     1
+         Namalujte si geometrické obrazy křivek 𝛼𝑘 , 𝛽𝑘 , 𝛾𝑘 .
+                                                                69
+
+
+
+
+Kapitola 10
+
+Příklady k procvičení
+
+Příklad 10.1.
+Určete reálnou a imaginární část daného komplexního čísla
+
+a) 𝑧 = (1 + 𝑖)(3 − 2𝑖) ;
+
+b) 𝑧 = 2−3𝑖
+       3+4𝑖
+            ;
+
+c) 𝑧 = 1+𝑖
+       1−𝑖
+           ;
+
+d) 𝑧 = 2𝑖 − 2−4𝑖
+             2
+                 .
+
+
+Příklad 10.2.
+Zapište dané komplexní číslo v goniometrickém tvaru
+                √
+a) 𝑧 = −1 +         3𝑖 ;
+
+b) 𝑧 = 𝑖 ;
+
+c) 𝑧 = −8 ;
+                √
+d) 𝑧 = −1 −         3𝑖 ;
+       2+𝑖
+e) 𝑧 = 3−2𝑖 ;
+
+f) 𝑧 = 3−𝑖
+       2+𝑖
+           .
+
+
+Příklad 10.3.
+Dokažte (matematickou indukcí) tzv. Moivrovu větu:
+                      (︀              )︀𝑛
+   (∀𝑛 ∈ N) (∀𝜙 ∈ R) : cos 𝜙 + 𝑖 sin 𝜙 = cos(𝑛𝜙) + 𝑖 sin(𝑛𝜙).
+70                                                         Příklady k procvičení
+
+
+Příklad 10.4.
+Buď 𝜙 ∈ R. Vyjádřete sin(4𝜙) a cos(4𝜙) pomocí sin 𝜙 a cos 𝜙.
+
+
+Příklad 10.5.
+                                  (︁           )︁24
+                                        1−𝑖
+Určete Re 𝑧 a Im 𝑧, je-li 𝑧 =            √
+                                       1+ 3𝑖
+                                                      .
+
+
+Příklad 10.6.
+Určete Arg 𝑧 a arg 𝑧, je-li
+         (︀√      )︀126
+a) 𝑧 =         3+𝑖      ;
+
+b) 𝑧 = (1 + 𝑖)137 ;
+
+c) 𝑧 = −1 − 5𝑖.
+
+
+Příklad 10.7.
+Znázorněte v Gaussově rovině množinu
+
+a) {𝑧 ∈ C∞ : Re 𝑧 5 1};
+
+b) {𝑧 ∈ C∞ : Re (𝑧 2 ) = 2};
+
+c) {𝑧 ∈ C∞ : Im 𝑧1 = 14 };
+
+d) {𝑧 ∈ C∞ : |Im 𝑧| < 1};
+
+e) {𝑧 ∈ C∞ : |𝑧| = Re 𝑧 + 1};
+
+f) {𝑧 ∈ C∞ : |𝑧 − 2| = |1 − 2𝑧|};
+             ⃒ ⃒
+g) {𝑧 ∈ C∞ : ⃒ 𝑧−2
+               𝑧−3
+                   ⃒ = 1};
+
+h) {𝑧 ∈ C∞ : |1 + 𝑧| < |1 − 𝑧|};
+
+i) {𝑧 ∈ C∞ : |𝑧 + 1| = 2|𝑧 − 1|};
+
+j) {𝑧 ∈ C∞ : 2 < |𝑧 + 2 − 3𝑖| < 4};
+                   𝜋
+k) {𝑧 ∈ C∞ :       4
+                     5 arg (𝑧 + 2𝑖) 5 𝜋2 };
+
+l) {𝑧 ∈ C∞ : |𝑧| + Re 𝑧 5 1 ∧ − 𝜋2 5 arg 𝑧 5 𝜋4 }.
+                                                                        71
+
+
+Příklad 10.8.
+Buď 𝑧1 , 𝑧2 ∈ C ∖ {0}. Dokažte následující implikace:
+                    }︂
+  𝜙 ∈ Arg 𝑧1
+a) 1                       ⇒ 𝜙1 + 𝜙2 ∈ Arg (𝑧1 𝑧2 );
+  𝜙2 ∈ Arg 𝑧2
+                    }︂
+  𝜙 ∈ Arg 𝑧1                                  (︁ )︁
+b) 1                       ⇒ 𝜙1 − 𝜙2 ∈ Arg     𝑧1
+                                                      .
+  𝜙2 ∈ Arg 𝑧2                                  𝑧2
+
+
+
+
+Příklad 10.9.
+Rozhodněte, zda daná limita existuje, a pokud ano, vypočtěte ji
+
+a) lim(3 − 4𝑖)𝑛 ,
+
+b) lim (−1)𝑛 + 𝑛𝑖 ,
+       (︀         )︀
+
+      (︁ )︁𝑛
+c) lim 1+𝑖√
+            2
+              ,
+         (︁     √ )︁6𝑛
+              1− 3𝑖
+d) lim          2
+                       .
+
+
+Příklad 10.10.
+Buď (𝑧𝑛 ) posloupnost komplexních čísel. Dokažte následující tvrzení:
+
+                      1
+a) 𝑧𝑛 → 0 ⇔          𝑧𝑛
+                        → ∞;
+                  }︂
+    |𝑧𝑛 | → 𝑟 ∈ R            (︀              )︀
+b)                   ⇒ 𝑧𝑛 → 𝑟 cos 𝜙 + 𝑖 sin 𝜙 ;
+   arg 𝑧𝑛 → 𝜙 ∈ R
+
+a ukažte, že implikaci v tvrzení b) nelze obrátit.
+
+
+Příklad 10.11.
+Najděte všechna 𝑧 ∈ C∞ , pro která platí
+
+a) 𝑧 3 = 1;
+
+b) 𝑧 2 = 𝑖;
+
+c) 𝑧 2 = 24𝑖 − 7;
+   (︀ 𝑧−1 )︀2
+d) 𝑧+1        = 2𝑖;
+72                                                         Příklady k procvičení
+
+
+e) 𝑧 4 = −1;
+
+f) 𝑧 3 = 𝑖 − 1;
+
+g) 𝑧 5 = 1;
+
+h) 𝑧 2 = −11 + 60𝑖;
+
+i) 𝑧 2 = 3 + 4𝑖.
+
+Příklad 10.12.
+Určete a znázorněte množinu 𝑀 = { 𝑧1 : 𝑧 ∈ Ω}, je-li
+
+a) Ω = {𝑧 ∈ C : arg 𝑧 = 𝛼}, 𝛼 ∈ (−𝜋, 𝜋⟩;
+
+b) Ω = {𝑧 ∈ C : |𝑧 − 1| = 1};
+
+c) Ω = {𝑧 ∈ C : Re 𝑧 = Im 𝑧};
+
+d) Ω = {𝑥 + 𝑖𝑦 ∈ C : 𝑥 = 1};
+
+e) Ω = {𝑥 + 𝑖𝑦 ∈ C : 𝑦 = 0}.
+
+Příklad 10.13.
+Určete a znázorněte množinu 𝑀 = {𝑓 (𝑧) : 𝑧 ∈ Ω}, je-li
+
+a) Ω = {𝑧 ∈ C : |arg 𝑧| 5 𝜋6 }, 𝑓 (𝑧) := 𝑧 2 ;
+
+b) Ω = {𝑧 ∈ C : |Im 𝑧| < 𝜋2 }, 𝑓 (𝑧) := e𝑧 ;
+
+c) Ω = {𝑧 ∈ C : 0 < Re 𝑧 < 𝜋 ∧ Im 𝑧 > 0}, 𝑓 (𝑧) := e𝑖𝑧 ;
+
+d) Ω = {𝑧 ∈ C : Im 𝑧 = 12 }, 𝑓 (𝑧) := 𝑧 2 .
+
+Příklad 10.14.
+Vypočtěte
+
+a) sin(2 − 3𝑖);
+
+b) cos 𝑖;
+
+c) cosh 𝑖;
+
+d) Ln (−5 + 3𝑖) a ln(−5 + 3𝑖);
+                                                                          73
+
+                   √                   √
+e) Ln (−4 −            3𝑖) a ln(−4 −    3𝑖);
+
+f) Ln (𝑖e2 ).
+
+
+Příklad 10.15.
+Najděte všechna 𝑧 ∈ C, pro která platí
+
+a) sin 𝑧 = 3;
+               √
+b) cos 𝑧 = 23 ;
+
+c) sin 𝑧 + cos 𝑧 = 2;
+
+d) sin 𝑧 − cos 𝑧 = 3;
+
+e) 𝑧 2 + 2𝑧 + 9 + 6𝑖 = 0.
+
+
+Příklad 10.16.
+Vypočtěte
+
+a) 2𝑖 ;
+           √
+b) (−2) 2 ;
+   (︁ )︁1+𝑖
+c) 1−𝑖
+     √
+       2
+            ;
+
+     3
+d) 𝑖 4 ;
+           √
+e) (−1) 3 ;
+     √
+f) (− 3𝑖 + 1)−3 .
+
+
+Příklad 10.17.
+Najděte reálnou a imaginární část funkce 𝑓 : C → C definované předpisem
+
+a) 𝑓 (𝑧) := sin 𝑧;
+
+b) 𝑓 (𝑧) := 𝑧 2 cos 𝑧;
+
+c) 𝑓 (𝑧) := 𝑧 3 + 5𝑧 − 1;
+
+d) 𝑓 (𝑧) := |𝑧| 𝑧;
+74                                                                Příklady k procvičení
+
+
+e) 𝑓 (𝑧) := 𝑧 2 𝑧;
+
+f) 𝑓 (𝑧) := 𝑧1 .
+
+
+Příklad 10.18.
+Zjistěte, zda je funkce 𝑓 (𝑧) := 𝑧 3 prostá na množině Ω, je-li
+
+a) Ω = {𝑧 ∈ C : Re 𝑧 > 0};
+
+b) Ω = {𝑧 ∈ C : arg 𝑧 ∈ ⟨0, 𝜋4 )}.
+
+
+Příklad 10.19.
+Určete, zda existuje daná limita, a pokud ano, vypočtěte ji
+
+a) lim Re𝑧 𝑧 ;
+     𝑧→0
+
+                   2
+b) lim Im𝑧𝑧(𝑧 ) ;
+     𝑧→0
+
+c) lim 𝑧Im
+        |𝑧|
+            𝑧
+              ;
+     𝑧→0
+
+        𝑧      2
+d) lim |𝑧| 2;
+     𝑧→0
+
+        𝑧  3
+e) lim |𝑧| 2;
+     𝑧→0
+
+           2
+f) lim 𝑧 +𝑧(2−𝑖)−2𝑖
+          𝑧 2 +1
+                    ;
+     𝑧→𝑖
+
+       Re 𝑧
+g) lim 1+|𝑧| .
+     𝑧→0
+
+
+
+
+Příklad 10.20.
+Znázorněte množinu ⟨𝜙⟩ := {𝜙(𝑡) : 𝑡 ∈ 𝐷𝜙}, je-li
+
+a) 𝜙(𝑡) := 1 − 𝑖𝑡, 𝐷𝜙 = ⟨0, 2⟩;
+
+b) 𝜙(𝑡) := 𝑡 − 𝑖𝑡2 , 𝐷𝜙 = ⟨−1, 2⟩;
+
+c) 𝜙(𝑡) := 1 + e−𝑖𝑡 , 𝐷𝜙 = ⟨0, 2𝜋⟩;
+
+d) 𝜙(𝑡) := e2𝑖𝑡 − 1, 𝐷𝜙 = ⟨0, 2𝜋⟩;
+                                                                             75
+
+           {︃
+             e𝑖𝜋𝑡 , 𝑡 ∈ ⟨0, 1⟩,
+e) 𝜙(𝑡) :=
+             𝑡 − 2, 𝑡 ∈ ⟨1, 3⟩;
+          {︃
+            e𝑖𝑡 , 𝑡 ∈ ⟨− 𝜋2 , 𝜋⟩,
+f) 𝜙(𝑡) := 3𝑡
+             𝜋
+                − 4, 𝑡 ∈ ⟨𝜋, 2𝜋⟩.
+
+
+Příklad 10.21.
+Parametrizujte množinu Ω (tzn. najděte křivku 𝜙 : R → C takovou, aby ⟨𝜙⟩ = Ω),
+je-li
+
+a) Ω = {𝑧 ∈ C : |𝑧 − 2 + 3𝑖| = 2};
+
+b) Ω úsečka s krajními body 𝑎, 𝑏 ∈ C, 𝑎 ̸= 𝑏;
+
+c) Ω = {𝑧 ∈ C : Re 𝑧 = 2 Im 𝑧};
+
+d) Ω = {𝑧 ∈ C : Re 𝑧1 = 2}.
+                   (︀ )︀
+
+
+
+Příklad 10.22.
+Znázorněte množinu Ω a rozhodněte, zda je Ω oblastí a zda je Ω otevřenou množi-
+nou, je-li
+
+a) Ω = {𝑧 ∈ C : |𝑧 − 𝑖| < 1 ∨ |𝑧 + 𝑖| < 1};
+
+b) Ω = {𝑧 ∈ C : |𝑧 − 1| < 1 ∧ |𝑧 − 2| < 2};
+
+c) Ω = {𝑧 ∈ C : |𝑧 − 1| < |𝑧 + 1|};
+
+d) Ω = {𝑧 ∈ C : |𝑧 + 1| > 2|𝑧|};
+
+e) Ω = {𝑧 ∈ C : 1 < |𝑧| < 2};
+       {︀                                     }︀
+f) Ω = 𝑧 ∈ C : |𝑧| < 1 ∧ arg 𝑧 ∈ (−𝜋, 𝜋⟩ ∖ {0} ;
+
+g) Ω = {𝑧 ∈ C : |2𝑧| < |1 + 𝑧 2 |}.
+
+
+Příklad 10.23.
+Zjistěte, ve kterých bodech má funkce 𝑓 derivaci a ve kterých bodech je funkce 𝑓
+holomorfní, je-li
+
+a) 𝑓 (𝑧) := Re 𝑧;
+76                                                             Příklady k procvičení
+
+
+b) 𝑓 (𝑧) := |𝑧 2 |;
+
+c) 𝑓 (𝑧) := 𝑧e𝑧 ;
+
+d) 𝑓 (𝑧) := 𝑧|𝑧|;
+
+e) 𝑓 (𝑧) := Re𝑧 𝑧 ;
+
+f) 𝑓 (𝑧) := 𝑧 2 𝑧;
+
+g) 𝑓 (𝑧) := 𝑧 2 + 2𝑧 − 1.
+
+
+Příklad 10.24.
+Zjistěte, zda je funkce Φ harmonická na oblasti Ω, je-li
+
+a) Φ(𝑥, 𝑦) := 𝑥2 − 𝑦 2 + 2011, Ω = C;
+                 𝑥       2   2
+b) Φ(𝑥, 𝑦) := 𝑥2 +𝑦 2 + 𝑥 − 𝑦 + 𝑥 − 𝑦, Ω = C ∖ {0}.
+
+
+
+
+Příklad 10.25.
+Najděte (existuje-li) na oblasti Ω holomorfní funkci 𝑓 = 𝑢 + 𝑖𝑣, je-li
+
+a) 𝑢(𝑥, 𝑦) := 𝑥3 − 3𝑥𝑦 2 − 2𝑦, Ω = C;
+                 𝑥
+b) 𝑢(𝑥, 𝑦) := 𝑥2 +𝑦 2 , Ω = C ∖ {0};
+
+
+
+c) 𝑢(𝑥, 𝑦) := 3𝑥2 − 𝑦 2 + 3𝑥 + 𝑦, Ω = C;
+                                     𝑦
+d) 𝑢(𝑥, 𝑦) := 𝑥2 − 𝑦 2 + 5𝑥 + 𝑦 − 𝑥2 +𝑦 2 , Ω = C ∖ {0}.
+
+
+
+
+Příklad 10.26.
+Buď 𝑢(𝑥, 𝑦) := 𝑥3 − 3𝑥𝑦 2 − 2𝑦 + 2. Najděte (existuje-li) na C holomorfní funkci
+𝑓 = 𝑢 + 𝑖𝑣, pro niž platí
+
+a) 𝑓 (0) = 𝑖;
+
+b) 𝑓 (1) = 3 − 𝑖.
+                                                                              77
+
+
+Příklad 10.27.
+Najděte (existuje-li) na oblasti Ω holomorfní funkci 𝑓 = 𝑢 + 𝑖𝑣, je-li
+
+a) 𝑣(𝑥, 𝑦) := −3𝑥𝑦 2 + 𝑥3 + 5, Ω = C;
+
+b) 𝑣(𝑥, 𝑦) := arctg 𝑥𝑦 , Ω = {𝑧 ∈ C : Re 𝑧 > 0}.
+
+
+Příklad 10.28.
+Buď 𝑣(𝑥, 𝑦) := 1 + arctg 𝑥𝑦 . Najděte (existuje-li) na oblasti {𝑧 ∈ C : Re 𝑧 > 0}
+holomorfní funkci 𝑓 = 𝑢 + 𝑖𝑣, pro niž platí
+
+a) 𝑓 (3) = ln 3 + 6 + 𝑖;
+
+b) 𝑓 (e) = 1 − 𝑖.
+
+
+Příklad 10.29.
+Dokažte, že je funkce
+                                   𝑣(𝑥, 𝑦) := ln(𝑥2 + 𝑦 2 )
+harmonická na (dvojnásobně souvislé) oblasti C ∖ {0}, a že přesto neexistuje
+funkce 𝑢 : R2 → R taková, aby funkce 𝑓 := 𝑢 + 𝑖𝑣 byla holomorfní na C ∖ {0}.
+
+
+Příklad 10.30.
+Určete úhel otočení a koeficient roztažnosti funkce 𝑓 v bodě 𝑧0 , je-li
+
+a) 𝑓 (𝑧) := e𝑧 , 𝑧0 = −1 − 𝜋2 𝑖;
+
+b) 𝑓 (𝑧) := 𝑧 3 , 𝑧0 = −3 + 4𝑖;
+
+c) 𝑓 (𝑧) := 𝑧+𝑖
+            𝑧−𝑖
+                , 𝑧0 = 2𝑖.
+
+
+Příklad 10.31.
+Určete, ve kterých bodech Gaussovy roviny dochází při daném zobrazení ke
+kontrakci
+
+a) 𝑓 (𝑧) := 𝑧2 ;
+
+b) 𝑓 (𝑧) := ln(𝑧 + 4).
+78                                                                          Příklady k procvičení
+
+
+Příklad 10.32.
+Znázorněte množiny Ω a 𝑓 (Ω) = {𝑓 (𝑧) : 𝑧 ∈ Ω}, je-li 1
+
+a) Ω = 𝑈 (1, 2), 𝑓 (𝑧) := 1 − 2𝑖𝑧;
+
+b) Ω = {𝑧 ∈ C : Re 𝑧 < 1}, 𝑓 (𝑧) := (1 + 𝑖)𝑧 + 1;
+
+c) Ω = 𝑈 (1, 2), 𝑓 (𝑧) := 𝑧1 ;
+                          2𝑖𝑧
+d) Ω = 𝑈 (1, 2), 𝑓 (𝑧) := 𝑧+3 ;
+                           𝑧−1
+e) Ω = 𝑈 (1, 2), 𝑓 (𝑧) := 2𝑧−6 ;
+
+f) Ω = {𝑧 ∈ C : Re 𝑧 < 1}, 𝑓 (𝑧) := 𝑧1 ;
+                                      𝑧
+g) Ω = {𝑧 ∈ C : Re 𝑧 < 1}, 𝑓 (𝑧) := 𝑧−1+𝑖 ;
+                                     𝑧
+h) Ω = {𝑧 ∈ C : Re 𝑧 < 1}, 𝑓 (𝑧) := 𝑧−2 ;
+
+i) Ω = {𝑧 ∈ C : Re 𝑧 < 0 ∧ Im 𝑧 < 0}, 𝑓 (𝑧) := 𝑧1 ;
+                                               𝑧−1
+j) Ω = {𝑧 ∈ C : Re 𝑧 > 0 ∧ Im 𝑧 > 0}, 𝑓 (𝑧) := 𝑧+1 ;
+                                                    𝑧−𝑖
+k) Ω = {𝑧 ∈ C : −1 < Re 𝑧 < 0 ∧ Im 𝑧 < 0}, 𝑓 (𝑧) := 𝑧+𝑖 ;
+                                                          𝑧
+l) Ω = {𝑧 ∈ C : |𝑧| < 1 ∧ Re 𝑧 < 0 ∧ Im 𝑧 > 0}, 𝑓 (𝑧) := 𝑧−𝑖 .
+
+Příklad 10.33.
+Najděte lineární lomenou funkci 𝑓 takovou, aby
+
+a) 𝑓 (−1) = 0, 𝑓 (𝑖) = 2𝑖, 𝑓 (1 + 𝑖) = 1 − 𝑖;
+
+b) 𝑓 (𝑖) = ∞, 𝑓 (6) = 0, 𝑓 (∞) = 3;
+
+c) 𝑓 (0) = 𝑖, 𝑓 (𝑖) = 0, 𝑓 (−1) = −𝑖.
+
+Příklad 10.34.
+Najděte lineární funkci, která zobrazí čtverec s vrcholy 0, 1 − 𝑖, 2, 1 + 𝑖 na čtverec
+s vrcholy 1 + 𝑖, −1 + 𝑖, −1 − 𝑖, 1 − 𝑖.
+     1
+         Nápověda k některým z níže uvedených příkladů. Uvědomte si (a dokažte), že platí tvrzení:
+                                                      }︃
+                   𝑓 je konformní na oblasti Ω ⊂ C∞ ,
+                               𝐴, 𝐵 ⊂ Ω                  ⇒ 𝑓 (𝐴 ∩ 𝐵) = 𝑓 (𝐴) ∩ 𝑓 (𝐵).
+                                                                               79
+
+
+Příklad 10.35.
+Buď
+                            Ω = {𝑧 ∈ C : Re 𝑧 > Im 𝑧}.
+Najděte lineární lomenou funkci 𝑓 takovou, aby 𝑓 (Ω) = 𝑈 (0, 1).
+
+
+Příklad 10.36.
+Najděte konformní zobrazení, které zobrazí oblast
+
+                           {𝑧 ∈ C : |𝑧| < 1 ∧ Re 𝑧 > 0}
+
+na oblast
+                                 {𝑧 ∈ C : Im 𝑧 > 0}.
+
+
+Příklad 10.37.
+Buď
+                       Ω = {𝑧 ∈ C : Re 𝑧 > 0 ∧ Im 𝑧 < 0}.
+Najděte lineární lomenou funkci 𝑓 takovou, aby
+
+                       𝑓 (Ω) = {𝑧 ∈ C : |𝑧| < 1 ∧ Re 𝑧 < 0}.
+
+
+Příklad 10.38.
+Najděte konformní zobrazení, které zobrazí oblast
+
+                             {𝑧 ∈ C : Re 𝑧 > Im 𝑧 > 0}
+
+na oblast 𝑈 (0, 1).
+
+
+Příklad 10.39.
+Nalezněte obrazy přímek rovnoběžných s reálnou resp. imaginární osou při zobrazení
+𝑓 (𝑧) := 𝑧1 (přímky uvažujte včetně bodu ∞).
+
+
+Příklad 10.40.
+Nalezněte obrazy množin
+
+                𝑀𝛼 = {𝑧 ∈ C : arg 𝑧 = 𝛼}, 𝑁𝑟 = {𝑧 ∈ C : |𝑧| = 𝑟},
+
+kde 𝛼 ∈ (−𝜋, 𝜋⟩, 𝑟 ∈ R+ , při zobrazení 𝑓 (𝑧) := ln 𝑧.
+80                                                                  Příklady k procvičení
+
+
+Příklad 10.41.
+Vypočtěte                                 ∫︁
+                                                   |𝑧| d𝑧,
+                                              𝛾
+
+je-li                        ⎧
+                             ⎪
+                             ⎪
+                             ⎪ 3e𝑖𝑡 , 𝑡 ∈ ⟨0, 𝜋2 ⟩,
+                             ⎨ (︀
+                      𝛾(𝑡) := 𝑖 3 + 𝜋2 − 𝑡 , 𝑡 ∈ ⟨ 𝜋2 , 𝜋2 + 3⟩,
+                                            )︀
+                             ⎪
+                             ⎪
+                             ⎩𝑡 − 𝜋 − 3, 𝑡 ∈ ⟨ 𝜋 + 3, 𝜋 + 6⟩.
+                             ⎪
+                                     2              2     2
+
+
+
+Příklad 10.42.
+Vypočtěte                                 ∫︁
+                                                   𝑧 3 d𝑧,
+                                               𝛾
+
+je-li                            ⎧
+                                 ⎪
+                                 ⎪
+                                 ⎪e𝑖𝑡 , 𝑡 ∈ ⟨− 𝜋2 , 𝜋⟩,
+                                 ⎨
+                          𝛾(𝑡) := 𝜋3 𝑡 − 4, 𝑡 ∈ ⟨𝜋, 2𝜋⟩,
+                                 ⎪
+                                 ⎪
+                                 ⎩− 2+𝑖 𝑡 + 6 + 2𝑖, 𝑡 ∈ ⟨2𝜋, 3𝜋⟩.
+                                 ⎪
+                                       𝜋
+
+
+
+Příklad 10.43.
+Vypočtěte                                ∫︁
+                                               |𝑧|𝑧 d𝑧,
+                                           𝛾
+
+je-li 𝛾 taková jednoduchá uzavřená po částech hladká a kladně orientovaná křivka,
+že ⟨𝛾⟩ je hranicí množiny
+
+                               {𝑧 ∈ C : |𝑧| < 2 ∧ Im 𝑧 > 0}.
+
+
+Příklad 10.44.
+Vypočtěte pomocí Cauchyho integrálních vzorců daný integrál 1
+
+a)
+                         𝑧2 + 𝑖
+                     ∫︁
+                                d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧 − 2𝑖| = 1};
+                       𝑘   𝑧
+     1
+                        ∫︀                                ∫︀
+    Úmluva. Symbolem 𝑘 𝑓 (𝑧) d𝑧, kde 𝑘 ⊂ C, rozumíme 𝛾 𝑓 (𝑧) d𝑧, kde 𝛾 je taková jednoduchá
+uzavřená po částech hladká kladně orientovaná křivka, že ⟨𝛾⟩ = 𝑘.
+                                                                                                81
+
+
+b)                                    ∫︁
+                                             sin 𝑧
+                                                   d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧 + 𝑖| = 1};
+                                           𝑘 𝑧 +𝑖
+
+c)                           ∫︁
+                                                sin 𝑧
+                                                               d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧| = 3};
+                                  𝑘    𝑧 2 − 7𝑧 + 10
+d)                                    ∫︁
+                                           sin 𝑧
+                                                    d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧| = 3};
+                                       𝑘 (𝑧 − 2𝑖)
+                                                  3
+
+
+e)                                     ∫︁
+                                                cos 𝑧
+                                                             d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧| = 4};
+                                           𝑘   𝑧2 − 𝜋2
+f)
+                             ∫︁                 1
+                                       e𝑧
+                                             d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧 − 2| = 1};
+                                 𝑘 (𝑧 − 4)
+                                     2     2
+
+
+g)
+                                   e𝑧 cos(𝜋𝑧)
+                                 ∫︁
+                                                             3
+                                      2
+                                              d𝑧, kde 𝛾(𝑡) := e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩;
+                                  𝛾 𝑧 + 2𝑧                   2
+
+h)
+                                                      −2 + e−4𝜋𝑖𝑡
+                            ∫︁
+                                   d𝑧
+                                        , kde 𝛾(𝑡) :=             , 𝑡 ∈ ⟨0, 4⟩;
+                             𝛾 (𝑧 − 1)
+                                 2    3                   2
+
+i)                                                      ∫︁
+                                                                     d𝑧
+                                                                                  ,
+                                                         𝛾 (1 − 𝑧)(𝑧 + 2)(𝑧 − 𝑖)
+                                                                                2
+
+     kde 𝛾 je taková jednoduchá uzavřená po částech hladká kladně orientovaná křivka,
+     že −2 ∈ int 𝛾, 𝑖 ∈ int 𝛾, 1 ∈ ext 𝛾.
+
+
+Příklad 10.45.
+Vypočtěte
+     ∫︀ 1+𝑖 𝑧
+a)     0
+           e d𝑧;
+     ∫︀ 1+𝑖
+b)     0
+              𝑧 3 d𝑧;
+     ∫︀ 𝑖
+c)     0
+            𝑧 2 sin 𝑧 d𝑧;
+     ∫︀ 𝑖
+d)     0
+            𝑧 sin 𝑧 d𝑧.
+82                                                                      Příklady k procvičení
+
+
+Příklad 10.46.
+Rozhodněte, zda daná řada konverguje
+
+     ∞
+        𝑖𝑛
+     ∑︀
+a)          𝑛2𝑛
+                     ;
+     𝑛=1
+
+     ∞
+        𝑛
+                 (1 + 𝑖)𝑛 ;
+     ∑︀
+b)          3𝑛
+     𝑛=1
+
+     ∞
+     ∑︀ (−𝑖)𝑛
+c)          3𝑛−17
+                          .
+     𝑛=1
+
+
+
+Příklad 10.47.
+Určete obor konvergence dané řady 1
+
+     ∞    (︀ 𝑧+1 )︀𝑛
+        1
+     ∑︀
+a)          𝑛2           𝑧−1
+                                   ;
+     𝑛=1
+
+     ∞ (︁ 𝑛           )︁
+         𝑧         𝑛2
+     ∑︀
+b)            𝑛!
+                 + 𝑧𝑛
+                         .
+     𝑛=1
+
+
+
+Příklad 10.48.
+Určete poloměr konvergence dané mocninné řady
+
+     ∞
+             𝑧𝑛
+     ∑︀
+a)          𝑛2011
+                  ;
+     𝑛=1
+
+     ∞
+            𝑛𝑛 (𝑧 − 1)𝑛 ;
+     ∑︀
+b)
+     𝑛=1
+
+     ∞           𝑛             𝑛
+            √3 (𝑧−1) 𝑛 ;
+     ∑︀
+c)
+     𝑛=1         (3𝑛−2)2
+
+     ∞
+     ∑︀ (𝑧+1+𝑖)𝑛
+d)           3𝑛 (𝑛−𝑖)
+                               ;
+     𝑛=0
+
+     ∞
+        𝑛𝑛 𝑛
+     ∑︀
+e)      𝑛!
+           𝑧 ;
+     𝑛=1
+
+     ∞ (︀           )︀
+             cos(𝑖𝑛) 𝑧 𝑛 ;
+     ∑︀
+f)
+     𝑛=0
+
+     1
+         Tzn. najděte všechna 𝑧 ∈ C , pro která daná řada konverguje.
+                                                                                 83
+
+     ∞
+          (𝑛2 − 𝑛 − 2)𝑧 𝑛 ;
+     ∑︀
+g)
+     𝑛=0
+
+     ∞
+             𝑧𝑛
+     ∑︀
+h)         (𝑛+8)!
+                  .
+     𝑛=0
+
+
+
+Příklad 10.49.
+Najděte součet dané mocninné řady v kruhu konvergence
+     ∞
+           𝑛𝑧 𝑛 ;
+     ∑︀
+a)
+     𝑛=1
+
+     ∞ 𝑛
+        𝑧
+     ∑︀
+b)          𝑛
+                ;
+     𝑛=1
+
+     ∞ 2𝑛+1
+        𝑧
+     ∑︀
+c)         2𝑛+1
+                    ;
+     𝑛=0
+
+     ∞                  𝑛
+                    𝑧
+           (−1)𝑛+1 𝑛+1
+     ∑︀
+d)                     ;
+     𝑛=1
+
+     ∞
+          (𝑛2 − 𝑛 − 2)𝑧 𝑛 .
+     ∑︀
+e)
+     𝑛=0
+
+
+
+Příklad 10.50.
+Najděte součet dané řady
+     ∞
+            1
+     ∑︀
+a)         𝑛2𝑛
+               ;
+     𝑛=1
+
+     ∞
+     ∑︀ (−1)𝑛
+b)          𝑛2𝑛
+                    .
+     𝑛=1
+
+
+
+Příklad 10.51.
+Najděte Taylorovu řadu funkce 𝑓 o středu 𝑧0 a určete její poloměr konvergence, je-li
+
+               𝑧+1
+a) 𝑓 (𝑧) := 𝑧2 +4𝑧−5 , 𝑧0 = −1;
+
+b) 𝑓 (𝑧) := 𝑧2𝑧+𝑖 , 𝑧0 = 0;
+
+c) 𝑓 (𝑧) := ln 1+𝑧
+               1−𝑧
+                   , 𝑧0 = 0;
+
+d) 𝑓 (𝑧) := e3𝑧−2 , 𝑧0 = 1;
+84                                                                      Příklady k procvičení
+
+
+e) 𝑓 (𝑧) := sin(3𝑧 2 + 2), 𝑧0 = 0;
+              1
+f) 𝑓 (𝑧) := (𝑧−1) 3 , 𝑧0 = 3;
+
+
+
+g) 𝑓 (𝑧) := sin2 𝑧, 𝑧0 = 0.
+
+
+Příklad 10.52.
+Určete obor konvergence dané Laurentovy řady 1
+         ∞
+               2−|𝑛| 𝑧 𝑛 ;
+         ∑︀
+a)
+     𝑛=−∞
+
+          ∞
+          ∑︀   (𝑧−𝑖)𝑛
+b)              𝑛2 +1
+                      .
+     𝑛=−∞
+
+
+
+Příklad 10.53.
+Najděte Laurentovu řadu funkce 𝑓 na daném „mezikruží“
+
+                𝑧
+a) 𝑓 (𝑧) := cos
+             𝑧2
+                  , 0 < |𝑧| < 1;
+
+b) 𝑓 (𝑧) := 𝑧21+1 , |𝑧| > 1;
+
+             𝑧 +1   2
+c) 𝑓 (𝑧) := 𝑧(𝑧−𝑖) , 21 < |𝑧 − 𝑖| < 1;
+              1
+d) 𝑓 (𝑧) := 2𝑧−5 , |𝑧| > 52 ;
+               1
+e) 𝑓 (𝑧) := 𝑧(𝑧−2) , 1 < |𝑧 − 2| < 2;
+                𝑧
+f) 𝑓 (𝑧) := (𝑧2 +1)2 , 0 < |𝑧 − 𝑖| < 2;
+
+
+
+g) 𝑓 (𝑧) := 𝑧−sin
+              𝑧4
+                  𝑧
+                    , 0 < |𝑧| < ∞;
+               𝑧+2
+h) 𝑓 (𝑧) := 𝑧2 −4𝑧+3 , 2 < |𝑧 − 1| < ∞;
+               1
+i) 𝑓 (𝑧) := 𝑧(𝑧−3) 2 , 1 < |𝑧 − 1| < 2.
+
+
+
+
+Příklad 10.54.
+Najděte Laurentův rozvoj funkce 𝑓 na všech „maximálních mezikružích“ se středem
+𝑧0 , na nichž je 𝑓 holomorfní, je-li
+
+     1
+         Tzn. najděte všechna 𝑧 ∈ C , pro která daná řada konverguje.
+                                                                               85
+
+                2
+                −𝑧+3
+a) 𝑓 (𝑧) := 𝑧𝑧3 −3𝑧+2 , 𝑧0 = 0;
+
+b) 𝑓 (𝑧) := 𝑧+1
+             𝑧2
+                , 𝑧0 = 1 + 𝑖.
+
+Příklad 10.55.
+Určete typ každé z izolovaných singularit funkce 𝑓 , je-li
+
+a) 𝑓 (𝑧) := 𝑧 5 + 4𝑧 3 − 2 + 𝑧2 + 𝑧32 ;
+               2
+              −4
+b) 𝑓 (𝑧) := 𝑧𝑧−2 ;
+             1
+c) 𝑓 (𝑧) := 𝑧−𝑧 3;
+
+
+                    4
+d) 𝑓 (𝑧) := 𝑧4𝑧+1 ;
+                   𝑧
+e) 𝑓 (𝑧) := 𝑧2e+4 ;
+               2
+f) 𝑓 (𝑧) := 𝑧 e+4
+               𝑧 ;
+
+                        𝑧
+g) 𝑓 (𝑧) := 1−e
+            2+e𝑧
+                 ;
+                   1
+h) 𝑓 (𝑧) := e 𝑧2 ;
+                    1
+i) 𝑓 (𝑧) := (𝑧−3)2 (2−cos 𝑧)
+                             ;
+
+j) 𝑓 (𝑧) := sin𝑧 𝑧 ;
+                     𝑧
+k) 𝑓 (𝑧) := 𝑧 2 sin 𝑧+1 ;
+                   𝑧
+l) 𝑓 (𝑧) := 1−cos
+             sin2 𝑧
+                     .
+
+Příklad 10.56.
+Dokažte l’Hospitalovo pravidlo:
+Nechť funkce 𝑓 a 𝑔 jsou holomorfní a nekonstantní na nějakém prstencovém okolí
+bodu 𝑧0 ∈ C a nechť lim 𝑓 (𝑧) = lim 𝑔(𝑧) = 0.
+                            𝑧→𝑧0      𝑧→𝑧0
+Potom platí
+                                        𝑓 (𝑧)        𝑓 ′ (𝑧)
+                                    lim       = lim ′ .
+                                   𝑧→𝑧0 𝑔(𝑧)    𝑧→𝑧0 𝑔 (𝑧)
+
+
+
+Příklad 10.57.
+Vypočtěte reziduum funkce 𝑓 ve všech jejích izolovaných singularitách, je-li
+86                                                                            Příklady k procvičení
+
+
+             1
+a) 𝑓 (𝑧) := 𝑧+𝑧 3;
+
+
+              𝑧    2
+b) 𝑓 (𝑧) := (1+𝑧)3;
+
+
+                1
+c) 𝑓 (𝑧) := (𝑧2 +1)3;
+
+
+               3
+d) 𝑓 (𝑧) := 𝑧𝑧−2
+              +1
+                 ;
+
+e) 𝑓 (𝑧) := 𝑧6 (𝑧21+1)2 ;
+
+f) 𝑓 (𝑧) := tg 𝑧;
+
+g) 𝑓 (𝑧) := sin1 𝑧 ;
+
+h) 𝑓 (𝑧) := cotg3 𝑧;
+
+i) 𝑓 (𝑧) := sin 𝑧 sin 𝑧1 ;
+
+j) 𝑓 (𝑧) := sin(𝜋𝑧)
+            (𝑧−1)3
+                    .
+
+
+Příklad 10.58.
+Vypočtěte pomocí reziduové věty daný integrál
+
+a)
+                                  ∫︁
+                                        cos 𝑧
+                                           3
+                                              d𝑧, kde 𝛾(𝑡) := 3e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩;
+                                       𝛾 𝑧
+
+b)
+                        ∫︁
+                                1     1
+                                   cos d𝑧, kde 𝛾(𝑡) := 18e𝑖𝑡 , 𝑡 ∈ ⟨0, 2𝜋⟩;
+                            𝛾 𝑧 +2    𝑧
+
+c)
+                                           𝑧3
+                                  ∫︁
+                                              d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧| = 2};
+                                      𝑘 𝑧 −1
+                                         4
+
+
+d)
+                                      𝑧3 1
+                                 ∫︁
+                                         e 𝑧 d𝑧, kde 𝑘 = {𝑧 ∈ C : |𝑧| = 2};
+                                  𝑘 𝑧 +1
+
+e)
+                        ∫︁
+                                          𝑧+1
+                                 𝑧 sin        d𝑧, kde 𝛾(𝑡) := 2e−𝑖𝑡 , 𝑡 ∈ ⟨0, 6𝜋⟩;
+                             𝛾            𝑧−1
+                                                                                               87
+
+
+f)
+                                                            e𝜋𝑧
+                                                    ∫︁
+                                                                 d𝑧,
+                                                        𝛾 2𝑧 − 𝑖
+                                                            2
+
+
+     kde 𝛾 je taková jednoduchá uzavřená po částech hladká kladně orientovaná křivka,
+     že
+                                                               𝜋
+                        int 𝛾 = {𝑧 ∈ C : |𝑧| < 1 ∧ 0 < arg 𝑧 < };
+                                                               2
+g)                          ∫︁
+                                       d𝑧
+                                                   , kde 𝑘 = {𝑧 ∈ C : |𝑧| = 2}.
+                              𝑘   𝑧 5 (𝑧 10 − 2)
+
+
+Příklad 10.59.
+Vypočtěte pomocí reziduové věty daný integrál 1
+
+a)                                                 ∫︁ 𝜋
+                                                              d𝑥
+                                                                      ;
+                                                       −𝜋 5 + 3 cos 𝑥
+
+b)
+                                              ∫︁ ∞
+                                                     𝑥2 d𝑥
+                                                   4     2
+                                                              ;
+                                               −∞ 𝑥 + 6𝑥 + 25
+
+c)
+                                                   ∫︁ ∞
+                                                             𝑥4 + 1
+                                                                    d𝑥;
+                                                       0     𝑥6 + 1
+d)
+                                               ∫︁ ∞
+                                                               𝑥2
+                                                                     d𝑥;
+                                                   0       (𝑥2 + 1)3
+
+e)                                            ∫︁ 𝜋
+                                                         cos 𝑥
+                                                                  d𝑥;
+                                                   −𝜋 3 + 2 sin 𝑥
+
+f)
+                                              ∫︁ 2𝜋
+                                                            cos2 (2𝑥)
+                                                                       d𝑥;
+                                               0           5 − 4 cos 𝑥
+g)                                                     ∫︁ ∞
+                                                                d𝑥
+                                                                    6
+                                                                      ;
+                                                           −∞ 1 + 𝑥
+
+     1
+         Uvedené integrály je třeba chápat jako „reálné“ integrály z funkce reálné proměnné.
+88                           Příklady k procvičení
+
+
+h)   ∫︁ ∞
+               d𝑥
+                         .
+      −∞    𝑥2 + 𝑥 + 1
+                                                                                 89
+
+
+
+
+Literatura
+
+ [1] J. Bouchala, O. Vlach Křivkový a plošný integrál, http://mi21.vsb.cz/, 2011.
+
+ [2] J. Bouchala, P. Vodstrčil: Řady, http://mi21.vsb.cz/, 2011.
+
+ [3] I. Černý: Analýza v komplexním oboru, Academia, Praha, 1983.
+
+ [4] I. Černý: Základy analysy v komplexním oboru, Academia, Praha, 1967.
+
+ [5] M. Dont, B. Opic: Matematická analýza III – úlohy, skripta ČVUT, Praha,
+     1989.
+
+ [6] J. Eliaš, J. Horváth, J. Kajan, R. Šulka: Zbierka úloh z vyššej matematiky 4,
+     Alfa, Bratislava, 1979.
+
+ [7] P. Galajda, Š. Schrötter: Funkcie komplexnej premennej a operátorový počet,
+     Alfa, Bratislava, 1991.
+
+ [8] I. Kluvánek, L. Mišík, M. Švec: Matematika II., SVTL, Bratislava, 1965.
+
+ [9] K. Rektorys a spolupracovníci: Přehled užité matematiky I a II, Prometheus,
+     Praha, 1995.
+
+[10] J. Veselý: Komplexní analýza pro učitele, Karolinum, Univerzita Karlova, Praha,
+     2001.
+90
+
+
+
+
+Rejstřík
+
+číslo komplexně sdružené, 1                   𝑝-násobný kořen, 53
+číslo komplexní, 1                         lineární, 28
+     absolutní hodnota, 1                  lineární lomená, 28
+     argument, 3                           logaritmická, 11
+     hlavní hodnota argumentu, 4           mnohoznačná, 8
+     imaginární část, 1                       jednoznačná větev, 9
+     reálná část, 1                        mocninné, 12
+                                              vlastnosti, 13
+derivace funkce                            nekonečněznačná, 8
+    v bodě, 20                             omezená, 52
+    vyššího řádu, 23                       primitivní, 36
+                                           úhel otočení v bodě, 26
+funkce
+    𝑛-tá odmocnina, 13                  integrál
+    exponenciální, 9                        funkce komplexní proměnné, 31
+      vlastnosti, 10                        funkce reálné proměnné, 30
+    goniometrické, 10
+      vlastnosti, 10                    komponenta množiny, 19
+    harmonická, 23                      kruh konvergence mocninné řady, 46
+    harmonicky sdružené, 24             kružnice
+    hlavní hodnota logaritmu, 12            zobecněná, 28
+    holomorfní                          křivka, 17
+      na množině, 20                        geometrický obraz, 17
+      v bodě, 20                            v C, 17
+    hyperbolické, 11                        v C∞ , 17
+    jednoznačná, 8                          v R2 , 17
+    koeficient roztažnosti v bodě, 26   limita
+    komplexní                               funkce komplexní proměnné, 15
+      imaginární část, 14                   funkce reálné proměnné, 17
+      komplexní proměnné, 8                 posloupnosti, 6
+      reálná část, 14                       posloupnosti funkcí
+      reálné proměnné, 8                      bodová, 43
+    konformní                                 stejnoměrná, 43
+      na množině, 27
+      v bodě, 27                        mezikruží konvergence Laurentovy řady,
+    kořen, 53                                  56
+Rejstřík                                                                  91
+
+
+množina                                   Laurentova, 55
+   otevřená, 5                            Laurentova-hlavní část, 55
+   parametrizace, 17                      Laurentova-regulární část, 55
+   souvislá, 18                           mocninná, 45
+   uzávěr, 18                             stejnoměrně konvergentní, 44
+   uzavřená, 18                           Taylorova, 51
+množiny
+   konformně ekvivalentní, 27        singularita funkce
+   oddělené, 18                          izolovaná, 59
+                                         odstranitelná, 59
+nekonečno, 4                             podstatná, 59
+    operace s ∞, 5                       pól
+nezávislost integrálu na cestě, 37         jednoduchý, 59
+                                           násobnosti 𝑛, 59
+oblast, 19                           součet řady, 40
+    𝑛–násobně souvislá, 19           spojitost funkce komplexní proměnné,
+    jednoduše souvislá, 19                   16
+obor konvergence mocninné řady, 47       na množině, 16
+okolí bodu, 5                            v bodě, 16
+    prstencové, 5                    spojitost funkce reálné proměnné, 17
+podmínky                                 na množině, 17
+    Cauchyho–Riemannovy, 21              v bodě, 17
+poloměr konvergence mocninné řady,   věta
+        46                               Abelova, 46, 50
+posloupnost                              Cauchyho, 32
+    částečných součtů řady, 40           Cauchyho integrální vzorce, 34
+    komplexních čísel, 6                 Jordanova, 30
+    konvergentní, 6                      Liouvillova, 52
+    omezená, 7                           Morerova, 37
+reziduum funkce, 63                      o konvergenci geometrické řady, 42
+rovina                                   o konvergenci řady
+    Gaussova, 2                            Bolzanova–Cauchyho podmínka,
+    rozšířená Gaussova, 4                    41
+                                           Cauchyho kritérium, 42
+řada                                       d’Alembertovo kritérium, 42
+    komplexních čísel, 40                  integrální kritérium, 42
+      absolutně konvergentní, 41           Leibnizovo kritérium, 42
+      divergentní, 40                      nutná podmínka, 41
+      konvergentní, 40                     srovnávací kritérium, 41
+      neabsolutně konvergentní, 41       o rozvoji do Laurentovy řady, 57,
+      součet, 40                             61
+    komplexních funkcí, 44               o rozvoji do Taylorovy řady, 51
+      bodově konvergentní, 44            reziduová, 65
+92                                       Rejstřík
+
+
+    velká Picardova, 60
+    Weierstrassova, 44
+    Základní věta algebry, 53
+    zobecněná Cauchyho, 33
+    zobecněná Cauchyho pro vícenásobně
+        souvislou oblast, 33
+vnějšek křivky, 30
+vnitřek křivky, 30
+vzorec
+    Eulerův, 10
+

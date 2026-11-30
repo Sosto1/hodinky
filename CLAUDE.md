@@ -22,9 +22,9 @@ Uživatel pošle fotku příkladů → spočítat → zobrazit na hodinkách.
 - Ověřit, že žádný vzorec nepřetéká (Playwright, viewport 240×240, `.dm` scrollWidth).
 
 ## Postupy a značení podle skript (Funkce komplexní proměnné)
-Text skript: `/home/user/podklady/skripta-fkp.txt` (PDF vedle). NEnahrávat do repa (je veřejné).
+Skripta jsou v repu: `podklady/funkce_komplexni_promenne.pdf` a text `podklady/skripta-fkp.txt` (uživatel souhlasil se zveřejněním).
 Kapitola 10 = sbírka „Příklady k procvičení“ (10.1, 10.2, …) – když uživatel pošle číslo
-příkladu, dohledat zadání tam (`grep -n "Příklad 10.23" ...`).
+příkladu, dohledat zadání tam (`grep -n "Příklad 10.23" podklady/skripta-fkp.txt`).
 - Intervaly `\langle 0,1\rangle`, okolí `U(z_0,R)`, prstencové `P(z_0)`, `\operatorname{int}\gamma`, `\langle\gamma\rangle`.
 - Derivace/holomorfnost (věta 3.4): $u,v$, spojité parciální derivace ⇒ diferencovatelné, C-R
   $u_x=v_y$, $u_y=-v_x$; $f'=u_x+iv_x$. Holomorfní na Ω = derivace v každém bodě otevřené Ω.
