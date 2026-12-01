@@ -1,24 +1,67 @@
-# 10.23 e) $f(z)=\frac{\operatorname{Re}z}{z}$
-Kde má $f$ derivaci a kde je holomorfní?
-$f$ je definována na $\mathbb{C}\setminus\{0\}$, v $z=0$ derivaci nemá.
-Pro $z=x+iy\neq0$, označme $r^2=x^2+y^2$:
-$$f=\frac{x}{x+iy}$$
-$$=\frac{x(x-iy)}{r^2}$$
-$$u=\frac{x^2}{r^2}$$
-$$v=\frac{-xy}{r^2}$$
-Parciální derivace:
-$$u_x=\frac{2xy^2}{r^4}$$
-$$u_y=\frac{-2x^2y}{r^4}$$
-$$v_x=\frac{x^2y-y^3}{r^4}$$
-$$v_y=\frac{xy^2-x^3}{r^4}$$
-Jsou spojité na $\mathbb{R}^2\setminus\{(0,0)\}$, tedy $u,v$ jsou tam diferencovatelné (věta 3.4).
-**C-R 1:** $u_x=v_y$
-$$2xy^2=xy^2-x^3$$
-$$x(x^2+y^2)=0$$
-$$\Rightarrow x=0$$
-**C-R 2:** $u_y=-v_x$
-$$-2x^2y=y^3-x^2y$$
-$$-y(x^2+y^2)=0$$
-$$\Rightarrow y=0$$
-Obě podmínky platí jen pro $x=y=0$, tj. $z=0$, kde ale $f$ není definována.
-> $f$ nemá derivaci v žádném bodě, není holomorfní v žádném bodě.
+# Holomorfnost $f(z)=z^2-z+1$
+$z=x+iy$:
+$$\begin{aligned}f&=x^2-y^2-x+1\\&\;+i(2xy-y)\end{aligned}$$
+$$u=x^2-y^2-x+1$$
+$$v=2xy-y$$
+$$u_x=2x-1$$
+$$v_y=2x-1$$
+$$u_y=-2y$$
+$$v_x=2y$$
+C-R: $u_x=v_y$ ✓, $u_y=-v_x$ ✓ v každém bodě $\mathbb{R}^2$.
+Parciální derivace jsou spojité (polynomy), tedy $u,v$ diferencovatelné (věta 3.4), $f'$ existuje v každém bodě $\mathbb{C}$:
+$$\begin{aligned}f'(z)&=u_x+iv_x\\&=2x-1+2iy\\&=2z-1\end{aligned}$$
+> $f$ je holomorfní na $\mathbb{C}$, $f'(z)=2z-1$
+
+# Harmonická? $u=x^3-y^2-xy$
+$u$ je polynom, tedy $u\in C^2(\mathbb{R}^2)$ (def. 3.7).
+$$u_x=3x^2-y$$
+$$u_{xx}=6x$$
+$$u_y=-2y-x$$
+$$u_{yy}=-2$$
+$$\Delta u=6x-2$$
+$\Delta u=0$ jen na přímce $x=\frac13$, jinde $\Delta u\neq0$ (např. v $(0,0)$: $\Delta u=-2$).
+> $u$ **není** harmonická na $\mathbb{R}^2$
+
+# Obraz $\Omega=\{\operatorname{Im}z\geq1\}$, $f(z)=-z+i$
+$f$ je lineární (speciální lineární lomená) funkce, $f(\infty)=\infty$, takže hraniční přímka se zobrazí na přímku.
+Hranice $\operatorname{Im}z=1$, dva body:
+$$f(i)=-i+i=0$$
+$$f(1+i)=-1$$
+Obraz hranice je přímka přes $0$ a $-1$, tj. reálná osa $\operatorname{Im}w=0$.
+Vnitřní bod:
+$$f(2i)=-i$$
+leží pod reálnou osou.
+Kontrola výpočtem: $z=i-w$:
+$$\operatorname{Im}z=1-\operatorname{Im}w\geq1$$
+$$\Leftrightarrow\operatorname{Im}w\leq0$$
+<svg viewBox="0 0 200 110" width="200" height="110" font-family="Arial" font-size="11"><rect x="10" y="0" width="180" height="45" fill="#ffcf40" fill-opacity="0.3"/><line x1="10" y1="45" x2="190" y2="45" stroke="#ffcf40" stroke-width="2"/><line x1="10" y1="80" x2="190" y2="80" stroke="#888"/><line x1="100" y1="0" x2="100" y2="110" stroke="#888"/><text x="20" y="25" fill="#ffcf40" font-weight="bold">Ω</text><text x="120" y="40" fill="#ffcf40">Im z = 1</text><text x="104" y="76" fill="#888">0</text><text x="172" y="76" fill="#888">Re</text><text x="104" y="10" fill="#888">Im</text></svg>
+<svg viewBox="0 0 200 110" width="200" height="110" font-family="Arial" font-size="11"><rect x="10" y="45" width="180" height="65" fill="#7fd4ff" fill-opacity="0.3"/><line x1="10" y1="45" x2="190" y2="45" stroke="#7fd4ff" stroke-width="2"/><line x1="100" y1="0" x2="100" y2="110" stroke="#888"/><text x="20" y="80" fill="#7fd4ff" font-weight="bold">f(Ω)</text><text x="120" y="40" fill="#7fd4ff">Im w = 0</text><text x="104" y="10" fill="#888">Im</text><circle cx="100" cy="45" r="3" fill="#fff"/><text x="172" y="58" fill="#888">Re</text><text x="86" y="58" fill="#fff">0</text></svg>
+Geometricky: otočení o $\pi$ ($-z$) a posunutí o $i$.
+> $f(\Omega)=\{w\in\mathbb{C}:\operatorname{Im}w\leq0\}$ – dolní polorovina včetně reálné osy
+
+# Integrál $\int_\gamma i\bar z\,dz$, $\gamma(t)=(1-i)t$, $t\in\langle-1,1\rangle$
+Věta 5.5:
+$$\gamma(t)=(1-i)t$$
+$$\gamma'(t)=1-i$$
+$$\overline{\gamma(t)}=(1+i)t$$
+$$\int_{-1}^{1}i(1+i)t\,(1-i)\,dt$$
+$(1+i)(1-i)=2$:
+$$=\int_{-1}^{1}2it\,dt$$
+$$=i\big[t^2\big]_{-1}^{1}$$
+$$=i(1-1)=0$$
+> Výsledek: $0$
+
+# Cauchy $\int_\gamma\frac{-z^4+1}{(z+i)^3}dz$, $|z+1|=2$
+Ověření předpokladů (věta 5.11):
+$\gamma$ je kružnice se středem $-1$ a poloměrem $2$: jednoduchá, uzavřená, po částech hladká, kladně orientovaná.
+$f(z)=-z^4+1$ je polynom, tj. holomorfní na $\mathbb{C}$, tedy holomorfní na $\operatorname{int}\gamma$ a spojitá na $\operatorname{int}\gamma\cup\langle\gamma\rangle$.
+$$z_0=-i$$
+$$|-i+1|=\sqrt2<2$$
+$z_0\in\operatorname{int}\gamma$, vzorec lze použít ($n=2$):
+$$\int_\gamma\frac{f(z)}{(z-z_0)^3}dz$$
+$$=\frac{2\pi i}{2!}f''(z_0)$$
+$$f'(z)=-4z^3$$
+$$f''(z)=-12z^2$$
+$$\begin{aligned}f''(-i)&=-12(-i)^2\\&=12\end{aligned}$$
+$$\pi i\cdot12=12\pi i$$
+> Výsledek: $12\pi i$

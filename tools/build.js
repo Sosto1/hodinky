@@ -6,13 +6,14 @@
 //   $$ ... $$                  vzorec na samostatném řádku
 //   > Výsledek: $...$          zvýrazněný výsledek
 //   obyčejný text s $inline$ matematikou a **tučným** textem
+//   <svg ...>...</svg>        obrázek na jednom řádku (vloží se beze změny)
 //   prázdné řádky se ignorují
 var fs = require('fs');
 var path = require('path');
 var katex = require('katex');
 
 var ROOT = path.join(__dirname, '..');
-var APP_VERSION = 2;
+var APP_VERSION = 3;
 var src = fs.readFileSync(path.join(ROOT, 'priklady.txt'), 'utf8');
 
 function esc(s) {
@@ -48,7 +49,8 @@ src.split(/\r?\n/).forEach(function (raw, n) {
     }
     if (!cur) { cur = { label: 'Příklad 1', head: '', body: '' }; cards.push(cur); }
     var m = line.match(/^\$\$(.+)\$\$$/);
-    if (m) cur.body += '<div class="dm">' + tex(m[1], true) + '</div>';
+    if (line.indexOf('<svg') === 0) cur.body += '<div class="pic">' + line + '</div>';
+    else if (m) cur.body += '<div class="dm">' + tex(m[1], true) + '</div>';
     else if (line.indexOf('> ') === 0) cur.body += '<div class="res">' + inline(line.slice(2)) + '</div>';
     else cur.body += '<p>' + inline(line) + '</p>';
   } catch (e) {
